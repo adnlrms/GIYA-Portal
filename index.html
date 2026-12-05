@@ -2047,10 +2047,9 @@
         saveLS('giyaLargeText', on ? '1' : '0');
     }
 
-    // --- View-only Quality Assurance certificate (lessons with a DLL and a slide deck) ---
+    // --- View-only Quality Assurance certificate (every uploaded lesson gets one) ---
     function lessonHasCertificate(L) {
-        const roles = new Set(L.files.map(f => fileRole(f).role));
-        return roles.has('DLL') && roles.has('Slide deck');
+        return !!(L && L.files && L.files.length);
     }
     function certificateNumber(L) {
         let h = 0;
@@ -2061,7 +2060,7 @@
     function openCertificate(key) {
         const L = lessonByKey.get(key);
         if (!L || !lessonHasCertificate(L)) return;
-        const certFiles = L.files.filter(f => ['DLL', 'Slide deck'].includes(fileRole(f).role));
+        const certFiles = L.files.slice();
         L.certTime = Math.max(...certFiles.map(f => f._time || 0));
         document.getElementById('certLesson').textContent = `${L.subject} · ${gradeName(L.grade)} · Term ${L.termNo}, Week ${L.weekNo}`;
         document.getElementById('certFiles').innerHTML = certFiles.map(f => `<li class="flex items-center gap-2"><i class="ph-fill ph-check-circle text-emerald-600"></i><span><strong>${esc(fileRole(f).role)}:</strong> ${esc(f.fileName)}</span></li>`).join('');
