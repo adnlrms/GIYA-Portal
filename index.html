@@ -351,6 +351,14 @@
                     </div>
 
                     <div>
+                        <label for="learners" class="block text-sm font-medium text-slate-700 mb-1">Learners</label>
+                        <select id="learners" class="w-full rounded-lg border border-slate-300 px-4 py-2 text-slate-800 focus:border-indigo-500 outline-none bg-white">
+                            <option value="" selected>Regular class</option>
+                            <option value="ALS">ALS (Alternative Learning System)</option>
+                        </select>
+                    </div>
+
+                    <div>
                         <label for="subject" class="block text-sm font-medium text-slate-700 mb-1">Subject</label>
                         <select id="subject" required disabled class="w-full rounded-lg border border-slate-300 px-4 py-2 text-slate-800 focus:border-indigo-500 outline-none bg-slate-50">
                             <option value="" disabled selected>Select Grade First...</option>
@@ -521,7 +529,7 @@
             <div class="p-5 sm:p-6 overflow-y-auto custom-scroll">
                 <ol class="space-y-3 text-sm text-slate-700 mb-6">
                     <li class="flex gap-3"><span class="font-display font-bold text-indigo-600 w-5 flex-shrink-0">1</span><span>Open your browser and go to <a href="http://tinyurl.com/agnorlrmcsite" target="_blank" rel="noopener" class="text-indigo-700 underline font-medium">tinyurl.com/agnorlrmcsite</a> (ADN-LILRAP – LRMS Initiated LR Access Point), then click <strong>GIYA DRIVE</strong> beside "Home" on the menu.</span></li>
-                    <li class="flex gap-3"><span class="font-display font-bold text-indigo-600 w-5 flex-shrink-0">2</span><span><strong>Find your lesson.</strong> Pick your grade, then the subject, term and week. On a phone, tap <strong>Filters</strong> under the search box. For the current week, tap <strong>This week's lessons</strong> in the dark strip at the top.</span></li>
+                    <li class="flex gap-3"><span class="font-display font-bold text-indigo-600 w-5 flex-shrink-0">2</span><span><strong>Find your lesson.</strong> Pick your grade, then the subject, term and week. On a phone, tap <strong>Filters</strong> under the search box. ALS lessons are listed under each grade with an <strong>ALS</strong> tag. For the current week, tap <strong>This week's lessons</strong> in the dark strip at the top.</span></li>
                     <li class="flex gap-3"><span class="font-display font-bold text-indigo-600 w-5 flex-shrink-0">3</span><span><strong>Or search.</strong> Type a subject, topic, grade or week, like <em>grade 5 math week 3</em>. Short forms (AP, EsP, g5, w3) and small typos still work.</span></li>
                     <li class="flex gap-3"><span class="font-display font-bold text-indigo-600 w-5 flex-shrink-0">4</span><span><strong>Download.</strong> Each lesson card holds its files: the DLL, the slide deck, and other materials such as the BOW. Tap <strong>Preview</strong> to look first, or <strong>Download</strong> to save the file.</span></li>
                     <li class="flex gap-3"><span class="font-display font-bold text-indigo-600 w-5 flex-shrink-0">5</span><span>Tap <strong>All materials</strong> on a card to open the lesson's Drive folder. Tap the <strong>star</strong> to keep a lesson in My Favorites.</span></li>
@@ -773,7 +781,7 @@
         </div>
     </div>
     <script>
-    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwLminn5KdcHgMUjgDv9ZMvWHcLoyw-DPj0Pdw9Xa2FAXnMUrd0WHVW15t3woOnygN6/exec';
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxF37IUrS9ZxpfTF2rN0PCbfy1eQ-LsvhklsVF9tXm8t-qM3-J1Sd4nLIv-yD0yFmYw/exec';
 
     // Bump this when the guide changes so everyone sees it once more.
     const INSTRUCTIONS_VERSION = '2026-12b';
@@ -824,6 +832,7 @@
 
     // Search short forms: any word in a group also finds the others.
     const SYNONYM_GROUPS = [
+        ['als', 'alternative learning system'],
         ['math', 'mathematics'], ['eng', 'english'], ['fil', 'filipino'], ['sci', 'science'],
         ['ap', 'araling panlipunan', 'social studies'],
         ['esp', 'edukasyon sa pagpapakatao', 'values education', 'gmrc'],
@@ -861,7 +870,7 @@
     let pageLimit = PAGE_SIZE;
     let suggestIndex = -1;
     let suppressHash = false;
-    const filters = { grade: '', subject: '', term: '', week: '' };
+    const filters = { grade: '', learners: '', subject: '', term: '', week: '' };
 
     let favorites = loadJSON('giyaFavorites', []);
     if (!Array.isArray(favorites)) favorites = [];
@@ -1015,7 +1024,7 @@
 
     function indexItem(item) {
         const p = parseTerm(item.term);
-        const meta = canon(`${item.gradeLevel || ''} ks${item.keyStage} term${p.term} week${p.week} ${item.schoolLevel} ${fileRole(item).role}`);
+        const meta = canon(`${item.gradeLevel || ''} ks${item.keyStage} term${p.term} week${p.week} ${item.schoolLevel} ${fileRole(item).role} ${item.learners === 'ALS' ? 'als alternative learning system' : 'regular'}`);
         const txt = { file: canon(`${item.fileName} ${item.originalName || ''}`), subj: canon(item.subject), meta: meta, name: canon(item.name), note: canon(item.attachmentLink) };
         const tok = {};
         for (const f in txt) tok[f] = tokenSet(txt[f]);
@@ -1039,10 +1048,10 @@
         const map = new Map();
         analyticsData.forEach(item => {
             const g = item.gradeLevel || `ks:${item.keyStage}`;
-            const key = [String(item.name).trim().toUpperCase(), String(item.subject).trim().toUpperCase(), g, item.term].join('|');
+            const key = [String(item.name).trim().toUpperCase(), String(item.subject).trim().toUpperCase(), g, item.term, item.learners === 'ALS' ? 'ALS' : ''].join('|');
             let L = map.get(key);
             if (!L) {
-                L = { key, name: item.name, subject: String(item.subject || '').trim(), grade: g, gradeLevel: item.gradeLevel || '', keyStage: String(item.keyStage), schoolLevel: item.schoolLevel, term: item.term, termNo: item._termNo, weekNo: item._weekNo, files: [], latest: 0, downloads: 0, updatedAt: null, folderUrl: '', notes: [] };
+                L = { key, name: item.name, als: item.learners === 'ALS', subject: String(item.subject || '').trim(), grade: g, gradeLevel: item.gradeLevel || '', keyStage: String(item.keyStage), schoolLevel: item.schoolLevel, term: item.term, termNo: item._termNo, weekNo: item._weekNo, files: [], latest: 0, downloads: 0, updatedAt: null, folderUrl: '', notes: [] };
                 map.set(key, L);
             }
             L.files.push(item);
@@ -1073,7 +1082,8 @@
         const fuzzy = new Set();
         const lim = fuzzyLimit(raw);
         if (lim && !vocabSet.has(raw) && !/\d/.test(raw)) vocab.forEach(v => { if (v.length >= 3 && editDistance(raw, v, lim) <= lim) fuzzy.add(v); });
-        return { raw, alts: [...alts].map(w => ({ w, multi: w.includes(' ') })), prefix, fuzzy };
+        // A word that exists on its own in the library (e.g. "als") is matched as a word, not inside others ("decimals").
+        return { raw, alts: [...alts].map(w => ({ w, multi: w.includes(' ') })), prefix, fuzzy, known: vocabSet.has(raw) };
     }
 
     function hasAny(tokens, set) {
@@ -1093,7 +1103,7 @@
             else if (qt.alts.some(a => a.multi ? (' ' + text + ' ').includes(' ' + a.w + ' ') : toks.has(a.w))) s = 2.6;
             else if (hasAny(toks, qt.prefix)) s = 2;
             else if (hasAny(toks, qt.fuzzy)) s = 1.2;
-            else if (qt.raw.length >= 3 && text.includes(qt.raw)) s = 1;
+            else if (qt.raw.length >= 3 && !qt.known && text.includes(qt.raw)) s = 1;
             if (s * FIELD_WEIGHT[f] > best) best = s * FIELD_WEIGHT[f];
         }
         return best;
@@ -1455,6 +1465,7 @@
             case 'suggest': pickSuggestion(Number(el.dataset.index)); break;
             case 'didyoumean': applySearch(el.dataset.value); break;
             case 'goto-week': gotoWeek(el.dataset.term, el.dataset.week); break;
+            case 'grade-pick': pickGrade(el.dataset.grade, el.dataset.learners); break;
             case 'certificate': openCertificate(el.dataset.key); break;
         }
     });
@@ -1611,6 +1622,7 @@
             schoolLevel: document.getElementById('schoolLevel').value,
             keyStage: document.getElementById('keyStage').value,
             gradeLevel: document.getElementById('gradeLevel').value,
+            learners: document.getElementById('learners').value,
             term: document.getElementById('term').value,
             week: document.getElementById('week').value
         });
@@ -1631,6 +1643,7 @@
                 document.getElementById('subjectOther').value = d.subject;
             }
         }
+        document.getElementById('learners').value = d.learners === 'ALS' ? 'ALS' : '';
         setSelect('term', d.term);
         setSelect('week', d.week);
     }
@@ -1809,7 +1822,9 @@
         const term = document.getElementById('term').value, week = document.getElementById('week').value;
         if (!grade || !subject || !term || !week || !TYPE_SUFFIX[fileType]) return '';
         const g = grade === 'Kindergarten' ? 'KINDERGARTEN' : namePart(grade);
-        return [g, namePart(subject), 'TERM', term.slice(5), 'WEEK', Number(week.slice(5)), TYPE_SUFFIX[fileType]].join('_') + fileExt(originalName);
+        const parts = [g];
+        if (document.getElementById('learners').value === 'ALS') parts.push('ALS');
+        return parts.concat([namePart(subject), 'TERM', term.slice(5), 'WEEK', Number(week.slice(5)), TYPE_SUFFIX[fileType]]).join('_') + fileExt(originalName);
     }
     function updateSavedNames() {
         const input = document.getElementById('fileInput');
@@ -1859,6 +1874,7 @@
             schoolLevel: document.getElementById('schoolLevel').value,
             keyStage: document.getElementById('keyStage').value,
             gradeLevel: document.getElementById('gradeLevel').value,
+            learners: document.getElementById('learners').value === 'ALS' ? 'ALS' : '',
             term: document.getElementById('term').value + ' - ' + document.getElementById('week').value,
             attachmentLink: document.getElementById('attachmentLink').value.trim(),
             files: files
@@ -1893,7 +1909,7 @@
 
     async function executeUploads() {
         if (!pendingUploadData) return;
-        const { subject, schoolLevel, keyStage, gradeLevel, term, attachmentLink, files, fileTypes } = pendingUploadData;
+        const { subject, schoolLevel, keyStage, gradeLevel, learners, term, attachmentLink, files, fileTypes } = pendingUploadData;
         const totalFiles = files.length;
         const totalBytes = files.reduce((s, f) => s + f.size, 0) || 1;
         const btn = document.getElementById('submitBtn');
@@ -1923,7 +1939,7 @@
                 btnText.textContent = totalFiles > 1 ? `Uploading ${i + 1} of ${totalFiles}...` : 'Uploading...';
                 let p = startPct;
                 creep = setInterval(() => { p += (startPct + share * 0.9 - p) * 0.08; setProgress(p); }, 400);
-                const result = await api({ action: 'upload', token: authToken, subject, schoolLevel, keyStage, gradeLevel, term, attachmentLink, fileType: fileTypes[i], fileName: file.name, mimeType: file.type, fileData: rawBase64 });
+                const result = await api({ action: 'upload', token: authToken, subject, schoolLevel, keyStage, gradeLevel, learners, term, attachmentLink, fileType: fileTypes[i], fileName: file.name, mimeType: file.type, fileData: rawBase64 });
                 clearInterval(creep); creep = null;
                 if (handleSessionExpired(result)) throw new Error('Session expired. Please log in again.');
                 if (result.status !== 'success') throw new Error(result.message || `Failed to upload ${file.name}`);
@@ -1937,7 +1953,7 @@
             progressText.textContent = '100%';
             lastDataHash = "";
             showToast(`Successfully uploaded ${successCount} file(s)!`, 'success');
-            notifyCertificate(subject, gradeLevel, term);
+            notifyCertificate(subject, gradeLevel, term, learners);
             setTimeout(() => {
                 // Keep subject/grade/term/week for the next upload; clear only the files and note.
                 document.getElementById('fileInput').value = '';
@@ -1961,9 +1977,9 @@
     }
 
     // After an upload, tell the developer when the lesson now has its Quality Assurance certificate.
-    async function notifyCertificate(subject, gradeLevel, term) {
+    async function notifyCertificate(subject, gradeLevel, term, learners) {
         await fetchAnalyticsFromBackend();
-        const key = [String(authDisplayName).trim().toUpperCase(), String(subject).trim().toUpperCase(), gradeLevel, term].join('|');
+        const key = [String(authDisplayName).trim().toUpperCase(), String(subject).trim().toUpperCase(), gradeLevel, term, learners === 'ALS' ? 'ALS' : ''].join('|');
         const L = lessonByKey.get(key);
         if (L && lessonHasCertificate(L)) setTimeout(() => showToast('Quality Assurance certificate issued for this lesson.', 'success'), 600);
     }
@@ -2082,7 +2098,7 @@
         if (!L || !lessonHasCertificate(L)) return;
         const certFiles = L.files.slice();
         L.certTime = Math.max(...certFiles.map(f => f._time || 0));
-        document.getElementById('certLesson').textContent = `${L.subject} · ${gradeName(L.grade)} · Term ${L.termNo}, Week ${L.weekNo}`;
+        document.getElementById('certLesson').textContent = `${L.subject} · ${lessonGradeLabel(L)} · Term ${L.termNo}, Week ${L.weekNo}`;
         document.getElementById('certFiles').innerHTML = certFiles.map(f => `<li class="flex items-center gap-2"><i class="ph-fill ph-check-circle text-emerald-600"></i><span><strong>${esc(fileRole(f).role)}:</strong> ${esc(f.fileName)}</span></li>`).join('');
         document.getElementById('certDeveloper').textContent = L.name;
         document.getElementById('certDate').textContent = new Date(L.certTime).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' });
@@ -2124,6 +2140,8 @@
     // ---------------------------------------------------------------
     function lessonMatchesFilters(L, skip) {
         if (skip !== 'grade' && filters.grade && L.grade !== filters.grade) return false;
+        if (skip !== 'learners' && filters.learners === 'als' && !L.als) return false;
+        if (skip !== 'learners' && filters.learners === 'regular' && L.als) return false;
         if (skip !== 'subject' && filters.subject && L.subject !== filters.subject) return false;
         if (skip !== 'term' && filters.term && `Term ${L.termNo}` !== filters.term) return false;
         if (skip !== 'week' && filters.week && `Week ${L.weekNo}` !== filters.week) return false;
@@ -2135,6 +2153,8 @@
         return counts;
     }
     function gradeName(g) { return g.startsWith('ks:') ? `Key Stage ${g.slice(3)} (grade not set)` : g; }
+    function lessonGradeLabel(L) { return gradeName(L.grade) + (L.als ? ' · ALS' : ''); }
+    const LEARNER_LABEL = { als: 'ALS', regular: 'Regular class' };
 
     function chip(key, value, label, count, active, disabled) {
         const base = 'chip h-9 px-3.5 rounded-full text-sm font-semibold border transition-colors flex items-center gap-1.5 flex-shrink-0';
@@ -2148,14 +2168,22 @@
         const nav = document.getElementById('gradeIndex');
         let html = `<button type="button" data-action="filter" data-key="grade" data-value="" class="w-full text-left h-9 px-3 rounded-lg text-sm font-semibold flex items-center justify-between ${!filters.grade ? 'bg-indigo-600 text-white' : 'text-slate-700 hover:bg-slate-100'}">All grades <span class="text-xs ${!filters.grade ? 'text-white/80' : 'text-slate-400'}">${[...counts.values()].reduce((a, b) => a + b, 0)}</span></button>`;
         const anyGrade = new Set(lessons.map(L => L.grade));
+        const alsCounts = new Map();
+        lessons.forEach(L => { if (L.als && lessonMatchesFilters(L, 'grade') && (filters.learners !== 'regular')) alsCounts.set(L.grade, (alsCounts.get(L.grade) || 0) + 1); });
+        const alsAny = new Set(lessons.filter(L => L.als).map(L => L.grade));
         ['1', '2', '3', '4'].forEach(ks => {
             const grades = GRADES_BY_KS[ks].filter(g => anyGrade.has(g));
             if (anyGrade.has('ks:' + ks)) grades.push('ks:' + ks);
             if (!grades.length) return;
             html += `<div><p class="text-[11px] font-bold uppercase tracking-[0.12em] text-slate-400 mb-1.5 pl-3 border-l-4 ${ks === '1' ? 'border-gold-400' : ks === '2' ? 'border-indigo-600' : ks === '3' ? 'border-ink' : 'border-indigo-900'}">${esc(KS_LABEL[ks])}</p><div class="space-y-0.5">` +
                 grades.map(g => {
-                    const active = filters.grade === g, n = counts.get(g) || 0;
-                    return `<button type="button" data-action="filter" data-key="grade" data-value="${esc(g)}" class="w-full text-left h-9 px-3 rounded-lg text-sm font-medium flex items-center justify-between ${active ? 'bg-indigo-600 text-white font-semibold' : n ? 'text-slate-700 hover:bg-slate-100' : 'text-slate-400 hover:bg-slate-100'}">${esc(gradeName(g))}<span class="text-xs ${active ? 'text-white/80' : 'text-slate-400'}">${n}</span></button>`;
+                    const active = filters.grade === g && filters.learners !== 'als', n = counts.get(g) || 0;
+                    let b = `<button type="button" data-action="grade-pick" data-grade="${esc(g)}" data-learners="" class="w-full text-left h-9 px-3 rounded-lg text-sm font-medium flex items-center justify-between ${active ? 'bg-indigo-600 text-white font-semibold' : n ? 'text-slate-700 hover:bg-slate-100' : 'text-slate-400 hover:bg-slate-100'}">${esc(gradeName(g))}<span class="text-xs ${active ? 'text-white/80' : 'text-slate-400'}">${n}</span></button>`;
+                    if (alsAny.has(g)) {
+                        const aActive = filters.grade === g && filters.learners === 'als', an = alsCounts.get(g) || 0;
+                        b += `<button type="button" data-action="grade-pick" data-grade="${esc(g)}" data-learners="als" class="w-full text-left h-9 pl-7 pr-3 rounded-lg text-sm font-medium flex items-center justify-between ${aActive ? 'bg-indigo-600 text-white font-semibold' : an ? 'text-slate-700 hover:bg-slate-100' : 'text-slate-400 hover:bg-slate-100'}"><span class="flex items-center gap-1.5"><span class="text-[11px] font-bold px-1.5 rounded ${aActive ? 'bg-white/20' : 'bg-gold-100 text-gold-700'}">ALS</span> ${esc(gradeName(g))}</span><span class="text-xs ${aActive ? 'text-white/80' : 'text-slate-400'}">${an}</span></button>`;
+                    }
+                    return b;
                 }).join('') + '</div></div>';
         });
         nav.innerHTML = html;
@@ -2172,6 +2200,12 @@
         const anyGrade = new Set(lessons.map(L => L.grade));
         const gList = ALL_GRADES.filter(g => anyGrade.has(g)).concat(['1', '2', '3', '4'].map(k => 'ks:' + k).filter(g => anyGrade.has(g)));
         html += row('Grade', chip('grade', '', 'All', null, !filters.grade) + gList.map(g => chip('grade', g, g.startsWith('ks:') ? `KS${g.slice(3)} (no grade)` : g.replace('Kindergarten', 'Kinder'), gCounts.get(g) || 0, filters.grade === g)).join(''), 'lg:hidden');
+
+        // Learners (shown once ALS lessons exist)
+        if (lessons.some(L => L.als)) {
+            const lCounts = countBy('learners', L => L.als ? 'als' : 'regular');
+            html += row('Learners', chip('learners', '', 'All learners', null, !filters.learners) + chip('learners', 'regular', 'Regular class', lCounts.get('regular') || 0, filters.learners === 'regular') + chip('learners', 'als', 'ALS', lCounts.get('als') || 0, filters.learners === 'als'));
+        }
 
         // Subject
         const sCounts = countBy('subject', L => L.subject);
@@ -2200,6 +2234,7 @@
         const box = document.getElementById('activeFilters');
         const items = [];
         if (filters.grade) items.push(['grade', gradeName(filters.grade)]);
+        if (filters.learners) items.push(['learners', LEARNER_LABEL[filters.learners] || filters.learners]);
         if (filters.subject) items.push(['subject', filters.subject]);
         if (filters.term) items.push(['term', filters.term]);
         if (filters.week) items.push(['week', filters.week]);
@@ -2228,6 +2263,16 @@
         document.getElementById('btnMobileFilters').setAttribute('aria-expanded', String(mobileFiltersOpen));
     }
 
+    // Side index: a grade, or the ALS lessons of a grade.
+    function pickGrade(grade, learners) {
+        const same = filters.grade === grade && (filters.learners === 'als') === (learners === 'als');
+        filters.grade = same ? '' : grade;
+        filters.learners = same ? '' : (learners === 'als' ? 'als' : (filters.learners === 'als' ? '' : filters.learners));
+        if (filters.subject && !lessons.some(L => lessonMatchesFilters(L))) filters.subject = '';
+        pageLimit = PAGE_SIZE;
+        renderAll();
+    }
+
     function setFilter(key, value) {
         if (!(key in filters)) return;
         filters[key] = filters[key] === value && value ? '' : value;
@@ -2238,7 +2283,7 @@
         renderAll();
     }
     function clearAll() {
-        filters.grade = filters.subject = filters.term = filters.week = '';
+        filters.grade = filters.learners = filters.subject = filters.term = filters.week = '';
         document.getElementById('searchInput').value = '';
         if (showFavoritesOnly) toggleFavoritesView(true);
         pageLimit = PAGE_SIZE;
@@ -2249,7 +2294,7 @@
         const L = lessonByKey.get(key);
         if (!L) return;
         document.getElementById('searchInput').value = '';
-        filters.grade = L.grade; filters.subject = L.subject; filters.term = `Term ${L.termNo}`; filters.week = `Week ${L.weekNo}`;
+        filters.grade = L.grade; filters.learners = L.als ? 'als' : ''; filters.subject = L.subject; filters.term = `Term ${L.termNo}`; filters.week = `Week ${L.weekNo}`;
         pageLimit = PAGE_SIZE;
         renderAll();
         scrollToList();
@@ -2316,7 +2361,7 @@
                 <span class="text-xs font-bold text-indigo-700">${items.length} lesson${items.length === 1 ? '' : 's'}</span></div>
             <div class="flex gap-3 overflow-x-auto pb-2 custom-scroll snap-x">` + items.slice(0, 12).map(L => `
             <button type="button" data-action="open-lesson" data-key="${esc(L.key)}" class="snap-start flex-shrink-0 w-52 text-left bg-white border border-slate-200 rounded-xl overflow-hidden hover:border-indigo-400 hover:shadow-md transition-all">
-                <span class="block px-3 py-1 text-[11px] font-bold uppercase tracking-wide ${KS_TAB[L.keyStage] || KS_TAB['2']}">${esc(gradeName(L.grade))}</span>
+                <span class="block px-3 py-1 text-[11px] font-bold uppercase tracking-wide ${KS_TAB[L.keyStage] || KS_TAB['2']}">${esc(lessonGradeLabel(L))}</span>
                 <span class="block p-3">
                     <span class="block font-display font-bold text-slate-900 truncate">${esc(L.subject)}</span>
                     <span class="block text-xs text-slate-500 mt-0.5">Term ${L.termNo} · Week ${L.weekNo} · ${L.files.length} file${L.files.length === 1 ? '' : 's'}</span>
@@ -2368,7 +2413,7 @@
 
         return `
         <article class="relative pt-[23px]">
-            <div class="lesson-tab absolute top-0 left-0 h-[24px] px-3 rounded-tl-lg text-[11px] font-bold uppercase tracking-wider flex items-center gap-1.5 ${KS_TAB[L.keyStage] || KS_TAB['2']}">${esc(gradeName(L.grade))}<span class="opacity-70">· KS${esc(L.keyStage)}</span></div>
+            <div class="lesson-tab absolute top-0 left-0 h-[24px] px-3 rounded-tl-lg text-[11px] font-bold uppercase tracking-wider flex items-center gap-1.5 ${KS_TAB[L.keyStage] || KS_TAB['2']}">${esc(gradeName(L.grade))}${L.als ? '<span class="bg-white text-ink rounded px-1 leading-4">ALS</span>' : ''}<span class="opacity-70">· KS${esc(L.keyStage)}</span></div>
             <div class="bg-white border border-slate-200 rounded-b-xl rounded-tr-xl shadow-[0_2px_0_0_#E9DFD6]">
                 <div class="p-4 sm:p-5 flex items-start gap-3">
                     <div class="flex-grow min-w-0">
@@ -2443,6 +2488,7 @@
         // Heading
         const parts = [];
         if (filters.grade) parts.push(gradeName(filters.grade));
+        if (filters.learners) parts.push(LEARNER_LABEL[filters.learners]);
         if (filters.subject) parts.push(filters.subject);
         if (filters.term) parts.push(filters.week ? `${filters.term}, ${filters.week}` : filters.term);
         let heading = showFavoritesOnly ? 'My Favorites' : query ? 'Search results' : 'All lessons';
@@ -2511,7 +2557,7 @@
         }
         return '';
     }
-    function clearFiltersOnly() { filters.grade = filters.subject = filters.term = filters.week = ''; pageLimit = PAGE_SIZE; renderAll(); }
+    function clearFiltersOnly() { filters.grade = filters.learners = filters.subject = filters.term = filters.week = ''; pageLimit = PAGE_SIZE; renderAll(); }
     function gotoWeek(term, week) { filters.term = term; filters.week = week; document.getElementById('searchInput').value = ''; pageLimit = PAGE_SIZE; renderAll(); scrollToList(); }
 
     function renderSearchFeedback(sr, query, count) {
