@@ -355,6 +355,7 @@
                         <select id="learners" class="w-full rounded-lg border border-slate-300 px-4 py-2 text-slate-800 focus:border-indigo-500 outline-none bg-white">
                             <option value="" selected>Regular class</option>
                             <option value="ALS">ALS (Alternative Learning System)</option>
+                            <option value="SNED">SNED (Special Needs Education)</option>
                         </select>
                     </div>
 
@@ -529,7 +530,7 @@
             <div class="p-5 sm:p-6 overflow-y-auto custom-scroll">
                 <ol class="space-y-3 text-sm text-slate-700 mb-6">
                     <li class="flex gap-3"><span class="font-display font-bold text-indigo-600 w-5 flex-shrink-0">1</span><span>Open your browser and go to <a href="http://tinyurl.com/agnorlrmcsite" target="_blank" rel="noopener" class="text-indigo-700 underline font-medium">tinyurl.com/agnorlrmcsite</a> (ADN-LILRAP – LRMS Initiated LR Access Point), then click <strong>GIYA DRIVE</strong> beside "Home" on the menu.</span></li>
-                    <li class="flex gap-3"><span class="font-display font-bold text-indigo-600 w-5 flex-shrink-0">2</span><span><strong>Find your lesson.</strong> Pick your grade, then the subject, term and week. On a phone, tap <strong>Filters</strong> under the search box. ALS lessons are listed under each grade with an <strong>ALS</strong> tag. For the current week, tap <strong>This week's lessons</strong> in the dark strip at the top.</span></li>
+                    <li class="flex gap-3"><span class="font-display font-bold text-indigo-600 w-5 flex-shrink-0">2</span><span><strong>Find your lesson.</strong> Pick your grade, then the subject, term and week. On a phone, tap <strong>Filters</strong> under the search box. ALS and SNED lessons are listed under each grade with an <strong>ALS</strong> or <strong>SNED</strong> tag. For the current week, tap <strong>This week's lessons</strong> in the dark strip at the top.</span></li>
                     <li class="flex gap-3"><span class="font-display font-bold text-indigo-600 w-5 flex-shrink-0">3</span><span><strong>Or search.</strong> Type a subject, topic, grade or week, like <em>grade 5 math week 3</em>. Short forms (AP, EsP, g5, w3) and small typos still work.</span></li>
                     <li class="flex gap-3"><span class="font-display font-bold text-indigo-600 w-5 flex-shrink-0">4</span><span><strong>Download.</strong> Each lesson card holds its files: the DLL, the slide deck, and other materials such as the BOW. Tap <strong>Preview</strong> to look first, or <strong>Download</strong> to save the file.</span></li>
                     <li class="flex gap-3"><span class="font-display font-bold text-indigo-600 w-5 flex-shrink-0">5</span><span>Tap <strong>All materials</strong> on a card to open the lesson's Drive folder. Tap the <strong>star</strong> to keep a lesson in My Favorites.</span></li>
@@ -781,7 +782,7 @@
         </div>
     </div>
     <script>
-    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxF37IUrS9ZxpfTF2rN0PCbfy1eQ-LsvhklsVF9tXm8t-qM3-J1Sd4nLIv-yD0yFmYw/exec';
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzHMggaxcoz9qwy_9y-73hO_SCo64uS9tixSFxvZJyAPaCHqbMNq6aXgCunBpoAeRv6/exec';
 
     // Bump this when the guide changes so everyone sees it once more.
     const INSTRUCTIONS_VERSION = '2026-12b';
@@ -833,6 +834,7 @@
     // Search short forms: any word in a group also finds the others.
     const SYNONYM_GROUPS = [
         ['als', 'alternative learning system'],
+        ['sned', 'special needs education', 'sped', 'special education'],
         ['math', 'mathematics'], ['eng', 'english'], ['fil', 'filipino'], ['sci', 'science'],
         ['ap', 'araling panlipunan', 'social studies'],
         ['esp', 'edukasyon sa pagpapakatao', 'values education', 'gmrc'],
@@ -871,6 +873,11 @@
     let suggestIndex = -1;
     let suppressHash = false;
     const filters = { grade: '', learners: '', subject: '', term: '', week: '' };
+    // Learner groups available for every grade level ('' = regular class)
+    const LEARNER_GROUPS = ['ALS', 'SNED'];
+    const LEARNER_SEARCH = { ALS: 'als alternative learning system', SNED: 'sned special needs education sped special education' };
+    const GROUP_BADGE = { ALS: 'bg-gold-100 text-gold-700', SNED: 'bg-sky-100 text-sky-800' };
+    function groupOf(v) { const x = String(v || '').trim().toUpperCase(); return LEARNER_GROUPS.includes(x) ? x : ''; }
 
     let favorites = loadJSON('giyaFavorites', []);
     if (!Array.isArray(favorites)) favorites = [];
@@ -1024,7 +1031,7 @@
 
     function indexItem(item) {
         const p = parseTerm(item.term);
-        const meta = canon(`${item.gradeLevel || ''} ks${item.keyStage} term${p.term} week${p.week} ${item.schoolLevel} ${fileRole(item).role} ${item.learners === 'ALS' ? 'als alternative learning system' : 'regular'}`);
+        const meta = canon(`${item.gradeLevel || ''} ks${item.keyStage} term${p.term} week${p.week} ${item.schoolLevel} ${fileRole(item).role} ${LEARNER_SEARCH[item.learners] || 'regular'}`);
         const txt = { file: canon(`${item.fileName} ${item.originalName || ''}`), subj: canon(item.subject), meta: meta, name: canon(item.name), note: canon(item.attachmentLink) };
         const tok = {};
         for (const f in txt) tok[f] = tokenSet(txt[f]);
@@ -1048,10 +1055,10 @@
         const map = new Map();
         analyticsData.forEach(item => {
             const g = item.gradeLevel || `ks:${item.keyStage}`;
-            const key = [String(item.name).trim().toUpperCase(), String(item.subject).trim().toUpperCase(), g, item.term, item.learners === 'ALS' ? 'ALS' : ''].join('|');
+            const key = [String(item.name).trim().toUpperCase(), String(item.subject).trim().toUpperCase(), g, item.term, groupOf(item.learners)].join('|');
             let L = map.get(key);
             if (!L) {
-                L = { key, name: item.name, als: item.learners === 'ALS', subject: String(item.subject || '').trim(), grade: g, gradeLevel: item.gradeLevel || '', keyStage: String(item.keyStage), schoolLevel: item.schoolLevel, term: item.term, termNo: item._termNo, weekNo: item._weekNo, files: [], latest: 0, downloads: 0, updatedAt: null, folderUrl: '', notes: [] };
+                L = { key, name: item.name, group: groupOf(item.learners), subject: String(item.subject || '').trim(), grade: g, gradeLevel: item.gradeLevel || '', keyStage: String(item.keyStage), schoolLevel: item.schoolLevel, term: item.term, termNo: item._termNo, weekNo: item._weekNo, files: [], latest: 0, downloads: 0, updatedAt: null, folderUrl: '', notes: [] };
                 map.set(key, L);
             }
             L.files.push(item);
@@ -1643,7 +1650,7 @@
                 document.getElementById('subjectOther').value = d.subject;
             }
         }
-        document.getElementById('learners').value = d.learners === 'ALS' ? 'ALS' : '';
+        document.getElementById('learners').value = groupOf(d.learners);
         setSelect('term', d.term);
         setSelect('week', d.week);
     }
@@ -1823,7 +1830,8 @@
         if (!grade || !subject || !term || !week || !TYPE_SUFFIX[fileType]) return '';
         const g = grade === 'Kindergarten' ? 'KINDERGARTEN' : namePart(grade);
         const parts = [g];
-        if (document.getElementById('learners').value === 'ALS') parts.push('ALS');
+        const grp = groupOf(document.getElementById('learners').value);
+        if (grp) parts.push(grp);
         return parts.concat([namePart(subject), 'TERM', term.slice(5), 'WEEK', Number(week.slice(5)), TYPE_SUFFIX[fileType]]).join('_') + fileExt(originalName);
     }
     function updateSavedNames() {
@@ -1874,7 +1882,7 @@
             schoolLevel: document.getElementById('schoolLevel').value,
             keyStage: document.getElementById('keyStage').value,
             gradeLevel: document.getElementById('gradeLevel').value,
-            learners: document.getElementById('learners').value === 'ALS' ? 'ALS' : '',
+            learners: groupOf(document.getElementById('learners').value),
             term: document.getElementById('term').value + ' - ' + document.getElementById('week').value,
             attachmentLink: document.getElementById('attachmentLink').value.trim(),
             files: files
@@ -1979,7 +1987,7 @@
     // After an upload, tell the developer when the lesson now has its Quality Assurance certificate.
     async function notifyCertificate(subject, gradeLevel, term, learners) {
         await fetchAnalyticsFromBackend();
-        const key = [String(authDisplayName).trim().toUpperCase(), String(subject).trim().toUpperCase(), gradeLevel, term, learners === 'ALS' ? 'ALS' : ''].join('|');
+        const key = [String(authDisplayName).trim().toUpperCase(), String(subject).trim().toUpperCase(), gradeLevel, term, groupOf(learners)].join('|');
         const L = lessonByKey.get(key);
         if (L && lessonHasCertificate(L)) setTimeout(() => showToast('Quality Assurance certificate issued for this lesson.', 'success'), 600);
     }
@@ -2140,8 +2148,8 @@
     // ---------------------------------------------------------------
     function lessonMatchesFilters(L, skip) {
         if (skip !== 'grade' && filters.grade && L.grade !== filters.grade) return false;
-        if (skip !== 'learners' && filters.learners === 'als' && !L.als) return false;
-        if (skip !== 'learners' && filters.learners === 'regular' && L.als) return false;
+        if (skip !== 'learners' && filters.learners === 'regular' && L.group) return false;
+        if (skip !== 'learners' && filters.learners && filters.learners !== 'regular' && L.group !== filters.learners.toUpperCase()) return false;
         if (skip !== 'subject' && filters.subject && L.subject !== filters.subject) return false;
         if (skip !== 'term' && filters.term && `Term ${L.termNo}` !== filters.term) return false;
         if (skip !== 'week' && filters.week && `Week ${L.weekNo}` !== filters.week) return false;
@@ -2153,8 +2161,8 @@
         return counts;
     }
     function gradeName(g) { return g.startsWith('ks:') ? `Key Stage ${g.slice(3)} (grade not set)` : g; }
-    function lessonGradeLabel(L) { return gradeName(L.grade) + (L.als ? ' · ALS' : ''); }
-    const LEARNER_LABEL = { als: 'ALS', regular: 'Regular class' };
+    function lessonGradeLabel(L) { return gradeName(L.grade) + (L.group ? ' · ' + L.group : ''); }
+    const LEARNER_LABEL = { als: 'ALS', sned: 'SNED', regular: 'Regular class' };
 
     function chip(key, value, label, count, active, disabled) {
         const base = 'chip h-9 px-3.5 rounded-full text-sm font-semibold border transition-colors flex items-center gap-1.5 flex-shrink-0';
@@ -2168,21 +2176,27 @@
         const nav = document.getElementById('gradeIndex');
         let html = `<button type="button" data-action="filter" data-key="grade" data-value="" class="w-full text-left h-9 px-3 rounded-lg text-sm font-semibold flex items-center justify-between ${!filters.grade ? 'bg-indigo-600 text-white' : 'text-slate-700 hover:bg-slate-100'}">All grades <span class="text-xs ${!filters.grade ? 'text-white/80' : 'text-slate-400'}">${[...counts.values()].reduce((a, b) => a + b, 0)}</span></button>`;
         const anyGrade = new Set(lessons.map(L => L.grade));
-        const alsCounts = new Map();
-        lessons.forEach(L => { if (L.als && lessonMatchesFilters(L, 'grade') && (filters.learners !== 'regular')) alsCounts.set(L.grade, (alsCounts.get(L.grade) || 0) + 1); });
-        const alsAny = new Set(lessons.filter(L => L.als).map(L => L.grade));
+        const groupCounts = new Map(), groupAny = new Map();   // "Grade 5|ALS" -> count
+        lessons.forEach(L => {
+            if (!L.group) return;
+            const k = L.grade + '|' + L.group;
+            groupAny.set(k, true);
+            if (lessonMatchesFilters(L, 'grade') && filters.learners !== 'regular') groupCounts.set(k, (groupCounts.get(k) || 0) + 1);
+        });
         ['1', '2', '3', '4'].forEach(ks => {
             const grades = GRADES_BY_KS[ks].filter(g => anyGrade.has(g));
             if (anyGrade.has('ks:' + ks)) grades.push('ks:' + ks);
             if (!grades.length) return;
             html += `<div><p class="text-[11px] font-bold uppercase tracking-[0.12em] text-slate-400 mb-1.5 pl-3 border-l-4 ${ks === '1' ? 'border-gold-400' : ks === '2' ? 'border-indigo-600' : ks === '3' ? 'border-ink' : 'border-indigo-900'}">${esc(KS_LABEL[ks])}</p><div class="space-y-0.5">` +
                 grades.map(g => {
-                    const active = filters.grade === g && filters.learners !== 'als', n = counts.get(g) || 0;
+                    const active = filters.grade === g && !LEARNER_GROUPS.includes(filters.learners.toUpperCase()), n = counts.get(g) || 0;
                     let b = `<button type="button" data-action="grade-pick" data-grade="${esc(g)}" data-learners="" class="w-full text-left h-9 px-3 rounded-lg text-sm font-medium flex items-center justify-between ${active ? 'bg-indigo-600 text-white font-semibold' : n ? 'text-slate-700 hover:bg-slate-100' : 'text-slate-400 hover:bg-slate-100'}">${esc(gradeName(g))}<span class="text-xs ${active ? 'text-white/80' : 'text-slate-400'}">${n}</span></button>`;
-                    if (alsAny.has(g)) {
-                        const aActive = filters.grade === g && filters.learners === 'als', an = alsCounts.get(g) || 0;
-                        b += `<button type="button" data-action="grade-pick" data-grade="${esc(g)}" data-learners="als" class="w-full text-left h-9 pl-7 pr-3 rounded-lg text-sm font-medium flex items-center justify-between ${aActive ? 'bg-indigo-600 text-white font-semibold' : an ? 'text-slate-700 hover:bg-slate-100' : 'text-slate-400 hover:bg-slate-100'}"><span class="flex items-center gap-1.5"><span class="text-[11px] font-bold px-1.5 rounded ${aActive ? 'bg-white/20' : 'bg-gold-100 text-gold-700'}">ALS</span> ${esc(gradeName(g))}</span><span class="text-xs ${aActive ? 'text-white/80' : 'text-slate-400'}">${an}</span></button>`;
-                    }
+                    LEARNER_GROUPS.forEach(grp => {
+                        const k = g + '|' + grp;
+                        if (!groupAny.has(k)) return;
+                        const aActive = filters.grade === g && filters.learners === grp.toLowerCase(), an = groupCounts.get(k) || 0;
+                        b += `<button type="button" data-action="grade-pick" data-grade="${esc(g)}" data-learners="${grp.toLowerCase()}" class="w-full text-left h-9 pl-7 pr-3 rounded-lg text-sm font-medium flex items-center justify-between ${aActive ? 'bg-indigo-600 text-white font-semibold' : an ? 'text-slate-700 hover:bg-slate-100' : 'text-slate-400 hover:bg-slate-100'}"><span class="flex items-center gap-1.5"><span class="text-[11px] font-bold px-1.5 rounded ${aActive ? 'bg-white/20' : GROUP_BADGE[grp]}">${grp}</span> ${esc(gradeName(g))}</span><span class="text-xs ${aActive ? 'text-white/80' : 'text-slate-400'}">${an}</span></button>`;
+                    });
                     return b;
                 }).join('') + '</div></div>';
         });
@@ -2201,10 +2215,12 @@
         const gList = ALL_GRADES.filter(g => anyGrade.has(g)).concat(['1', '2', '3', '4'].map(k => 'ks:' + k).filter(g => anyGrade.has(g)));
         html += row('Grade', chip('grade', '', 'All', null, !filters.grade) + gList.map(g => chip('grade', g, g.startsWith('ks:') ? `KS${g.slice(3)} (no grade)` : g.replace('Kindergarten', 'Kinder'), gCounts.get(g) || 0, filters.grade === g)).join(''), 'lg:hidden');
 
-        // Learners (shown once ALS lessons exist)
-        if (lessons.some(L => L.als)) {
-            const lCounts = countBy('learners', L => L.als ? 'als' : 'regular');
-            html += row('Learners', chip('learners', '', 'All learners', null, !filters.learners) + chip('learners', 'regular', 'Regular class', lCounts.get('regular') || 0, filters.learners === 'regular') + chip('learners', 'als', 'ALS', lCounts.get('als') || 0, filters.learners === 'als'));
+        // Learners (shown once ALS or SNED lessons exist)
+        const presentGroups = LEARNER_GROUPS.filter(grp => lessons.some(L => L.group === grp));
+        if (presentGroups.length) {
+            const lCounts = countBy('learners', L => L.group ? L.group.toLowerCase() : 'regular');
+            html += row('Learners', chip('learners', '', 'All learners', null, !filters.learners) + chip('learners', 'regular', 'Regular class', lCounts.get('regular') || 0, filters.learners === 'regular') +
+                presentGroups.map(grp => chip('learners', grp.toLowerCase(), grp, lCounts.get(grp.toLowerCase()) || 0, filters.learners === grp.toLowerCase())).join(''));
         }
 
         // Subject
@@ -2263,11 +2279,12 @@
         document.getElementById('btnMobileFilters').setAttribute('aria-expanded', String(mobileFiltersOpen));
     }
 
-    // Side index: a grade, or the ALS lessons of a grade.
+    // Side index: a grade, or the ALS / SNED lessons of a grade.
     function pickGrade(grade, learners) {
-        const same = filters.grade === grade && (filters.learners === 'als') === (learners === 'als');
+        const isGroup = v => !!v && v !== 'regular';
+        const same = filters.grade === grade && (isGroup(learners) ? filters.learners === learners : !isGroup(filters.learners));
         filters.grade = same ? '' : grade;
-        filters.learners = same ? '' : (learners === 'als' ? 'als' : (filters.learners === 'als' ? '' : filters.learners));
+        filters.learners = same ? '' : (isGroup(learners) ? learners : (isGroup(filters.learners) ? '' : filters.learners));
         if (filters.subject && !lessons.some(L => lessonMatchesFilters(L))) filters.subject = '';
         pageLimit = PAGE_SIZE;
         renderAll();
@@ -2294,7 +2311,7 @@
         const L = lessonByKey.get(key);
         if (!L) return;
         document.getElementById('searchInput').value = '';
-        filters.grade = L.grade; filters.learners = L.als ? 'als' : ''; filters.subject = L.subject; filters.term = `Term ${L.termNo}`; filters.week = `Week ${L.weekNo}`;
+        filters.grade = L.grade; filters.learners = L.group ? L.group.toLowerCase() : ''; filters.subject = L.subject; filters.term = `Term ${L.termNo}`; filters.week = `Week ${L.weekNo}`;
         pageLimit = PAGE_SIZE;
         renderAll();
         scrollToList();
@@ -2413,7 +2430,7 @@
 
         return `
         <article class="relative pt-[23px]">
-            <div class="lesson-tab absolute top-0 left-0 h-[24px] px-3 rounded-tl-lg text-[11px] font-bold uppercase tracking-wider flex items-center gap-1.5 ${KS_TAB[L.keyStage] || KS_TAB['2']}">${esc(gradeName(L.grade))}${L.als ? '<span class="bg-white text-ink rounded px-1 leading-4">ALS</span>' : ''}<span class="opacity-70">· KS${esc(L.keyStage)}</span></div>
+            <div class="lesson-tab absolute top-0 left-0 h-[24px] px-3 rounded-tl-lg text-[11px] font-bold uppercase tracking-wider flex items-center gap-1.5 ${KS_TAB[L.keyStage] || KS_TAB['2']}">${esc(gradeName(L.grade))}${L.group ? `<span class="bg-white text-ink rounded px-1 leading-4">${L.group}</span>` : ''}<span class="opacity-70">· KS${esc(L.keyStage)}</span></div>
             <div class="bg-white border border-slate-200 rounded-b-xl rounded-tr-xl shadow-[0_2px_0_0_#E9DFD6]">
                 <div class="p-4 sm:p-5 flex items-start gap-3">
                     <div class="flex-grow min-w-0">
