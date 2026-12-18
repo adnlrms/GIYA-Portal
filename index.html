@@ -791,7 +791,7 @@
         </div>
     </div>
     <script>
-    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxvRq6ebap8C-b4l0yhZwFoI7Ye33uppYouDmv-Iekx-XwaW-XWlEKt4inIEFr9AYWX/exec';
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzNMW4J_2pi0JyQsyIAfTslEKPNkhT9g2gAIueuHO77KaXCNKgPpVrpCWP_kepOnQm8/exec';
 
     // Bump this when the guide changes so everyone sees it once more.
     const INSTRUCTIONS_VERSION = '2026-12b';
@@ -1698,13 +1698,14 @@
         if (groupOf(p.learners)) parts.push(groupOf(p.learners));
         return parts.concat([namePart(p.subject), 'TERM', t[1], 'WEEK', Number(t[2]), TYPE_SUFFIX[type]]).join('_') + fileExt(p.name);
     }
-    function pendingItemHtml(p, admin) {
+    function pendingItemHtml(p, admin, selectable) {
         const ft = fileTypeInfo(p.name);
         const opts = Object.keys(ROLE_INFO).map(k => `<option value="${esc(k)}"${p.type === k ? ' selected' : ''}>${esc(k === 'Other' ? 'Other material' : k)}</option>`).join('');
         const lesson = `${p.subject} · ${p.gradeLevel}${p.learners ? ' · ' + p.learners : ''} · ${p.term.replace(' - ', ', ')}`;
         return `
         <li class="p-3 bg-white border border-gold-200 rounded-lg" data-pending="${esc(p.fileId)}">
             <div class="flex items-start gap-2">
+                ${selectable ? `<input type="checkbox" data-pending-check="${esc(p.fileId)}" aria-label="Select ${esc(p.name)}" class="mt-1 w-5 h-5 rounded border-slate-300 accent-indigo-600 flex-shrink-0 cursor-pointer">` : ''}
                 <i class="ph ${ft.icon} ${ft.color} text-2xl flex-shrink-0"></i>
                 <div class="min-w-0 flex-grow">
                     <p class="text-sm font-semibold text-slate-800 break-all">${esc(p.name)}</p>
@@ -1741,6 +1742,95 @@
             if (announce && myPending.length) setTimeout(() => showToast(`${myPending.length} file${myPending.length === 1 ? '' : 's'} found in your Drive folder ${myPending.length === 1 ? 'is' : 'are'} waiting for your approval. Open My Uploads.`, 'info'), 900);
         } catch (e) {}
     }
+    // Batch toolbar: Select all + Approve selected + Skip selected
+    function batchBarHtml(scope) {
+        return `<div class="flex flex-wrap items-center gap-2 mb-2" data-batch-bar="${scope}">
+            <label class="h-9 px-2 flex items-center gap-2 text-sm font-semibold text-slate-700 cursor-pointer"><input type="checkbox" data-select-all="${scope}" class="w-5 h-5 rounded border-slate-300 accent-indigo-600"> Select all</label>
+            <button type="button" data-batch="approve" data-scope="${scope}" disabled class="h-9 px-3 rounded-md bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 disabled:cursor-not-allowed text-white text-sm font-bold flex items-center gap-1"><i class="ph ph-checks"></i> <span>Approve selected (<span data-batch-count>0</span>)</span></button>
+            <button type="button" data-batch="skip" data-scope="${scope}" disabled class="h-9 px-3 rounded-md bg-white border border-slate-200 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed text-slate-600 text-sm font-bold">Skip selected</button>
+        </div>`;
+    }
+    function batchContainer(scope) { return document.getElementById(scope === 'admin' ? 'adminPendingBody' : 'pendingBox'); }
+    function updateBatchBar(scope) {
+        const box = batchContainer(scope);
+        if (!box) return;
+        const checks = [...box.querySelectorAll('[data-pending-check]')];
+        const n = checks.filter(c => c.checked).length;
+        box.querySelectorAll('[data-batch-count]').forEach(el => el.textContent = n);
+        box.querySelectorAll('[data-batch]').forEach(b => b.disabled = n === 0);
+        const all = box.querySelector('[data-select-all]');
+        if (all) { all.checked = n > 0 && n === checks.length; all.indeterminate = n > 0 && n < checks.length; }
+    }
+    document.addEventListener('change', (e) => {
+        const t = e.target;
+        if (!t || !t.dataset) return;
+        if (t.dataset.selectAll) {
+            batchContainer(t.dataset.selectAll).querySelectorAll('[data-pending-check]').forEach(c => c.checked = t.checked);
+            updateBatchBar(t.dataset.selectAll);
+        } else if (t.dataset.pendingCheck) {
+            updateBatchBar(t.closest('#adminPendingBody') ? 'admin' : 'mine');
+        }
+    });
+    document.addEventListener('click', (e) => {
+        const b = e.target.closest('[data-batch]');
+        if (b && !b.disabled) batchDecide(b.dataset.scope, b.dataset.batch, b);
+    });
+
+    async function batchDecide(scope, decision, btn) {
+        const admin = scope === 'admin';
+        const box = batchContainer(scope);
+        const list = admin ? adminPending : myPending;
+        const ids = [...box.querySelectorAll('[data-pending-check]:checked')].map(c => c.dataset.pendingCheck);
+        const items = ids.map(id => {
+            const p = list.find(x => x.fileId === id);
+            const sel = box.querySelector(`[data-pending-type="${CSS.escape(id)}"]`);
+            return p ? { fileId: id, fileType: sel ? sel.value : p.type, name: p.name } : null;
+        }).filter(Boolean);
+        if (!items.length) return;
+        const verb = decision === 'approve' ? 'Approve' : 'Skip';
+        const okay = await confirmDialog({
+            title: `${verb} ${items.length} file${items.length === 1 ? '' : 's'}?`,
+            message: decision === 'approve'
+                ? 'Each file is renamed to the standard name and published in GIYA Drive with the file type chosen for it.'
+                : 'These files stay in Drive but will not be published, and you will not be asked about them again.',
+            lines: items.map(i => decision === 'approve' ? `${i.name}  →  ${i.fileType === 'Other' ? 'Other material' : i.fileType}` : i.name),
+            confirmText: `${verb} ${items.length}`
+        });
+        if (!okay) return;
+        const buttons = box.querySelectorAll('[data-batch], [data-pending-check], [data-select-all]');
+        buttons.forEach(x => x.disabled = true);
+        const original = btn.innerHTML;
+        let done = 0, okCount = 0;
+        const failures = [];
+        let queue = items.map(i => ({ fileId: i.fileId, fileType: i.fileType }));
+        try {
+            while (queue.length) {
+                const chunk = queue.slice(0, 10);
+                queue = queue.slice(10);
+                btn.textContent = `${decision === 'approve' ? 'Approving' : 'Skipping'} ${Math.min(done + chunk.length, items.length)} of ${items.length}...`;
+                const payload = admin ? { action: 'adminBatchPending', decision, items: chunk } : { action: 'batchMyPending', token: authToken, decision, items: chunk };
+                const result = admin ? await adminApi(payload) : await api(payload);
+                if (!admin && handleSessionExpired(result)) return;
+                if (result.status !== 'success') { failures.push(result.message || 'Request failed'); break; }
+                (result.results || []).forEach(r => {
+                    if (r.status === 'success') okCount++;
+                    else failures.push(`${(items.find(i => i.fileId === r.fileId) || {}).name || r.fileId}: ${r.message}`);
+                });
+                // anything the server didn't reach (time limit) goes back in the queue
+                (result.left || []).forEach(id => { const it = chunk.find(c => c.fileId === id); if (it) queue.push(it); });
+                done += chunk.length - (result.left || []).length;
+            }
+        } catch (e) { failures.push('Network error. Some files may not have been processed; refresh to see what is left.'); }
+        btn.innerHTML = original;
+        const word = decision === 'approve' ? 'approved and published' : 'skipped';
+        if (okCount) showToast(`${okCount} file${okCount === 1 ? '' : 's'} ${word}.`, 'success');
+        if (failures.length) {
+            await confirmDialog({ title: `${failures.length} file${failures.length === 1 ? '' : 's'} could not be ${decision === 'approve' ? 'approved' : 'skipped'}`, message: 'The others went through. These need another look:', lines: failures, confirmText: 'OK', hideCancel: true });
+        }
+        if (decision === 'approve' && okCount) { lastDataHash = ''; fetchAnalyticsFromBackend(); if (!admin) refreshMyUploads(); }
+        if (admin) loadAllPending(); else refreshMyPending(false);
+    }
+
     function renderMyPending() {
         const box = document.getElementById('pendingBox');
         const badge = document.getElementById('pendingBadge');
@@ -1750,7 +1840,8 @@
         box.innerHTML = `<div class="rounded-xl bg-gold-50 border border-gold-200 p-3">
             <p class="text-sm font-bold text-slate-800 flex items-center gap-1.5"><i class="ph ph-hourglass-medium text-gold-600"></i> Waiting for your approval (${myPending.length})</p>
             <p class="text-xs text-slate-600 mt-1 mb-3">These files were put straight into your lesson folders in Drive. Check each one, then approve it to rename it and publish it in GIYA Drive.</p>
-            <ul class="space-y-2">${myPending.map(p => pendingItemHtml(p, false)).join('')}</ul></div>`;
+            ${myPending.length > 1 ? batchBarHtml('mine') : ''}
+            <ul class="space-y-2">${myPending.map(p => pendingItemHtml(p, false, myPending.length > 1)).join('')}</ul></div>`;
         box.classList.remove('hidden');
     }
     async function decidePending(fileId, decision, admin, btn) {
@@ -1788,7 +1879,7 @@
             const lc = result.lastCheck;
             const when = lc && lc.at ? `Last checked ${esc(timeSince(lc.at))}.` : 'Not checked yet: run installHourlyFolderCheck once in Apps Script, or press Check folders now.';
             body.innerHTML = `<p class="mb-2">${when}</p>` + (adminPending.length
-                ? `<ul class="space-y-2 max-h-72 overflow-y-auto custom-scroll pr-1">${adminPending.map(p => pendingItemHtml(p, true)).join('')}</ul>`
+                ? (adminPending.length > 1 ? batchBarHtml('admin') : '') + `<ul class="space-y-2 max-h-72 overflow-y-auto custom-scroll pr-1">${adminPending.map(p => pendingItemHtml(p, true, adminPending.length > 1)).join('')}</ul>`
                 : '<p class="text-slate-500">Nothing is waiting for approval.</p>');
         } catch (e) { body.innerHTML = '<span class="text-red-500">Network Error</span>'; }
     }
