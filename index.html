@@ -461,6 +461,9 @@
                     <i class="ph ph-eye text-indigo-600"></i> Document Preview
                 </h3>
                 <div class="flex items-center gap-3 w-full sm:w-auto justify-end">
+                    <a id="previewDriveBtn" href="#" target="_blank" rel="noopener" class="bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 px-4 py-2.5 rounded-lg font-bold transition-colors flex items-center gap-2 text-sm justify-center flex-1 sm:flex-none" title="Open the file in Google Drive">
+                        <i class="ph ph-arrow-square-out text-lg"></i> Open in Google Drive
+                    </a>
                     <a id="previewDownloadBtn" href="#" target="_blank" rel="noopener" data-action="download" class="bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2.5 rounded-lg font-bold transition-colors shadow-sm flex items-center gap-2 text-sm w-full sm:w-auto justify-center">
                         <i class="ph ph-download-simple text-lg"></i> Download Full File
                     </a>
@@ -470,7 +473,7 @@
             <div class="flex-grow bg-[#141414] relative overflow-hidden">
                 <!-- Visual Block Overlay to physically hide Google's Native Toolbar -->
                 <div class="absolute top-0 left-0 w-full h-[56px] bg-[#141414] z-20 flex items-center justify-center border-b border-[#2a2a2a] pointer-events-auto">
-                    <p class="text-xs font-medium text-slate-400 flex items-center gap-2 tracking-wider uppercase"><i class="ph ph-eye text-slate-500 text-lg"></i> Preview · use Download for the full file</p>
+                    <p class="text-xs sm:text-sm font-medium text-slate-300 flex items-center gap-2 px-3 text-center"><i class="ph ph-info text-slate-400 text-lg flex-shrink-0"></i> Preview not showing or shows an error? Tap <strong class="text-white">Open in Google Drive</strong> or <strong class="text-white">Download</strong>.</p>
                 </div>
                 
                 <div id="previewSpinner" class="absolute inset-0 flex flex-col items-center justify-center text-slate-400 gap-3 z-0">
@@ -478,6 +481,15 @@
                     <p class="text-sm font-medium">Loading Document Preview...</p>
                 </div>
                 <iframe id="previewIframe" class="w-full h-full relative z-10 border-0" src="" onload="document.getElementById('previewSpinner').classList.add('hidden')"></iframe>
+                <div id="previewTooBig" class="hidden absolute inset-0 z-30 bg-slate-50 flex flex-col items-center justify-center text-center px-6 gap-3">
+                    <i class="ph ph-file-x text-5xl text-slate-400"></i>
+                    <p class="font-display text-xl font-bold text-slate-900">This file is too large to preview here</p>
+                    <p id="previewTooBigText" class="text-sm text-slate-600 max-w-md"></p>
+                    <div class="flex flex-wrap justify-center gap-2 mt-2">
+                        <a id="previewTooBigDrive" href="#" target="_blank" rel="noopener" class="h-11 px-5 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 text-sm font-bold flex items-center gap-2"><i class="ph ph-arrow-square-out text-lg"></i> Open in Google Drive</a>
+                        <a id="previewTooBigDownload" href="#" target="_blank" rel="noopener" data-action="download" class="h-11 px-5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold flex items-center gap-2"><i class="ph ph-download-simple text-lg"></i> Download</a>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
@@ -796,6 +808,7 @@
     // Bump this when the guide changes so everyone sees it once more.
     const INSTRUCTIONS_VERSION = '2026-12b';
     const MAX_FILE_MB = 35;
+    const PREVIEW_MAX_MB = 50;   // larger Word/PowerPoint files skip Google's preview (it fails on them)
     const POLL_MS = 60000;
     const PAGE_SIZE = 30;
     const MIN_PASSWORD_LENGTH = 8;
@@ -2964,9 +2977,22 @@
         const url = item.fileUrl;
         if (!url || !isGoogleUrl(url)) { showToast("No preview available.", "error"); return; }
         const previewUrl = url.replace(/\/(view|edit)([?#].*)?$/, '/preview');
+        const viewUrl = url.replace(/\/(preview|edit)([?#].*)?$/, '/view');
         const modal = document.getElementById('previewModal');
         const content = document.getElementById('previewModalContent');
-        document.getElementById('previewSpinner').classList.remove('hidden');
+        document.getElementById('previewDriveBtn').href = safeUrl(viewUrl);
+        // Google can't preview very large Word/PowerPoint files: say so instead of showing Google's error page.
+        const kind = fileTypeInfo(item.fileName).label;
+        const tooBig = (kind === 'PPTX' || kind === 'DOCX') && Number(item.size) > PREVIEW_MAX_MB * 1024 * 1024;
+        const panel = document.getElementById('previewTooBig');
+        panel.classList.toggle('hidden', !tooBig);
+        if (tooBig) {
+            document.getElementById('previewTooBigText').textContent = `This ${kind === 'PPTX' ? 'slide deck' : 'document'} is ${formatSize(item.size)}. Google can only preview ${kind === 'PPTX' ? 'PowerPoint' : 'Word'} files up to about ${PREVIEW_MAX_MB} MB. Open it in Google Drive or download it to view it.`;
+            document.getElementById('previewTooBigDrive').href = safeUrl(viewUrl);
+            const dl2 = document.getElementById('previewTooBigDownload');
+            dl2.href = getDirectDownloadUrl(url); dl2.dataset.id = item.id;
+        }
+        document.getElementById('previewSpinner').classList.toggle('hidden', tooBig);
         const title = document.getElementById('previewModalTitle');
         title.innerHTML = '<i class="ph ph-eye text-indigo-600 mr-2"></i> ';
         title.appendChild(document.createTextNode(item.fileName));
@@ -2975,7 +3001,7 @@
         dl.dataset.id = item.id;
         modal.classList.remove('hidden');
         setTimeout(() => { modal.classList.remove('opacity-0'); content.classList.replace('scale-95', 'scale-100'); }, 10);
-        document.getElementById('previewIframe').src = previewUrl;
+        document.getElementById('previewIframe').src = tooBig ? '' : previewUrl;
     }
     function closePreview() {
         const modal = document.getElementById('previewModal');
