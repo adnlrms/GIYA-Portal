@@ -315,7 +315,7 @@
                 
                 <div class="flex border-b border-slate-200 mb-5 -mt-2">
                     <button type="button" onclick="switchUploaderTab('upload')" id="uTab-upload" class="flex-1 py-2 text-xs font-bold text-indigo-600 border-b-2 border-indigo-600 transition-colors">Upload</button>
-                    <button type="button" onclick="switchUploaderTab('mine')" id="uTab-mine" class="flex-1 py-2 text-xs font-bold text-slate-400 border-b-2 border-transparent transition-colors hover:text-indigo-600">My Uploads <span id="myUploadsCount" class="ml-0.5 text-[10px] bg-slate-100 text-slate-500 px-1.5 py-0.5 rounded-full">0</span></button>
+                    <button type="button" onclick="switchUploaderTab('mine')" id="uTab-mine" class="flex-1 py-2 text-xs font-bold text-slate-400 border-b-2 border-transparent transition-colors hover:text-indigo-600">My Uploads <span id="myUploadsCount" class="ml-0.5 text-[10px] bg-slate-100 text-slate-500 px-1.5 py-0.5 rounded-full">0</span><span id="pendingBadge" class="hidden ml-0.5 text-[10px] bg-gold-400 text-ink px-1.5 py-0.5 rounded-full" title="Files waiting for your approval">0</span></button>
                     <button type="button" onclick="switchUploaderTab('account')" id="uTab-account" class="flex-1 py-2 text-xs font-bold text-slate-400 border-b-2 border-transparent transition-colors hover:text-indigo-600">Account</button>
                 </div>
 
@@ -429,6 +429,7 @@
 
                 <!-- MY UPLOADS PANEL -->
                 <div id="uPanel-mine" class="hidden">
+                    <div id="pendingBox" class="hidden mb-5"></div>
                     <p class="text-xs text-slate-500 mb-3">Replace a file with a corrected version (keeps its downloads and favorites) or delete it.</p>
                     <ul id="myUploadsList" class="space-y-2 max-h-[520px] overflow-y-auto custom-scroll pr-1">
                         <li class="text-slate-400 text-xs italic text-center py-4">Loading your uploads...</li>
@@ -755,6 +756,14 @@
                         </div>
                         <div id="driveCountBody" class="text-xs text-slate-500 mt-2">Counted every night at 2 AM. Press Check to see the latest count.</div>
                     </div>
+                    <div class="bg-gold-50 border border-gold-200 rounded-xl p-3 mb-3 flex-shrink-0">
+                        <div class="flex items-center gap-2">
+                            <p class="text-xs font-bold text-slate-700 uppercase tracking-wider flex-grow flex items-center gap-1"><i class="ph ph-hourglass-medium"></i> Waiting for approval</p>
+                            <button onclick="loadAllPending()" class="text-indigo-700 border border-indigo-200 bg-white hover:bg-indigo-50 px-3 py-1.5 rounded-lg text-xs font-bold">Refresh</button>
+                            <button onclick="checkFoldersNow()" id="btnCheckFolders" class="bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-1.5 rounded-lg text-xs font-bold">Check folders now</button>
+                        </div>
+                        <div id="adminPendingBody" class="text-xs text-slate-500 mt-2">Big files put straight into a lesson folder in Drive appear here (checked every hour). The developer can approve them in My Uploads; you can approve any of them here.</div>
+                    </div>
                     <div class="flex items-center gap-2 mb-3 flex-shrink-0">
                         <input type="month" id="reportMonth" class="flex-grow rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 outline-none">
                         <button onclick="fetchMonthlyReport()" id="btnGenerateReport" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg text-xs font-bold transition-colors">Generate</button>
@@ -782,7 +791,7 @@
         </div>
     </div>
     <script>
-    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzHMggaxcoz9qwy_9y-73hO_SCo64uS9tixSFxvZJyAPaCHqbMNq6aXgCunBpoAeRv6/exec';
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxvRq6ebap8C-b4l0yhZwFoI7Ye33uppYouDmv-Iekx-XwaW-XWlEKt4inIEFr9AYWX/exec';
 
     // Bump this when the guide changes so everyone sees it once more.
     const INSTRUCTIONS_VERSION = '2026-12b';
@@ -1299,7 +1308,7 @@
             btn.classList.toggle('border-transparent', !active);
             panel.classList.toggle('hidden', !active);
         });
-        if (tab === 'mine') refreshMyUploads();
+        if (tab === 'mine') { refreshMyUploads(); refreshMyPending(false); }
     }
 
     // --- GUIDE MODAL ---
@@ -1473,6 +1482,10 @@
             case 'didyoumean': applySearch(el.dataset.value); break;
             case 'goto-week': gotoWeek(el.dataset.term, el.dataset.week); break;
             case 'grade-pick': pickGrade(el.dataset.grade, el.dataset.learners); break;
+            case 'approve-pending': decidePending(el.dataset.file, 'approve', false, el); break;
+            case 'skip-pending': decidePending(el.dataset.file, 'skip', false, el); break;
+            case 'admin-approve-pending': decidePending(el.dataset.file, 'approve', true, el); break;
+            case 'admin-skip-pending': decidePending(el.dataset.file, 'skip', true, el); break;
             case 'certificate': openCertificate(el.dataset.key); break;
         }
     });
@@ -1582,6 +1595,7 @@
                 switchUploaderTab('upload');
                 restoreUploadDefaults();
                 refreshMyUploads();
+                refreshMyPending(true);
                 showToast(`Welcome back, ${result.displayName}!`, 'success');
             } else showToast(result.message || 'Login failed.', 'error');
         } catch (error) {
@@ -1594,6 +1608,7 @@
     function clearAuthState() {
         authToken = ''; authUsername = ''; authDisplayName = '';
         myUploadIds = new Set(); myUploadsLoaded = false;
+        myPending = []; renderMyPending();
         document.getElementById('loginForm').reset();
         document.getElementById('uploadForm').reset();
         document.getElementById('changePasswordForm').reset();
@@ -1672,6 +1687,122 @@
     }
 
     // --- MY UPLOADS ---
+    // ---------------------------------------------------------------
+    // FILES PUT STRAIGHT INTO DRIVE -> waiting for approval
+    // ---------------------------------------------------------------
+    let myPending = [], adminPending = [];
+    function pendingNewName(p, type) {
+        const t = String(p.term || '').match(/Term\s*([1-3])\s*-\s*Week\s*(\d{1,2})/i);
+        if (!p.gradeLevel || !p.subject || !t || !TYPE_SUFFIX[type]) return p.name;
+        const parts = [p.gradeLevel === 'Kindergarten' ? 'KINDERGARTEN' : namePart(p.gradeLevel)];
+        if (groupOf(p.learners)) parts.push(groupOf(p.learners));
+        return parts.concat([namePart(p.subject), 'TERM', t[1], 'WEEK', Number(t[2]), TYPE_SUFFIX[type]]).join('_') + fileExt(p.name);
+    }
+    function pendingItemHtml(p, admin) {
+        const ft = fileTypeInfo(p.name);
+        const opts = Object.keys(ROLE_INFO).map(k => `<option value="${esc(k)}"${p.type === k ? ' selected' : ''}>${esc(k === 'Other' ? 'Other material' : k)}</option>`).join('');
+        const lesson = `${p.subject} · ${p.gradeLevel}${p.learners ? ' · ' + p.learners : ''} · ${p.term.replace(' - ', ', ')}`;
+        return `
+        <li class="p-3 bg-white border border-gold-200 rounded-lg" data-pending="${esc(p.fileId)}">
+            <div class="flex items-start gap-2">
+                <i class="ph ${ft.icon} ${ft.color} text-2xl flex-shrink-0"></i>
+                <div class="min-w-0 flex-grow">
+                    <p class="text-sm font-semibold text-slate-800 break-all">${esc(p.name)}</p>
+                    <p class="text-xs text-slate-500">${esc(lesson)}${p.size ? ' · ' + esc(formatSize(p.size)) : ''}${admin ? ` · <strong>${esc(p.developer)}</strong>` : ''}</p>
+                    <a href="${esc(safeUrl(p.url))}" target="_blank" rel="noopener" class="inline-flex items-center gap-1 h-8 text-xs font-bold text-indigo-700 hover:underline"><i class="ph ph-arrow-square-out"></i> Open in Drive to check it</a>
+                </div>
+            </div>
+            <label class="block text-xs font-semibold text-slate-600 mt-1">File type
+                <select data-pending-type="${esc(p.fileId)}" class="mt-1 w-full h-9 rounded-md border border-slate-300 bg-white px-2 text-sm font-semibold text-slate-700 focus:border-indigo-500 outline-none">${opts}</select>
+            </label>
+            <p class="text-xs text-slate-600 mt-2">Will be renamed to <strong class="font-mono text-slate-800 break-all" data-pending-name="${esc(p.fileId)}">${esc(pendingNewName(p, p.type))}</strong></p>
+            <div class="grid grid-cols-2 gap-2 mt-2">
+                <button type="button" data-action="${admin ? 'admin-' : ''}approve-pending" data-file="${esc(p.fileId)}" class="h-10 rounded-md bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold flex items-center justify-center gap-1"><i class="ph ph-check-circle"></i> Approve</button>
+                <button type="button" data-action="${admin ? 'admin-' : ''}skip-pending" data-file="${esc(p.fileId)}" class="h-10 rounded-md bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 text-sm font-bold">Skip</button>
+            </div>
+        </li>`;
+    }
+    // keep the "Will be renamed to" line in step with the File type choice
+    document.addEventListener('change', (e) => {
+        const id = e.target && e.target.dataset ? e.target.dataset.pendingType : null;
+        if (!id) return;
+        const p = myPending.concat(adminPending).find(x => x.fileId === id);
+        const out = document.querySelector(`[data-pending-name="${CSS.escape(id)}"]`);
+        if (p && out) out.textContent = pendingNewName(p, e.target.value);
+    });
+    async function refreshMyPending(announce) {
+        if (!authToken) return;
+        try {
+            const result = await api({ action: 'getMyPending', token: authToken });
+            if (handleSessionExpired(result)) return;
+            if (result.status !== 'success') return;
+            myPending = result.data || [];
+            renderMyPending();
+            if (announce && myPending.length) setTimeout(() => showToast(`${myPending.length} file${myPending.length === 1 ? '' : 's'} found in your Drive folder ${myPending.length === 1 ? 'is' : 'are'} waiting for your approval. Open My Uploads.`, 'info'), 900);
+        } catch (e) {}
+    }
+    function renderMyPending() {
+        const box = document.getElementById('pendingBox');
+        const badge = document.getElementById('pendingBadge');
+        badge.textContent = myPending.length;
+        badge.classList.toggle('hidden', !myPending.length);
+        if (!myPending.length) { box.classList.add('hidden'); box.innerHTML = ''; return; }
+        box.innerHTML = `<div class="rounded-xl bg-gold-50 border border-gold-200 p-3">
+            <p class="text-sm font-bold text-slate-800 flex items-center gap-1.5"><i class="ph ph-hourglass-medium text-gold-600"></i> Waiting for your approval (${myPending.length})</p>
+            <p class="text-xs text-slate-600 mt-1 mb-3">These files were put straight into your lesson folders in Drive. Check each one, then approve it to rename it and publish it in GIYA Drive.</p>
+            <ul class="space-y-2">${myPending.map(p => pendingItemHtml(p, false)).join('')}</ul></div>`;
+        box.classList.remove('hidden');
+    }
+    async function decidePending(fileId, decision, admin, btn) {
+        const list = admin ? adminPending : myPending;
+        const p = list.find(x => x.fileId === fileId);
+        if (!p) return;
+        const sel = document.querySelector(`[data-pending-type="${CSS.escape(fileId)}"]`);
+        const type = sel ? sel.value : p.type;
+        if (decision === 'skip') {
+            const okay = await confirmDialog({ title: 'Skip this file?', message: 'It stays in Drive but will not be published in GIYA Drive, and you will not be asked about it again.', lines: [p.name], confirmText: 'Skip' });
+            if (!okay) return;
+        }
+        const buttons = btn ? btn.parentElement.querySelectorAll('button') : [];
+        buttons.forEach(b => b.disabled = true);
+        try {
+            const payload = decision === 'approve'
+                ? (admin ? { action: 'adminApprovePending', fileId, fileType: type } : { action: 'approveMyPending', token: authToken, fileId, fileType: type })
+                : (admin ? { action: 'adminSkipPending', fileId } : { action: 'skipMyPending', token: authToken, fileId });
+            const result = admin ? await adminApi(payload) : await api(payload);
+            if (!admin && handleSessionExpired(result)) return;
+            if (result.status === 'success') {
+                showToast(decision === 'approve' ? (result.note ? result.note : `Published as ${result.fileName}`) : 'Skipped.', decision === 'approve' ? 'success' : 'info');
+                if (decision === 'approve') { lastDataHash = ''; fetchAnalyticsFromBackend(); if (!admin) refreshMyUploads(); }
+            } else if (result.message) showToast(result.message, 'error');
+        } catch (e) { showToast('Network error. Please try again.', 'error'); }
+        if (admin) loadAllPending(); else refreshMyPending(false);
+    }
+    async function loadAllPending() {
+        const body = document.getElementById('adminPendingBody');
+        if (!adminToken) return;
+        try {
+            const result = await adminApi({ action: 'getAllPending' });
+            if (result.status !== 'success') { if (result.message) body.innerHTML = `<span class="text-red-500">${esc(result.message)}</span>`; return; }
+            adminPending = result.data || [];
+            const lc = result.lastCheck;
+            const when = lc && lc.at ? `Last checked ${esc(timeSince(lc.at))}.` : 'Not checked yet: run installHourlyFolderCheck once in Apps Script, or press Check folders now.';
+            body.innerHTML = `<p class="mb-2">${when}</p>` + (adminPending.length
+                ? `<ul class="space-y-2 max-h-72 overflow-y-auto custom-scroll pr-1">${adminPending.map(p => pendingItemHtml(p, true)).join('')}</ul>`
+                : '<p class="text-slate-500">Nothing is waiting for approval.</p>');
+        } catch (e) { body.innerHTML = '<span class="text-red-500">Network Error</span>'; }
+    }
+    async function checkFoldersNow() {
+        const btn = document.getElementById('btnCheckFolders');
+        btn.disabled = true; btn.textContent = 'Checking...';
+        try {
+            const result = await adminApi({ action: 'checkFoldersNow' });
+            showToast(result.message || 'Done.', result.status === 'success' ? 'info' : 'error');
+            loadAllPending();
+        } catch (e) { showToast('Network error.', 'error'); }
+        finally { btn.disabled = false; btn.textContent = 'Check folders now'; }
+    }
+
     async function refreshMyUploads() {
         if (!authToken) return;
         try {
@@ -1754,7 +1885,7 @@
             if (result.status === 'success') {
                 favorites = favorites.filter(f => f !== id);
                 saveLS('giyaFavorites', favorites);
-                showToast('File deleted.', 'success');
+                showToast(result.note || 'File deleted.', result.note ? 'info' : 'success');
                 lastDataHash = '';
                 await fetchAnalyticsFromBackend();
                 refreshMyUploads();
@@ -2857,6 +2988,7 @@
         });
         if (tab === 'logs') fetchAdminLogs();
         if (tab === 'audience') fetchAdminAudience();
+        if (tab === 'reports') loadAllPending();
     }
     async function toggleSystem(isPaused) {
         const toggleLabel = document.getElementById('toggleLabel');
