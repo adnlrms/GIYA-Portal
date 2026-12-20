@@ -934,11 +934,20 @@
         return response.json();
     }
 
-    function getDirectDownloadUrl(originalUrl) {
+    // The Drive file id from any Google link (/d/ID/..., ?id=ID, open?id=ID).
+    function driveIdOf(u) {
+        const m = String(u || '').match(/\/d\/([a-zA-Z0-9_-]{20,})/) || String(u || '').match(/[?&]id=([a-zA-Z0-9_-]{20,})/);
+        return m ? m[1] : '';
+    }
+    // Real Word/PowerPoint/Excel files must be previewed and downloaded through Drive, even when the
+    // saved link points at the Docs/Slides editor (…/presentation/d/ID/edit?rtpof=true). Previewing those
+    // editor links is what shows "Google Docs encountered an error".
+    function isOfficeFile(name) { return /\.(pptx?|docx?|xlsx?)$/i.test(String(name || '')); }
+    function getDirectDownloadUrl(originalUrl, fileName) {
         if (!originalUrl || originalUrl === '#' || !isGoogleUrl(originalUrl)) return safeUrl(originalUrl);
-        const idMatch = originalUrl.match(/\/d\/([a-zA-Z0-9_-]{25,})/);
-        if (!idMatch) return originalUrl;
-        const fileId = idMatch[1];
+        const fileId = driveIdOf(originalUrl);
+        if (!fileId) return originalUrl;
+        if (isOfficeFile(fileName)) return `https://drive.google.com/uc?export=download&id=${fileId}`;
         if (originalUrl.includes('docs.google.com/document')) return `https://docs.google.com/document/d/${fileId}/export?format=docx`;
         if (originalUrl.includes('docs.google.com/presentation')) return `https://docs.google.com/presentation/d/${fileId}/export/pptx`;
         if (originalUrl.includes('docs.google.com/spreadsheets')) return `https://docs.google.com/spreadsheets/d/${fileId}/export?format=xlsx`;
@@ -2600,7 +2609,7 @@
                 </div>
                 <p class="text-sm font-semibold text-slate-800 line-clamp-2 leading-snug" title="${esc(item.fileName)}"><i class="ph ${t.icon} ${t.color}"></i> ${esc(item.fileName)}</p>
                 <p class="text-xs text-slate-500 mt-1 truncate">${esc(item.subject)} · ${esc(gradeLabel(item))} · ${esc(item.name)}</p>
-                <a href="${esc(getDirectDownloadUrl(item.fileUrl))}" target="_blank" rel="noopener" data-action="download" data-id="${esc(item.id)}" class="mt-3 h-10 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold flex items-center justify-center gap-1.5 transition-colors"><i class="ph ph-download-simple"></i> Download</a>
+                <a href="${esc(getDirectDownloadUrl(item.fileUrl, item.fileName))}" target="_blank" rel="noopener" data-action="download" data-id="${esc(item.id)}" class="mt-3 h-10 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold flex items-center justify-center gap-1.5 transition-colors"><i class="ph ph-download-simple"></i> Download</a>
             </li>`;
         }).join('') + '</ol></section>';
     }
@@ -2651,7 +2660,7 @@
                 </div>
                 <div class="grid grid-cols-2 sm:flex gap-2 sm:flex-shrink-0">
                     <button type="button" data-action="preview" data-id="${esc(f.id)}" class="h-10 px-3.5 rounded-lg border border-slate-200 bg-white text-slate-700 hover:border-slate-400 text-sm font-semibold flex items-center justify-center gap-1.5 transition-colors"><i class="ph ph-eye text-base"></i> Preview</button>
-                    <a href="${esc(getDirectDownloadUrl(f.fileUrl))}" target="_blank" rel="noopener" data-action="download" data-id="${esc(f.id)}" class="h-10 px-4 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold flex items-center justify-center gap-1.5 transition-colors"><i class="ph ph-download-simple text-base"></i> Download</a>
+                    <a href="${esc(getDirectDownloadUrl(f.fileUrl, f.fileName))}" target="_blank" rel="noopener" data-action="download" data-id="${esc(f.id)}" class="h-10 px-4 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold flex items-center justify-center gap-1.5 transition-colors"><i class="ph ph-download-simple text-base"></i> Download</a>
                 </div>
             </li>`;
         }).join('');
@@ -2976,8 +2985,10 @@
     function openPreview(item) {
         const url = item.fileUrl;
         if (!url || !isGoogleUrl(url)) { showToast("No preview available.", "error"); return; }
-        const previewUrl = url.replace(/\/(view|edit)([?#].*)?$/, '/preview');
-        const viewUrl = url.replace(/\/(preview|edit)([?#].*)?$/, '/view');
+        // Always preview through Drive's own file viewer: it works for .pptx/.docx and for native Google files.
+        const fid = driveIdOf(url);
+        const previewUrl = fid ? `https://drive.google.com/file/d/${fid}/preview` : url.replace(/\/(view|edit)([?#].*)?$/, '/preview');
+        const viewUrl = fid ? `https://drive.google.com/file/d/${fid}/view` : url.replace(/\/(preview|edit)([?#].*)?$/, '/view');
         const modal = document.getElementById('previewModal');
         const content = document.getElementById('previewModalContent');
         document.getElementById('previewDriveBtn').href = safeUrl(viewUrl);
@@ -2990,14 +3001,14 @@
             document.getElementById('previewTooBigText').textContent = `This ${kind === 'PPTX' ? 'slide deck' : 'document'} is ${formatSize(item.size)}. Google can only preview ${kind === 'PPTX' ? 'PowerPoint' : 'Word'} files up to about ${PREVIEW_MAX_MB} MB. Open it in Google Drive or download it to view it.`;
             document.getElementById('previewTooBigDrive').href = safeUrl(viewUrl);
             const dl2 = document.getElementById('previewTooBigDownload');
-            dl2.href = getDirectDownloadUrl(url); dl2.dataset.id = item.id;
+            dl2.href = getDirectDownloadUrl(url, item.fileName); dl2.dataset.id = item.id;
         }
         document.getElementById('previewSpinner').classList.toggle('hidden', tooBig);
         const title = document.getElementById('previewModalTitle');
         title.innerHTML = '<i class="ph ph-eye text-indigo-600 mr-2"></i> ';
         title.appendChild(document.createTextNode(item.fileName));
         const dl = document.getElementById('previewDownloadBtn');
-        dl.href = getDirectDownloadUrl(url);
+        dl.href = getDirectDownloadUrl(url, item.fileName);
         dl.dataset.id = item.id;
         modal.classList.remove('hidden');
         setTimeout(() => { modal.classList.remove('opacity-0'); content.classList.replace('scale-95', 'scale-100'); }, 10);
