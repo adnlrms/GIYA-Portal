@@ -14,29 +14,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        // GIYA brand palette. "indigo" is remapped to GIYA red and "slate" to warm paper neutrals,
-        // so every existing indigo-*/slate-* class follows the brand automatically.
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        indigo: { 50: '#FDF3F2', 100: '#FBE3E1', 200: '#F6C4C0', 300: '#EE9A93', 400: '#DF645B', 500: '#CB3B33', 600: '#B72929', 700: '#9A2121', 800: '#7E1C1C', 900: '#651919', 950: '#370A0A' },
-                        slate: { 50: '#FAF6F1', 100: '#F3EDE6', 200: '#E9DFD6', 300: '#D6C8BC', 400: '#A8968A', 500: '#7D6B61', 600: '#5E4F47', 700: '#463A34', 800: '#2F2623', 900: '#221B19' },
-                        gold: { 50: '#FEF7E6', 100: '#FDEBC2', 200: '#FADB94', 300: '#F7CC6E', 400: '#F2B33D', 500: '#E09A18', 600: '#B97C0E', 700: '#93600B' },
-                        ink: '#2A1F1D',
-                        paper: '#FAF6F1'
-                    },
-                    fontFamily: {
-                        sans: ['Figtree', 'system-ui', 'sans-serif'],
-                        display: ['"Bricolage Grotesque"', 'Figtree', 'system-ui', 'sans-serif']
-                    }
-                }
-            }
-        };
-    </script>
-    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <!-- Styles are prebuilt into giya.css (Tailwind CLI, settings in tailwind.config.js), so phones don't build them on every visit. -->
+    <link rel="stylesheet" href="giya.css?v=20261221b">
+    <script src="https://unpkg.com/@phosphor-icons/web@2.1.2" defer></script>
     <style>
         :root { --bg: #EEF1F4; --g1: #C8362F; --g2: #5B7BA6; --g3: #9DB3CF; --a1: .45; --a2: .5; --a3: .45; --veil: #FFFFFF; }
         body { font-family: 'Figtree', system-ui, sans-serif; background-color: var(--bg); color: #2A1D17; }
@@ -59,6 +39,7 @@
         /* Background photos (set by the admin in Appearance) */
         .photo-layer { position: absolute; inset: 0; overflow: hidden; pointer-events: none; border-radius: inherit; }
         .photo-layer img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1); }
+        .ap-drag { cursor: grab; touch-action: none; user-select: none; } .ap-drag.dragging { cursor: grabbing; }
         .photo-layer.no-tint img { filter: none; }
         .photo-layer .tint { position: absolute; inset: 0; mix-blend-mode: color; }
         .photo-layer .veil { position: absolute; inset: 0; }
@@ -378,7 +359,7 @@
             <p class="text-sm text-slate-700 leading-snug"><strong class="font-semibold">Developed by the GIYA Developers of the Learning Resource Management Section</strong> — for Teachers, by our very own teachers.</p>
         </div>
         <nav class="flex flex-wrap items-center gap-x-1 gap-y-1 text-sm font-semibold text-slate-700 flex-shrink-0" aria-label="Footer">
-            <button onclick="openInstructionModal(false)" class="tap h-11 px-2.5 rounded-lg hover:text-indigo-700">Disclaimer</button>
+            <button onclick="openDisclaimer()" class="tap h-11 px-2.5 rounded-lg hover:text-indigo-700">Disclaimer</button>
             <button onclick="openRequestModal('request')" class="tap h-11 px-2.5 rounded-lg hover:text-indigo-700">Request a lesson</button>
             <button onclick="openRequestModal('feedback')" class="tap h-11 px-2.5 rounded-lg hover:text-indigo-700">Feedback</button>
             <button onclick="downloadExcel()" class="tap h-11 px-2.5 rounded-lg hover:text-indigo-700">Export</button>
@@ -682,7 +663,7 @@
                     <li class="flex gap-3"><span class="font-display font-bold text-indigo-600 w-5 flex-shrink-0">5</span><span>Tap <strong>All materials</strong> on a card to open the lesson's Drive folder. Tap the <strong>star</strong> to keep a lesson in My Favorites.</span></li>
                     <li class="flex gap-3"><span class="font-display font-bold text-indigo-600 w-5 flex-shrink-0">6</span><span>After downloading, adapt the file to your learners.</span></li>
                 </ol>
-                <div class="bg-slate-100 p-4 rounded-xl border border-slate-200 text-[11px] leading-relaxed text-slate-600 italic text-justify">
+                <div id="disclaimerBox" class="bg-slate-100 p-4 rounded-xl border border-slate-200 text-[13px] leading-relaxed text-slate-700 scroll-mt-4 transition-shadow">
                     <strong>DISCLAIMER:</strong> These lesson plans and PowerPoint presentations were developed with the assistance of artificial intelligence, in strict compliance with DepEd Order No. 003, s. 2026 and DepEd Order No. 016, s. 2026. These materials were produced under Project GIYA (Generated ILAW Yields with AI), a Learning Resource (LR) Initiative of the Learning Resource Management Section, pursuant to Division Memorandum No. 501, s. 2026.<br><br>
                     In line with DepEd guidelines, AI serves as an auxiliary tool only supporting drafting, organization, formatting, and presentation outlining. All core instructional decisions, including learning competencies, objectives, activities, and assessments, remain the sole responsibility of the teacher. All AI-generated content has been thoroughly reviewed, adapted, and validated to ensure alignment with curriculum standards and learner needs.<br><br>
                     As mandated, AI does not replace teacher judgment, pedagogical expertise, or professional accountability.<br><br>
@@ -809,6 +790,11 @@
             <main class="flex-[999_1_640px] min-w-0 flex flex-col gap-4 sm:gap-5">
                 <!-- OVERVIEW -->
                 <div id="adminTabOverview" class="flex-col gap-4 sm:gap-5">
+                    <div id="admOutdated" class="hidden rounded-[18px] border-2 border-indigo-600 bg-white/90 p-4 flex gap-3 items-start" role="alert">
+                        <i class="ph-fill ph-warning-circle text-3xl text-indigo-600 flex-shrink-0"></i>
+                        <div class="text-[15px] text-slate-800 leading-relaxed"><p class="font-extrabold text-slate-900 text-base">Apps Script needs updating</p>
+                        <p>This page is newer than the Apps Script it talks to, so some admin buttons will not work. Open your Apps Script project, paste the new <strong>Code.gs</strong>, save, then go to <strong>Deploy › Manage deployments › Edit (pencil) › Version: New version › Deploy</strong>. Do not choose “New deployment”: that makes a new link.</p></div>
+                    </div>
                     <div><h1 class="font-display text-[30px] sm:text-[34px] font-extrabold text-slate-900">Overview</h1><p class="text-base text-slate-600">Everything that needs you today, in one place.</p></div>
                     <section class="grid grid-cols-2 lg:grid-cols-4 gap-3">
                         <div class="glass rounded-[18px] px-4 py-3.5"><p class="text-sm font-semibold text-slate-600">Total uploads</p><p id="admTotal" class="font-display text-[30px] font-extrabold tabular-nums">0</p></div>
@@ -954,7 +940,7 @@
                         <div class="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
                             <div class="bg-white/55 rounded-[20px] p-4 flex flex-col gap-3.5 min-w-0">
                                 <div><h3 class="text-lg font-extrabold text-slate-900">“What will you teach next?” card</h3><p class="text-sm text-slate-600">On the library home page. The fade stays at 60% or more so words are always easy to read.</p></div>
-                                <div class="relative overflow-hidden rounded-[14px] h-36 border border-white/90 bg-[var(--bg)]">
+                                <div data-drag="hero" class="ap-drag relative overflow-hidden rounded-[14px] h-36 border border-white/90 bg-[var(--bg)]">
                                     <div id="apPrev-hero" class="photo-layer hidden"><img alt=""><span class="tint"></span><span class="veil"></span></div>
                                     <div class="relative p-4 flex flex-col gap-2"><div class="font-display font-extrabold text-lg text-slate-900">What will you teach next?</div><div class="h-9 rounded-xl bg-white border-2 border-indigo-600"></div></div>
                                 </div>
@@ -965,13 +951,21 @@
                                 </div>
                                 <div class="flex flex-wrap items-end gap-4">
                                     <fieldset class="flex flex-col gap-1.5"><legend class="text-[15px] font-bold text-slate-900 mb-1.5">Tint</legend><div class="flex gap-1.5"><button type="button" data-action="pick-tint" data-target="hero" data-tint="#B72929" aria-label="GIYA red tint" class="ap-tint w-11 h-11 rounded-full border-[3px] border-white " style="background:#B72929"></button><button type="button" data-action="pick-tint" data-target="hero" data-tint="#2B5797" aria-label="Blue tint" class="ap-tint w-11 h-11 rounded-full border-[3px] border-white " style="background:#2B5797"></button><button type="button" data-action="pick-tint" data-target="hero" data-tint="#2F7A4D" aria-label="Green tint" class="ap-tint w-11 h-11 rounded-full border-[3px] border-white " style="background:#2F7A4D"></button><button type="button" data-action="pick-tint" data-target="hero" data-tint="#C98A1E" aria-label="Gold tint" class="ap-tint w-11 h-11 rounded-full border-[3px] border-white " style="background:#C98A1E"></button><button type="button" data-action="pick-tint" data-target="hero" data-tint="none" aria-label="No tint, original colours" class="ap-tint w-11 h-11 rounded-full border-[3px] border-white bg-white !border-slate-900/25 text-[11px] font-bold" style="">None</button></div></fieldset>
-                                    <div class="flex-1 min-w-[150px] flex flex-col gap-1"><label for="apFade-hero" class="text-[15px] font-bold text-slate-900">Fade</label><input id="apFade-hero" type="range" min="60" max="90" step="5" class="w-full h-11 accent-indigo-600" oninput="apPreview('hero')"><div class="flex justify-between text-xs text-slate-600"><span>Stronger photo</span><span>Softer photo</span></div></div>
+                                    <div class="flex-1 min-w-[150px] flex flex-col gap-1"><label for="apFade-hero" class="text-[15px] font-bold text-slate-900">Fade</label><input id="apFade-hero" type="range" min="60" max="90" step="5" class="w-full h-11 accent-indigo-600" oninput="apPreview('hero')"><div class="flex justify-between gap-3 text-xs text-slate-600"><span>Stronger photo</span><span>Softer photo</span></div></div>
                                 </div>
+                                <fieldset class="flex flex-col gap-2.5 rounded-[16px] bg-white/60 border border-slate-900/10 p-3.5">
+                                    <legend class="sr-only">Position and size</legend>
+                                    <div class="flex items-center justify-between gap-2"><span class="text-[15px] font-bold text-slate-900">Position and size</span><button type="button" onclick="apResetPos('hero')" class="tap h-10 px-3 rounded-[12px] bg-white/90 border border-slate-900/20 text-sm font-bold text-slate-800 flex items-center gap-1.5"><i class="ph ph-arrow-counter-clockwise"></i> Reset</button></div>
+                                    <p class="text-[13px] text-slate-600 -mt-1">Drag the photo in the preview, or use the sliders.</p>
+                                    <label class="grid grid-cols-[92px_1fr_44px] items-center gap-2 text-sm font-bold text-slate-800">Left ↔ Right<input id="apX-hero" type="range" min="0" max="100" step="1" value="50" class="w-full h-10 accent-indigo-600" oninput="apPreview('hero')"><output id="apXv-hero" class="text-right font-semibold text-slate-600">50%</output></label>
+                                    <label class="grid grid-cols-[92px_1fr_44px] items-center gap-2 text-sm font-bold text-slate-800">Up ↕ Down<input id="apY-hero" type="range" min="0" max="100" step="1" value="50" class="w-full h-10 accent-indigo-600" oninput="apPreview('hero')"><output id="apYv-hero" class="text-right font-semibold text-slate-600">50%</output></label>
+                                    <label class="grid grid-cols-[92px_1fr_44px] items-center gap-2 text-sm font-bold text-slate-800">Size<input id="apZ-hero" type="range" min="100" max="250" step="5" value="100" class="w-full h-10 accent-indigo-600" oninput="apPreview('hero')"><output id="apZv-hero" class="text-right font-semibold text-slate-600">100%</output></label>
+                                </fieldset>
                                 <div class="flex gap-2"><button type="button" onclick="saveAppearance('hero')" class="tap h-12 px-5 rounded-[14px] bg-indigo-600 hover:bg-indigo-700 text-white font-bold">Save</button><button type="button" onclick="removePhoto('hero')" class="tap h-12 px-4 rounded-[14px] bg-white/80 border border-slate-900/20 font-bold text-[#A11F1F]">Remove photo</button></div>
                             </div>
                             <div class="bg-white/55 rounded-[20px] p-4 flex flex-col gap-3.5 min-w-0">
                                 <div><h3 class="text-lg font-extrabold text-slate-900">Welcome window</h3><p class="text-sm text-slate-600">Behind the sign-up form new teachers see first.</p></div>
-                                <div class="relative overflow-hidden rounded-[14px] h-36 border border-white/90 bg-[var(--bg)]">
+                                <div data-drag="welcome" class="ap-drag relative overflow-hidden rounded-[14px] h-36 border border-white/90 bg-[var(--bg)]">
                                     <div id="apPrev-welcome" class="photo-layer hidden"><img alt=""><span class="tint"></span><span class="veil"></span></div>
                                     <div class="relative h-full flex items-center justify-center"><div class="w-28 h-28 rounded-2xl bg-white/85 p-3 flex flex-col gap-1.5"><div class="h-2.5 w-3/5 self-center rounded bg-indigo-600"></div><div class="h-3 rounded bg-slate-200"></div><div class="h-3 rounded bg-slate-200"></div><div class="h-4 rounded bg-indigo-600 mt-auto"></div></div></div>
                                 </div>
@@ -982,8 +976,16 @@
                                 </div>
                                 <div class="flex flex-wrap items-end gap-4">
                                     <fieldset class="flex flex-col gap-1.5"><legend class="text-[15px] font-bold text-slate-900 mb-1.5">Tint</legend><div class="flex gap-1.5"><button type="button" data-action="pick-tint" data-target="welcome" data-tint="#B72929" aria-label="GIYA red tint" class="ap-tint w-11 h-11 rounded-full border-[3px] border-white " style="background:#B72929"></button><button type="button" data-action="pick-tint" data-target="welcome" data-tint="#2B5797" aria-label="Blue tint" class="ap-tint w-11 h-11 rounded-full border-[3px] border-white " style="background:#2B5797"></button><button type="button" data-action="pick-tint" data-target="welcome" data-tint="#2F7A4D" aria-label="Green tint" class="ap-tint w-11 h-11 rounded-full border-[3px] border-white " style="background:#2F7A4D"></button><button type="button" data-action="pick-tint" data-target="welcome" data-tint="#C98A1E" aria-label="Gold tint" class="ap-tint w-11 h-11 rounded-full border-[3px] border-white " style="background:#C98A1E"></button><button type="button" data-action="pick-tint" data-target="welcome" data-tint="none" aria-label="No tint, original colours" class="ap-tint w-11 h-11 rounded-full border-[3px] border-white bg-white !border-slate-900/25 text-[11px] font-bold" style="">None</button></div></fieldset>
-                                    <div class="flex-1 min-w-[150px] flex flex-col gap-1"><label for="apFade-welcome" class="text-[15px] font-bold text-slate-900">Fade</label><input id="apFade-welcome" type="range" min="20" max="70" step="5" class="w-full h-11 accent-indigo-600" oninput="apPreview('welcome')"><div class="flex justify-between text-xs text-slate-600"><span>Stronger photo</span><span>Softer photo</span></div></div>
+                                    <div class="flex-1 min-w-[150px] flex flex-col gap-1"><label for="apFade-welcome" class="text-[15px] font-bold text-slate-900">Fade</label><input id="apFade-welcome" type="range" min="20" max="70" step="5" class="w-full h-11 accent-indigo-600" oninput="apPreview('welcome')"><div class="flex justify-between gap-3 text-xs text-slate-600"><span>Stronger photo</span><span>Softer photo</span></div></div>
                                 </div>
+                                <fieldset class="flex flex-col gap-2.5 rounded-[16px] bg-white/60 border border-slate-900/10 p-3.5">
+                                    <legend class="sr-only">Position and size</legend>
+                                    <div class="flex items-center justify-between gap-2"><span class="text-[15px] font-bold text-slate-900">Position and size</span><button type="button" onclick="apResetPos('welcome')" class="tap h-10 px-3 rounded-[12px] bg-white/90 border border-slate-900/20 text-sm font-bold text-slate-800 flex items-center gap-1.5"><i class="ph ph-arrow-counter-clockwise"></i> Reset</button></div>
+                                    <p class="text-[13px] text-slate-600 -mt-1">Drag the photo in the preview, or use the sliders.</p>
+                                    <label class="grid grid-cols-[92px_1fr_44px] items-center gap-2 text-sm font-bold text-slate-800">Left ↔ Right<input id="apX-welcome" type="range" min="0" max="100" step="1" value="50" class="w-full h-10 accent-indigo-600" oninput="apPreview('welcome')"><output id="apXv-welcome" class="text-right font-semibold text-slate-600">50%</output></label>
+                                    <label class="grid grid-cols-[92px_1fr_44px] items-center gap-2 text-sm font-bold text-slate-800">Up ↕ Down<input id="apY-welcome" type="range" min="0" max="100" step="1" value="50" class="w-full h-10 accent-indigo-600" oninput="apPreview('welcome')"><output id="apYv-welcome" class="text-right font-semibold text-slate-600">50%</output></label>
+                                    <label class="grid grid-cols-[92px_1fr_44px] items-center gap-2 text-sm font-bold text-slate-800">Size<input id="apZ-welcome" type="range" min="100" max="250" step="5" value="100" class="w-full h-10 accent-indigo-600" oninput="apPreview('welcome')"><output id="apZv-welcome" class="text-right font-semibold text-slate-600">100%</output></label>
+                                </fieldset>
                                 <div class="flex gap-2"><button type="button" onclick="saveAppearance('welcome')" class="tap h-12 px-5 rounded-[14px] bg-indigo-600 hover:bg-indigo-700 text-white font-bold">Save</button><button type="button" onclick="removePhoto('welcome')" class="tap h-12 px-4 rounded-[14px] bg-white/80 border border-slate-900/20 font-bold text-[#A11F1F]">Remove photo</button></div>
                             </div>
                         </div>
@@ -1045,7 +1047,7 @@
     const INSTRUCTIONS_VERSION = '2026-12b';
     const MAX_FILE_MB = 35;
     const PREVIEW_MAX_MB = 50;   // larger Word/PowerPoint files skip Google's preview (it fails on them)
-    const POLL_MS = 60000;
+    const POLL_MS = 300000;   // background check every 5 minutes (a check with no changes is only a few bytes)
     const PAGE_SIZE = 30;
     const MIN_PASSWORD_LENGTH = 8;
     const CACHE_KEY = 'giyaLibraryCache';
@@ -1087,7 +1089,11 @@
         'Grade 11': SUBJ.G11, 'Grade 12': SUBJ.G12
     };
     const OTHER_SUBJECT = '__other';
-    const ALL_GRADES = [].concat(GRADES_BY_KS['1'], GRADES_BY_KS['2'], GRADES_BY_KS['3'], GRADES_BY_KS['4']);
+    // Strengthened SHS: Grade 11 and Grade 12 share one "SSHS (G11/12)" group in the library.
+    // Uploads still save the real grade ("Grade 11" / "Grade 12").
+    const SSHS_GRADES = ['Grade 11', 'Grade 12'];
+    const ALL_GRADES = [].concat(GRADES_BY_KS['1'], GRADES_BY_KS['2'], GRADES_BY_KS['3'], ['SSHS']);
+    function browseGradeOf(g) { return SSHS_GRADES.includes(g) ? 'SSHS' : g; }
 
     // Search short forms: any word in a group also finds the others.
     const SYNONYM_GROUPS = [
@@ -1116,6 +1122,7 @@
     let systemIsPaused = false;
     let currentBannerText = "";
     let lastDataHash = "";
+    let libraryHash = '';   // fingerprint of the library copy we have (sent as ?h= so the server can answer "same")
     let instructionTimerInterval;
     let isUploadPanelOpen = false;
     let authToken = '', authUsername = '', authDisplayName = '';
@@ -1165,9 +1172,25 @@
     function isGoogleUrl(u) {
         try { const h = new URL(u).hostname; return h === 'drive.google.com' || h === 'docs.google.com'; } catch (e) { return false; }
     }
+    // The Apps Script version this page needs. Must match API_VERSION in Code.gs.
+    const NEEDED_API = '2026-12-21';
+    let backendApi = null;   // what the deployed Apps Script reports (null = not known yet)
+    let savedApi = null;     // version inside the saved library copy
+    const OUTDATED_MSG = 'Apps Script is out of date. In Apps Script: Deploy › Manage deployments › Edit (pencil) › Version: New version › Deploy.';
     async function api(payload) {
         const response = await fetch(APPS_SCRIPT_URL, { method: 'POST', body: JSON.stringify(payload) });
-        return response.json();
+        const result = await response.json();
+        // An older Code.gs answers "Unknown action." to features it doesn't have yet: say what to do instead.
+        if (result && result.status === 'error' && /^Unknown action/i.test(result.message || '')) {
+            result.message = OUTDATED_MSG;
+            backendApi = backendApi || 'old';
+            showOutdatedNotice();
+        }
+        return result;
+    }
+    function showOutdatedNotice() {
+        const box = document.getElementById('admOutdated');
+        if (box) box.classList.toggle('hidden', !(backendApi && backendApi !== NEEDED_API));
     }
 
     // The Drive file id from any Google link (/d/ID/..., ?id=ID, open?id=ID).
@@ -1183,7 +1206,8 @@
         if (!originalUrl || originalUrl === '#' || !isGoogleUrl(originalUrl)) return safeUrl(originalUrl);
         const fileId = driveIdOf(originalUrl);
         if (!fileId) return originalUrl;
-        if (isOfficeFile(fileName)) return `https://drive.google.com/uc?export=download&id=${fileId}`;
+        // rtpof=true marks a real Word/PowerPoint/Excel file opened in the Docs editor (even if its name lost the extension).
+        if (isOfficeFile(fileName) || /[?&]rtpof=true/.test(originalUrl)) return `https://drive.google.com/uc?export=download&id=${fileId}`;
         if (originalUrl.includes('docs.google.com/document')) return `https://docs.google.com/document/d/${fileId}/export?format=docx`;
         if (originalUrl.includes('docs.google.com/presentation')) return `https://docs.google.com/presentation/d/${fileId}/export/pptx`;
         if (originalUrl.includes('docs.google.com/spreadsheets')) return `https://docs.google.com/spreadsheets/d/${fileId}/export?format=xlsx`;
@@ -1316,7 +1340,7 @@
 
     function indexItem(item) {
         const p = parseTerm(item.term);
-        const meta = canon(`${item.gradeLevel || ''}${item.gradeLevel === 'Grade 11' ? ' sshs g11' : ''} ks${item.keyStage} term${p.term} week${p.week} ${item.schoolLevel} ${fileRole(item).role} ${LEARNER_SEARCH[item.learners] || 'regular'}`);
+        const meta = canon(`${item.gradeLevel || ''}${item.gradeLevel === 'Grade 11' ? ' sshs g11' : item.gradeLevel === 'Grade 12' ? ' sshs g12' : ''} ks${item.keyStage} term${p.term} week${p.week} ${item.schoolLevel} ${fileRole(item).role} ${LEARNER_SEARCH[item.learners] || 'regular'}`);
         const txt = { file: canon(`${item.fileName} ${item.originalName || ''}`), subj: canon(item.subject), meta: meta, name: canon(item.name), note: canon(item.attachmentLink) };
         const tok = {};
         for (const f in txt) tok[f] = tokenSet(txt[f]);
@@ -1340,10 +1364,11 @@
         const map = new Map();
         analyticsData.forEach(item => {
             const g = item.gradeLevel || `ks:${item.keyStage}`;
+            const browseGrade = SSHS_GRADES.includes(g) ? 'SSHS' : g;
             const key = [String(item.name).trim().toUpperCase(), String(item.subject).trim().toUpperCase(), g, item.term, groupOf(item.learners)].join('|');
             let L = map.get(key);
             if (!L) {
-                L = { key, name: item.name, group: groupOf(item.learners), subject: String(item.subject || '').trim(), grade: g, gradeLevel: item.gradeLevel || '', keyStage: String(item.keyStage), schoolLevel: item.schoolLevel, term: item.term, termNo: item._termNo, weekNo: item._weekNo, files: [], latest: 0, downloads: 0, updatedAt: null, folderUrl: '', notes: [] };
+                L = { key, name: item.name, group: groupOf(item.learners), subject: String(item.subject || '').trim(), grade: browseGrade, gradeLevel: item.gradeLevel || '', keyStage: String(item.keyStage), schoolLevel: item.schoolLevel, term: item.term, termNo: item._termNo, weekNo: item._weekNo, files: [], latest: 0, downloads: 0, updatedAt: null, folderUrl: '', notes: [] };
                 map.set(key, L);
             }
             L.files.push(item);
@@ -1359,8 +1384,8 @@
 
         // Autocomplete entries
         const sug = new Map();
-        const addSug = (label, type) => { const k = type + '|' + label.toLowerCase(); if (label && !sug.has(k)) sug.set(k, { label, type, n: canon(label) }); };
-        analyticsData.forEach(i => { addSug(String(i.subject || '').trim(), 'Subject'); if (i.gradeLevel) addSug(gradeText(i.gradeLevel), 'Grade'); addSug(String(i.name || '').trim(), 'Developer'); });
+        const addSug = (label, type, value) => { const k = type + '|' + label.toLowerCase(); if (label && !sug.has(k)) sug.set(k, { label, type, value, n: canon(label) + (value === 'SSHS' ? ' grade 11 grade 12 g11 g12' : '') }); };
+        analyticsData.forEach(i => { addSug(String(i.subject || '').trim(), 'Subject'); if (i.gradeLevel) addSug(gradeText(browseGradeOf(i.gradeLevel)), 'Grade', browseGradeOf(i.gradeLevel)); addSug(String(i.name || '').trim(), 'Developer'); });
         lessons.forEach(L => addSug(`${L.subject} ${gradeText(L.gradeLevel || '')} week ${L.weekNo}`.replace(/\s+/g, ' ').trim(), 'Lesson'));
         suggestions = [...sug.values()];
     }
@@ -1622,6 +1647,15 @@
     }
 
     // --- GUIDE MODAL ---
+    function openDisclaimer() {
+        openInstructionModal(false);
+        setTimeout(() => {
+            const box = document.getElementById('disclaimerBox');
+            box.scrollIntoView({ block: 'start', behavior: 'smooth' });
+            box.classList.add('ring-2', 'ring-indigo-600/40');
+            setTimeout(() => box.classList.remove('ring-2', 'ring-indigo-600/40'), 2200);
+        }, 320);
+    }
     function openInstructionModal(autoClose = true) {
         const modal = document.getElementById('instructionModal');
         const content = document.getElementById('instructionModalContent');
@@ -1736,6 +1770,7 @@
         document.getElementById('cpConfirm').addEventListener('input', updatePwMatch);
         document.getElementById('sortSelect').addEventListener('change', () => { pageLimit = PAGE_SIZE; renderLessonList(); });
         setupDropZone();
+        setupPhotoDrag();
         setupSearchBox();
         if (window.innerWidth < 640) document.getElementById('searchInput').placeholder = 'Grade 5 Math week 3';
 
@@ -1770,7 +1805,12 @@
             e.preventDefault();
             document.getElementById('searchInput').focus();
         } else if (e.key === 'Escape') {
-            if (!document.getElementById('certModal').classList.contains('hidden')) closeCertificate();
+            const open = id => !document.getElementById(id).classList.contains('hidden');
+            if (open('confirmModal')) document.getElementById('confirmCancel').click();
+            else if (open('previewModal')) closePreview();
+            else if (open('certModal')) closeCertificate();
+            else if (open('instructionModal')) closeInstructionModal();
+            else if (open('requestModal')) closeRequestModal();
             else if (!document.getElementById('suggestBox').classList.contains('hidden')) hideSuggestions();
             else if (isUploadPanelOpen) toggleUploadPanel();
         }
@@ -2582,7 +2622,16 @@
             if (authToken) renderMyUploads();
         }
         lastDataHash = text;
+        libraryHash = result.h || '';
+        savedApi = result.apiVersion || 'old';
+        if (!fromCache) { backendApi = savedApi; showOutdatedNotice(); }
         return true;
+    }
+
+    function applyDownloadCounts(d) {
+        let changed = false;
+        analyticsData.forEach(i => { if (Object.prototype.hasOwnProperty.call(d, i.id) && i.downloads !== d[i.id]) { i.downloads = d[i.id]; changed = true; } });
+        if (changed) { buildIndexes(); renderAll(); }
     }
 
     // ---------- "Checking for new lessons" sign (returning visits only) ----------
@@ -2605,7 +2654,7 @@
             bar.classList.add('gone');
             let html, stay = 3000;
             if (outcome === 'offline' || outcome === 'error') {
-                html = `<div class="pill warn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B07A12" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M2 8.5a15 15 0 0 1 20 0"/><path d="M5.5 12a10 10 0 0 1 13 0"/><path d="M9 15.5a5 5 0 0 1 6 0"/><circle cx="12" cy="19" r="1.2" fill="#B07A12"/></svg><span>${outcome === 'offline' ? 'No internet. Showing the lessons saved on this device.' : "Couldn't check right now. Showing the saved lessons."}</span></div>`;
+                html = `<div class="pill warn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B07A12" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M2 8.5a15 15 0 0 1 20 0"/><path d="M5.5 12a10 10 0 0 1 13 0"/><path d="M9 15.5a5 5 0 0 1 6 0"/><circle cx="12" cy="19" r="1.2" fill="#B07A12"/></svg><span class="long">${outcome === 'offline' ? 'No internet. Showing the lessons saved on this device.' : "Couldn't check right now. Showing the saved lessons."}</span><span class="short">${outcome === 'offline' ? 'No internet · saved lessons' : "Couldn't check · saved lessons"}</span></div>`;
                 stay = 4500;
             } else if (newCount > 0) {
                 html = `<div class="pill" style="padding-right:6px"><span style="min-width:28px;height:28px;padding:0 6px;border-radius:999px;background:#B72929;color:#fff;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center">${newCount > 99 ? '99+' : newCount}</span><span class="long">${newCount} new file${newCount === 1 ? '' : 's'} since your last visit</span><span class="short">${newCount} new file${newCount === 1 ? '' : 's'}</span><button type="button" onclick="seeWhatsNew()" class="tap" style="height:42px;padding:0 14px;border-radius:999px;background:#B72929;color:#fff;font-weight:800;white-space:nowrap">See what's new</button></div>`;
@@ -2646,9 +2695,22 @@
     async function fetchAnalyticsFromBackend(opts) {
         const initial = opts && opts.initial;
         try {
-            const response = await fetch(APPS_SCRIPT_URL);
+            // lastDataHash is cleared after uploads/approvals to force a full reload.
+            const known = lastDataHash && libraryHash ? libraryHash : '';
+            const response = await fetch(known ? `${APPS_SCRIPT_URL}?h=${encodeURIComponent(known)}` : APPS_SCRIPT_URL);
             const responseText = await response.text();
-            if (responseText === lastDataHash) { if (initial) finishUpdatingSign('same', 0); return; }
+            if (responseText === lastDataHash) { hideLoadingScreen(); if (initial) finishUpdatingSign('same', 0); return; }
+            if (known && responseText.length < 400000) {
+                // Short reply: lessons unchanged, maybe new download counts.
+                let small = null; try { small = JSON.parse(responseText); } catch (e) {}
+                if (small && small.status === 'same') {
+                    hideLoadingScreen();
+                    backendApi = savedApi; showOutdatedNotice();
+                    applyDownloadCounts(small.d || {});
+                    if (initial) finishUpdatingSign('same', 0);
+                    return;
+                }
+            }
             const oldIds = initial ? new Set(analyticsData.map(i => i.id)) : null;
             if (!processPayload(responseText, false)) {
                 hideLoadingScreen();
@@ -2673,6 +2735,7 @@
     function drivePhotoUrl(id, alt) {
         return alt ? `https://lh3.googleusercontent.com/d/${encodeURIComponent(id)}=w1600` : `https://drive.google.com/thumbnail?id=${encodeURIComponent(id)}&sz=w1600`;
     }
+    function photoNum(v, lo, hi, def) { v = Number(v); return v >= lo && v <= hi ? v : def; }
     function setPhotoLayer(layerId, photo, veilColor) {
         const layer = document.getElementById(layerId);
         if (!layer) return;
@@ -2689,6 +2752,10 @@
         };
         img.onload = () => layer.classList.remove('hidden');
         delete img.dataset.alt;
+        const px = photoNum(photo.x, 0, 100, 50), py = photoNum(photo.y, 0, 100, 50), pz = photoNum(photo.zoom, 1, 2.5, 1);
+        img.style.objectPosition = `${px}% ${py}%`;
+        img.style.transformOrigin = `${px}% ${py}%`;
+        img.style.transform = pz > 1 ? `scale(${pz})` : '';
         const url = drivePhotoUrl(photo.id, false);
         if (img.getAttribute('src') !== url) img.src = url; else layer.classList.remove('hidden');
     }
@@ -2868,10 +2935,10 @@
         return counts;
     }
     // Display names for grades. The stored value stays "Grade 11" so old uploads and file names keep working.
-    const GRADE_LABEL = { 'Grade 11': 'SSHS (G11)' };
+    const GRADE_LABEL = { 'SSHS': 'SSHS (G11/12)', 'Grade 11': 'SSHS (G11)', 'Grade 12': 'SSHS (G12)' };
     function gradeText(g) { return GRADE_LABEL[g] || g; }
     function gradeName(g) { return g.startsWith('ks:') ? `Key Stage ${g.slice(3)} (grade not set)` : gradeText(g); }
-    function lessonGradeLabel(L) { return gradeName(L.grade) + (L.group ? ' · ' + L.group : ''); }
+    function lessonGradeLabel(L) { return gradeName(L.gradeLevel || L.grade) + (L.group ? ' · ' + L.group : ''); }
     const LEARNER_LABEL = { als: 'ALS', sned: 'SNED', regular: 'Regular class' };
 
     function chip(key, value, label, count, active, disabled) {
@@ -2898,7 +2965,7 @@
             const phone = window.innerWidth < 640;
             const n = total.get(g) || 0;
             const count = `${n} lesson${n === 1 ? '' : 's'}`;
-            if (g === 'Grade 11') return tile(`data-action="grade-pick" data-grade="${esc(g)}" data-learners="" aria-label="SSHS, Grade 11, ${count}"`, phone ? 'SSHS' : 'SSHS (G11)', phone ? `G11 · ${n}` : count, active);
+            if (g === 'SSHS') return tile(`data-action="grade-pick" data-grade="SSHS" data-learners="" aria-label="SSHS, Grades 11 and 12, ${count}"`, phone ? 'SSHS' : 'SSHS (G11/12)', phone ? `G11/12 · ${n}` : count, active);
             const short = phone ? label.replace('Grade ', 'G') : label;
             return tile(`data-action="grade-pick" data-grade="${esc(g)}" data-learners=""`, esc(short), count, active);
         }).join('');
@@ -3050,6 +3117,7 @@
         try {
             const p = new URLSearchParams(location.hash.slice(1));
             for (const k in filters) filters[k] = p.get(k) || '';
+            filters.grade = browseGradeOf(filters.grade);
             document.getElementById('searchInput').value = p.get('q') || '';
             viewTab = ['new', 'top'].includes(p.get('tab')) ? p.get('tab') : 'lessons';
         } catch (e) {}
@@ -3083,7 +3151,7 @@
         const isNew = Date.now() - L.latest < 7 * 86400000;
         const termNo = L.termNo || 0, weekNo = L.weekNo || 0;
         const tags = [
-            [gradeName(L.grade).replace('Kindergarten', 'Kinder') + (L.group ? ' · ' + L.group : ''), ''],
+            [gradeName(L.gradeLevel || L.grade).replace('Kindergarten', 'Kinder') + (L.group ? ' · ' + L.group : ''), ''],
             [`KS ${L.keyStage}`, ''],
             termNo ? [`Term ${termNo}`, TERM_DOT[termNo]] : null,
             weekNo ? [`Week ${weekNo}`, ''] : null
@@ -3170,7 +3238,7 @@
         const take = (re, fn) => { const m = q.match(re); if (m) { fn(m); q = q.replace(m[0], ' '); } return !!m; };
         take(/ (?:term|t|quarter|q) ?([1-3]) ?(?:week|wk|w) ?(\d{1,2}) /, m => { want.term = +m[1]; want.week = +m[2]; });
         take(/ (kindergarten|kinder) /, () => { want.grade = 'Kindergarten'; });
-        take(/ (?:sshs|strengthened shs|strengthened senior high(?: school)?) /, () => { want.grade = 'Grade 11'; });
+        take(/ (?:sshs|strengthened shs|strengthened senior high(?: school)?) /, () => { want.grade = 'SSHS'; });
         take(/ (?:grade|gr|g|baitang) ?(\d{1,2}) /, m => { if (+m[1] >= 1 && +m[1] <= 12) want.grade = 'Grade ' + (+m[1]); });
         take(/ (?:key stage|keystage|ks) ?([1-4]) /, m => { want.ks = m[1]; });
         if (!want.term) take(/ (?:term|trimester|quarter|markahan|t|q) ?([1-3]) /, m => { want.term = +m[1]; });
@@ -3191,7 +3259,7 @@
         return { want, chips, rest: q.trim().replace(/\s+/g, ' ') };
     }
     function lessonMatchesWant(L, w) {
-        if (w.grade && L.grade !== w.grade) return false;
+        if (w.grade && (w.grade === 'SSHS' ? L.grade !== 'SSHS' : (L.gradeLevel || L.grade) !== w.grade)) return false;
         if (w.ks && L.keyStage !== w.ks) return false;
         if (w.group && L.group !== w.group) return false;
         if (w.term && L.termNo !== w.term) return false;
@@ -3389,7 +3457,8 @@
             }
         });
         const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-        if (SR) document.getElementById('btnVoice').classList.remove('hidden');
+        const touch = window.matchMedia('(pointer: coarse)').matches;
+        if (SR || touch) document.getElementById('btnVoice').classList.remove('hidden');
     }
     function submitSearch() {
         const input = document.getElementById('searchInput');
@@ -3398,22 +3467,50 @@
     }
     // Voice search (Chrome, Edge and Android phones). Says the grade, subject and week out loud.
     let voiceRec = null;
-    function startVoiceSearch() {
+    // Voice search. Uses the browser's speech service where there is one (Chrome on Android, Safari on iPhone).
+    // Everywhere else, and when the service fails, the phone keyboard's own microphone key always works,
+    // so the button then opens the keyboard and says where that key is.
+    function keyboardMicTip(reason) {
+        const input = document.getElementById('searchInput');
+        input.focus();
+        const ios = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+        const where = ios ? 'Tap the 🎤 at the bottom of your keyboard and speak.' : 'Tap the 🎤 on your keyboard and speak.';
+        showToast((reason ? reason + ' ' : '') + where, 'info');
+    }
+    function startVoiceSearch(lang) {
         const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
         const btn = document.getElementById('btnVoice');
-        if (!SR) { showToast('Voice search is not available in this browser.', 'error'); return; }
-        if (voiceRec) { voiceRec.stop(); return; }
-        voiceRec = new SR();
-        voiceRec.lang = 'en-PH'; voiceRec.interimResults = false; voiceRec.maxAlternatives = 1;
+        if (!SR) { keyboardMicTip('This browser has no voice search.'); return; }
+        if (voiceRec) { try { voiceRec.stop(); } catch (e) {} return; }
+        let rec;
+        try { rec = new SR(); } catch (e) { keyboardMicTip('Voice search could not start.'); return; }
+        voiceRec = rec;
+        rec.lang = lang || 'en-PH'; rec.interimResults = false; rec.maxAlternatives = 1; rec.continuous = false;
+        let heard = false, retry = null;
         btn.classList.add('listening'); btn.setAttribute('aria-label', 'Listening. Tap to stop');
         showToast('Listening… say the grade, subject or week, e.g. “grade five science week three”.', 'info');
-        voiceRec.onresult = (ev) => {
-            const said = (ev.results[0] && ev.results[0][0] && ev.results[0][0].transcript) || '';
-            if (said) { document.getElementById('searchInput').value = said; submitSearch(); }
+        rec.onresult = (ev) => {
+            const last = ev.results[ev.results.length - 1];
+            const said = (last && last[0] && last[0].transcript || '').trim();
+            if (said) { heard = true; document.getElementById('searchInput').value = said; submitSearch(); }
         };
-        voiceRec.onerror = (ev) => { if (ev.error === 'not-allowed') showToast('Please allow the microphone to search by voice.', 'error'); else if (ev.error !== 'aborted' && ev.error !== 'no-speech') showToast('Could not hear that. Please try again.', 'error'); };
-        voiceRec.onend = () => { voiceRec = null; btn.classList.remove('listening'); btn.setAttribute('aria-label', 'Search by voice'); };
-        try { voiceRec.start(); } catch (e) { voiceRec = null; btn.classList.remove('listening'); }
+        rec.onerror = (ev) => {
+            const e = ev.error;
+            if (e === 'aborted') return;
+            if (e === 'language-not-supported' && rec.lang !== 'en-US') { retry = 'en-US'; return; }   // some phones lack Philippine English
+            if (e === 'not-allowed') { showToast('Please allow the microphone for this site (tap the 🔒 or ⓘ beside the address), then try again.', 'error'); return; }
+            if (e === 'service-not-allowed') { keyboardMicTip(/iPhone|iPad/i.test(navigator.userAgent) ? 'Voice search needs Siri turned on (Settings › Siri).' : 'Voice search is turned off on this phone.'); return; }
+            if (e === 'audio-capture') { showToast('No microphone found. Check that no other app is using it.', 'error'); return; }
+            if (e === 'network') { keyboardMicTip('Voice search needs internet.'); return; }
+            if (e === 'no-speech') { showToast('I didn’t hear anything. Tap the microphone and speak right away.', 'info'); heard = true; return; }
+            keyboardMicTip('Voice search did not work.');
+        };
+        rec.onend = () => {
+            voiceRec = null; btn.classList.remove('listening'); btn.setAttribute('aria-label', 'Search by voice');
+            if (retry) { const l = retry; retry = null; startVoiceSearch(l); }
+        };
+        try { rec.start(); }
+        catch (e) { voiceRec = null; btn.classList.remove('listening'); keyboardMicTip('Voice search could not start.'); }
     }
     let currentSuggestions = [];
     function renderSuggestions() {
@@ -3422,13 +3519,15 @@
         const raw = input.value;
         const last = canon(raw.split(/\s+/).pop() || '');
         suggestIndex = -1;
-        if (!last || last.length < 2 || !suggestions.length) { hideSuggestions(); return; }
         const whole = canon(raw);
+        // A single digit ("grade 5", "week 3") is allowed once there is a word before it.
+        const digitOnly = /^\d$/.test(last) && whole.length >= 3;
+        if (!last || (last.length < 2 && !digitOnly) || !suggestions.length) { hideSuggestions(); return; }
         const scored = [];
         suggestions.forEach(s => {
             let score = 0;
             if (s.n.startsWith(whole)) score = 3;
-            else if (s.n.split(' ').some(w => w.startsWith(last))) score = 2;
+            else if (!digitOnly && s.n.split(' ').some(w => w.startsWith(last))) score = 2;
             if (!score) return;
             if (s.type === 'Subject' || s.type === 'Grade') score += 0.5;
             scored.push({ s, score });
@@ -3452,7 +3551,7 @@
         if (!s) return;
         hideSuggestions();
         const input = document.getElementById('searchInput');
-        if (s.type === 'Grade') { filters.grade = s.label; input.value = input.value.replace(/\S*$/, '').trim(); }
+        if (s.type === 'Grade') { filters.grade = s.value || s.label; input.value = input.value.replace(/\S*$/, '').trim(); }
         else if (s.type === 'Subject') { filters.subject = s.label; input.value = input.value.replace(/\S*$/, '').trim(); }
         else if (s.type === 'Lesson') { input.value = s.label; }
         else { const words = input.value.split(/\s+/); words.pop(); words.push(s.label); input.value = words.join(' ').trim(); }
@@ -3822,6 +3921,9 @@
         ['hero', 'welcome'].forEach(tg => {
             document.getElementById('apLink-' + tg).value = apDraft[tg].id ? `https://drive.google.com/file/d/${apDraft[tg].id}/view` : '';
             document.getElementById('apFade-' + tg).value = Math.round(apDraft[tg].fade * 100);
+            document.getElementById('apX-' + tg).value = photoNum(apDraft[tg].x, 0, 100, 50);
+            document.getElementById('apY-' + tg).value = photoNum(apDraft[tg].y, 0, 100, 50);
+            document.getElementById('apZ-' + tg).value = Math.round(photoNum(apDraft[tg].zoom, 1, 2.5, 1) * 100);
         });
         apRefresh();
     }
@@ -3864,6 +3966,12 @@
         const status = document.getElementById('apStatus-' + tg);
         apDraft[tg].id = id;
         apDraft[tg].fade = Number(document.getElementById('apFade-' + tg).value) / 100;
+        apDraft[tg].x = Number(document.getElementById('apX-' + tg).value);
+        apDraft[tg].y = Number(document.getElementById('apY-' + tg).value);
+        apDraft[tg].zoom = Number(document.getElementById('apZ-' + tg).value) / 100;
+        document.getElementById('apXv-' + tg).textContent = apDraft[tg].x + '%';
+        document.getElementById('apYv-' + tg).textContent = apDraft[tg].y + '%';
+        document.getElementById('apZv-' + tg).textContent = Math.round(apDraft[tg].zoom * 100) + '%';
         if (link && !id) { status.className = 'text-[13px] font-semibold text-indigo-700'; status.textContent = 'That does not look like a Google Drive file link. Open the photo in Drive, choose Share › Copy link, and paste it here.'; }
         else if (id) { status.className = 'text-[13px] text-slate-600'; status.textContent = 'Loading the photo… If it stays blank, share it as “Anyone with the link”.'; }
         else { status.className = 'text-[13px] text-slate-600'; status.textContent = 'Share the photo in Drive as “Anyone with the link”.'; }
@@ -3875,12 +3983,38 @@
         const prevErr = img.onerror; img.onerror = () => { if (prevErr) prevErr(); if (layer.classList.contains('hidden') && id) { status.className = 'text-[13px] font-semibold text-indigo-700'; status.textContent = 'The photo could not be opened. In Drive, share it as “Anyone with the link”, then paste the link again.'; } };
     }
     function pickTint(tg, tint) { apDraft[tg].tint = tint; apRefresh(); }
+    function apResetPos(tg) {
+        document.getElementById('apX-' + tg).value = 50; document.getElementById('apY-' + tg).value = 50; document.getElementById('apZ-' + tg).value = 100;
+        apPreview(tg);
+    }
+    // Drag the photo inside the preview box to move it. Dragging right shows more of the photo's left side, like moving a print.
+    function setupPhotoDrag() {
+        document.querySelectorAll('.ap-drag').forEach(box => {
+            const tg = box.dataset.drag;
+            let start = null;
+            box.addEventListener('pointerdown', e => {
+                if (!apDraft || !apDraft[tg] || !apDraft[tg].id) return;
+                start = { x: e.clientX, y: e.clientY, px: Number(document.getElementById('apX-' + tg).value), py: Number(document.getElementById('apY-' + tg).value) };
+                box.setPointerCapture(e.pointerId); box.classList.add('dragging');
+            });
+            box.addEventListener('pointermove', e => {
+                if (!start) return;
+                const r = box.getBoundingClientRect();
+                const nx = Math.max(0, Math.min(100, Math.round(start.px - (e.clientX - start.x) / r.width * 100)));
+                const ny = Math.max(0, Math.min(100, Math.round(start.py - (e.clientY - start.y) / r.height * 100)));
+                document.getElementById('apX-' + tg).value = nx; document.getElementById('apY-' + tg).value = ny;
+                apPreview(tg);
+            });
+            const end = () => { start = null; box.classList.remove('dragging'); };
+            box.addEventListener('pointerup', end); box.addEventListener('pointercancel', end);
+        });
+    }
     function removePhoto(tg) { document.getElementById('apLink-' + tg).value = ''; apPreview(tg); saveAppearance(tg); }
     async function saveAppearance(what) {
         if (!apDraft) return;
         const send = { preset: apDraft.preset, bg: apDraft.bg, g1: apDraft.g1, g2: apDraft.g2,
-            hero: { link: apDraft.hero.id, tint: apDraft.hero.tint, fade: apDraft.hero.fade },
-            welcome: { link: apDraft.welcome.id, tint: apDraft.welcome.tint, fade: apDraft.welcome.fade } };
+            hero: { link: apDraft.hero.id, tint: apDraft.hero.tint, fade: apDraft.hero.fade, x: apDraft.hero.x, y: apDraft.hero.y, zoom: apDraft.hero.zoom },
+            welcome: { link: apDraft.welcome.id, tint: apDraft.welcome.tint, fade: apDraft.welcome.fade, x: apDraft.welcome.x, y: apDraft.welcome.y, zoom: apDraft.welcome.zoom } };
         try {
             const result = await adminApi({ action: 'saveAppearance', appearance: send });
             if (result.status === 'success') {
@@ -4174,7 +4308,7 @@
     // --- INSTALLABLE APP (only when hosted on its own https site, not inside an embed) ---
     function registerServiceWorker() {
         try {
-            if ('serviceWorker' in navigator && window.top === window.self && location.protocol === 'https:') {
+            if ('serviceWorker' in navigator && window.top === window.self && (location.protocol === 'https:' || location.hostname === 'localhost')) {
                 navigator.serviceWorker.register('sw.js').catch(() => {});
             }
         } catch (e) {}
