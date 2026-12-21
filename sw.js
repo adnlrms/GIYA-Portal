@@ -1,6 +1,6 @@
 // Project GIYA Drive Portal - service worker (makes the portal installable on phones).
 // Only the page itself is cached so it opens offline with a message; library data always comes live.
-const CACHE = 'giya-shell-v3';
+const CACHE = 'giya-shell-v5';
 const SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (e) => {
