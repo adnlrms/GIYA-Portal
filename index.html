@@ -57,7 +57,7 @@
         .seal-btn svg { transition: transform .2s ease; }
 
         /* Background photos (set by the admin in Appearance) */
-        .photo-layer { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+        .photo-layer { position: absolute; inset: 0; overflow: hidden; pointer-events: none; border-radius: inherit; }
         .photo-layer img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1); }
         .photo-layer.no-tint img { filter: none; }
         .photo-layer .tint { position: absolute; inset: 0; mix-blend-mode: color; }
@@ -255,7 +255,7 @@
     </header>
 
     <!-- HERO: what will you teach next? -->
-    <section id="hero" class="glass relative overflow-hidden rounded-[28px]">
+    <section id="hero" class="glass relative z-20 rounded-[28px]">
         <div id="heroPhoto" class="photo-layer hidden"><img id="heroPhotoImg" alt=""><span class="tint"></span><span class="veil"></span></div>
         <div class="relative px-4 py-6 sm:px-9 sm:py-9 lg:px-11 lg:py-10 flex flex-col gap-3 sm:gap-4">
             <p id="weekRibbon" class="hidden text-[13px] sm:text-[15px] font-bold uppercase tracking-[.06em] text-indigo-700"><span id="ribbonTitle"></span><span id="ribbonSub" class="normal-case tracking-normal font-semibold text-slate-600"></span></p>
@@ -1039,7 +1039,7 @@
         </div>
     </div>
     <script>
-    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwllwyBF6bFcwSuw_p4WinWWUht295G5PRq6O_mv-0VGT9nuDuE-u9RigyF_W5pmCPd/exec';
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw5f7-0Z3wg6tUGSnnLQQ73Yl818ZoYir4b_l9QuEEhu8c5H8b8aLmVvZFVPCjJcEOU/exec';
 
     // Bump this when the guide changes so everyone sees it once more.
     const INSTRUCTIONS_VERSION = '2026-12b';
@@ -1269,7 +1269,7 @@
         }).join('').replace(/_/g, ' ');
     }
     function gradeLabel(item) {
-        return item.gradeLevel ? item.gradeLevel : `Key Stage ${item.keyStage}`;
+        return item.gradeLevel ? gradeText(item.gradeLevel) : `Key Stage ${item.keyStage}`;
     }
     function parseTerm(term) {
         const m = String(term || '').match(/Term\s*([1-3])\s*-\s*Week\s*(\d{1,2})/i);
@@ -1316,7 +1316,7 @@
 
     function indexItem(item) {
         const p = parseTerm(item.term);
-        const meta = canon(`${item.gradeLevel || ''} ks${item.keyStage} term${p.term} week${p.week} ${item.schoolLevel} ${fileRole(item).role} ${LEARNER_SEARCH[item.learners] || 'regular'}`);
+        const meta = canon(`${item.gradeLevel || ''}${item.gradeLevel === 'Grade 11' ? ' sshs g11' : ''} ks${item.keyStage} term${p.term} week${p.week} ${item.schoolLevel} ${fileRole(item).role} ${LEARNER_SEARCH[item.learners] || 'regular'}`);
         const txt = { file: canon(`${item.fileName} ${item.originalName || ''}`), subj: canon(item.subject), meta: meta, name: canon(item.name), note: canon(item.attachmentLink) };
         const tok = {};
         for (const f in txt) tok[f] = tokenSet(txt[f]);
@@ -1360,8 +1360,8 @@
         // Autocomplete entries
         const sug = new Map();
         const addSug = (label, type) => { const k = type + '|' + label.toLowerCase(); if (label && !sug.has(k)) sug.set(k, { label, type, n: canon(label) }); };
-        analyticsData.forEach(i => { addSug(String(i.subject || '').trim(), 'Subject'); if (i.gradeLevel) addSug(i.gradeLevel, 'Grade'); addSug(String(i.name || '').trim(), 'Developer'); });
-        lessons.forEach(L => addSug(`${L.subject} ${L.gradeLevel || ''} week ${L.weekNo}`.replace(/\s+/g, ' ').trim(), 'Lesson'));
+        analyticsData.forEach(i => { addSug(String(i.subject || '').trim(), 'Subject'); if (i.gradeLevel) addSug(gradeText(i.gradeLevel), 'Grade'); addSug(String(i.name || '').trim(), 'Developer'); });
+        lessons.forEach(L => addSug(`${L.subject} ${gradeText(L.gradeLevel || '')} week ${L.weekNo}`.replace(/\s+/g, ' ').trim(), 'Lesson'));
         suggestions = [...sug.values()];
     }
 
@@ -1714,7 +1714,7 @@
         });
         keyStageSelect.addEventListener('change', (e) => {
             const grades = GRADES_BY_KS[e.target.value] || [];
-            gradeSelect.innerHTML = '<option value="" disabled selected>Select Grade...</option>' + grades.map(g => `<option value="${esc(g)}">${esc(g)}</option>`).join('');
+            gradeSelect.innerHTML = '<option value="" disabled selected>Select Grade...</option>' + grades.map(g => `<option value="${esc(g)}">${esc(gradeText(g))}</option>`).join('');
             gradeSelect.disabled = false;
             gradeSelect.classList.replace('bg-slate-50', 'bg-white');
             resetSubjectSelect();
@@ -2031,7 +2031,7 @@
     function pendingItemHtml(p, admin, selectable) {
         const ft = fileTypeInfo(p.name);
         const opts = Object.keys(ROLE_INFO).map(k => `<option value="${esc(k)}"${p.type === k ? ' selected' : ''}>${esc(k === 'Other' ? 'Other material' : k)}</option>`).join('');
-        const lesson = `${p.subject} · ${p.gradeLevel}${p.learners ? ' · ' + p.learners : ''} · ${p.term.replace(' - ', ', ')}`;
+        const lesson = `${p.subject} · ${gradeText(p.gradeLevel)}${p.learners ? ' · ' + p.learners : ''} · ${p.term.replace(' - ', ', ')}`;
         return `
         <li class="p-3 bg-white border border-gold-200 rounded-lg" data-pending="${esc(p.fileId)}">
             <div class="flex items-start gap-2">
@@ -2867,7 +2867,10 @@
         lessons.forEach(L => { if (!lessonMatchesFilters(L, skip)) return; const k = keyFn(L); counts.set(k, (counts.get(k) || 0) + 1); });
         return counts;
     }
-    function gradeName(g) { return g.startsWith('ks:') ? `Key Stage ${g.slice(3)} (grade not set)` : g; }
+    // Display names for grades. The stored value stays "Grade 11" so old uploads and file names keep working.
+    const GRADE_LABEL = { 'Grade 11': 'SSHS (G11)' };
+    function gradeText(g) { return GRADE_LABEL[g] || g; }
+    function gradeName(g) { return g.startsWith('ks:') ? `Key Stage ${g.slice(3)} (grade not set)` : gradeText(g); }
     function lessonGradeLabel(L) { return gradeName(L.grade) + (L.group ? ' · ' + L.group : ''); }
     const LEARNER_LABEL = { als: 'ALS', sned: 'SNED', regular: 'Regular class' };
 
@@ -2891,10 +2894,13 @@
                 <span class="font-bold text-[15px] sm:text-lg leading-tight">${label}</span><span class="text-[11px] sm:text-[13px] ${active ? 'text-white/85' : 'text-slate-500'}">${sub}</span></button>`;
         let html = grades.map(g => {
             const active = filters.grade === g && !isGroup(filters.learners);
-            const label = g.startsWith('ks:') ? `KS ${g.slice(3)}` : g.replace('Kindergarten', 'Kinder');
-            const short = window.innerWidth < 640 ? label.replace('Grade ', 'G') : label;
+            const label = g.startsWith('ks:') ? `KS ${g.slice(3)}` : gradeText(g).replace('Kindergarten', 'Kinder');
+            const phone = window.innerWidth < 640;
             const n = total.get(g) || 0;
-            return tile(`data-action="grade-pick" data-grade="${esc(g)}" data-learners=""`, esc(short), `${n} lesson${n === 1 ? '' : 's'}`, active);
+            const count = `${n} lesson${n === 1 ? '' : 's'}`;
+            if (g === 'Grade 11') return tile(`data-action="grade-pick" data-grade="${esc(g)}" data-learners="" aria-label="SSHS, Grade 11, ${count}"`, phone ? 'SSHS' : 'SSHS (G11)', phone ? `G11 · ${n}` : count, active);
+            const short = phone ? label.replace('Grade ', 'G') : label;
+            return tile(`data-action="grade-pick" data-grade="${esc(g)}" data-learners=""`, esc(short), count, active);
         }).join('');
         LEARNER_GROUPS.forEach(grp => {
             if (!groupTotal.has(grp)) return;
@@ -3164,6 +3170,7 @@
         const take = (re, fn) => { const m = q.match(re); if (m) { fn(m); q = q.replace(m[0], ' '); } return !!m; };
         take(/ (?:term|t|quarter|q) ?([1-3]) ?(?:week|wk|w) ?(\d{1,2}) /, m => { want.term = +m[1]; want.week = +m[2]; });
         take(/ (kindergarten|kinder) /, () => { want.grade = 'Kindergarten'; });
+        take(/ (?:sshs|strengthened shs|strengthened senior high(?: school)?) /, () => { want.grade = 'Grade 11'; });
         take(/ (?:grade|gr|g|baitang) ?(\d{1,2}) /, m => { if (+m[1] >= 1 && +m[1] <= 12) want.grade = 'Grade ' + (+m[1]); });
         take(/ (?:key stage|keystage|ks) ?([1-4]) /, m => { want.ks = m[1]; });
         if (!want.term) take(/ (?:term|trimester|quarter|markahan|t|q) ?([1-3]) /, m => { want.term = +m[1]; });
@@ -3175,7 +3182,7 @@
             for (const w of words) if (q.includes(' ' + w + ' ')) { want.role = role; want.roleLabel = label; q = q.split(' ' + w + ' ').join(' '); break; }
         }
         q = q.replace(/ (for|the|and|of|ng|sa|para|mga|lesson|lessons|aralin|files?) /g, ' ').replace(/ (for|the|and|of|ng|sa|para|mga|lesson|lessons|aralin|files?) /g, ' ');
-        if (want.grade) chips.push(want.grade);
+        if (want.grade) chips.push(gradeText(want.grade));
         if (want.ks) chips.push('Key Stage ' + want.ks);
         if (want.group) chips.push(want.group);
         if (want.term) chips.push('Term ' + want.term);
