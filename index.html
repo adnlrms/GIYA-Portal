@@ -154,11 +154,57 @@
         .cv-cell[aria-pressed="true"] { box-shadow: 0 0 0 3px #fff, 0 0 0 6px #2A1F1D; }
         .cv-info { border-radius: 20px; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; } .cv-info.has { background: #E3EFE7; } .cv-info.no { background: #FBE9C6; }
         .cv-file { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; } .cv-file > span { flex: 1 1 240px; min-width: 0; overflow-wrap: anywhere; font-size: 1rem; color: #221B19; }
-        #uploaderNav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); } #uploaderNav button { padding: 4px 6px; line-height: 1.15; }
+        #uploaderNav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); } #uploaderNav button { padding: 4px 6px; line-height: 1.15; }
         @media (min-width: 640px) { #uploaderNav { display: flex; } #uploaderNav button { padding: 0 20px; } .up-card { padding: 28px; } .up-h { font-size: 2.125rem; } }
         @media (max-width: 639px) { .up-tick { width: 40px; height: 40px; font-size: 22px; } #uPanel-done .up-row > .up-btn { flex: 1 1 130px; padding: 0 10px; } }
         @media (min-width: 900px) { #uPanel-done.flex { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
+        /* Admin sign-in window */
+        .si { width: 100%; max-width: 880px; border-radius: 28px; overflow: hidden; box-shadow: 0 34px 70px -30px rgba(90,20,15,.55); display: grid; grid-template-columns: minmax(0, 1fr); background: #FFFCF9; text-align: left; }
+        .si-brand { background: #8E1F1F; color: #fff; padding: 18px 20px; display: flex; align-items: center; gap: 14px; } .si-plate { background: #fff; color: #B72929; border-radius: 14px; padding: 8px 10px; flex-shrink: 0; } .si-plate .logo-mask { width: 64px; height: 34px; display: block; }
+        .si-name { font-size: 1.375rem; line-height: 1.1; font-weight: 800; } .si-office { font-size: .9375rem; line-height: 1.4; margin-top: 3px; color: #FBE3DD; } .si-office span { display: none; }
+        .si-body { padding: 24px 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 20px; min-width: 0; }
+        .si-h { font-size: 1.6875rem; line-height: 1.15; font-weight: 800; color: #221B19; } .si-input { width: 100%; height: 58px; border-radius: 15px; border: 1px solid rgba(90,50,40,.45); background: #fff; padding: 0 84px 0 16px; font-size: 1.25rem; font-weight: 600; color: #221B19; } .si-input[aria-invalid="true"] { border: 2px solid #B72929; }
+        .si-show { position: absolute; right: 7px; top: 7px; height: 44px; padding: 0 14px; border-radius: 11px; background: rgba(42,29,23,.08); font-size: .9375rem; font-weight: 700; color: #221B19; }
+        .si-bad { display: flex; gap: 8px; font-size: 1rem; font-weight: 600; line-height: 1.4; color: #8E1F1F; } .si-link { min-height: 44px; display: inline-flex; align-items: center; font-weight: 700; color: #8E1F1F; text-decoration: underline; }
+        .si-clock { font-size: 2.75rem; line-height: 1; font-weight: 800; font-variant-numeric: tabular-nums; color: #221B19; } .si-lockicon { width: 56px; height: 56px; border-radius: 17px; background: #FBE9C6; color: #6B4300; display: flex; align-items: center; justify-content: center; font-size: 28px; }
+        .si .hidden { display: none; }
+        /* Today and Assignments */
+        .td-row { border-top: 1px solid rgba(90,50,40,.14); padding: 15px 0; display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; } .td-list > .td-row:first-child { border-top: 0; }
+        .td-n { min-width: 42px; height: 42px; padding: 0 8px; border-radius: 13px; display: flex; align-items: center; justify-content: center; font-size: 1.1875rem; font-weight: 800; flex-shrink: 0; align-self: flex-start; background: #FBE9C6; color: #6B4300; } .td-n.red { background: #B72929; color: #fff; }
+        .td-t { flex: 1 1 200px; min-width: 0; } .td-t b { display: block; font-size: 1.125rem; font-weight: 800; line-height: 1.25; color: #221B19; } .td-t span { font-size: 1rem; line-height: 1.45; color: #463A34; }
+        .td-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; }
+        .as-msg { border-radius: 16px; background: #2A1F1D; color: #fff; padding: 8px 8px 8px 18px; display: flex; align-items: center; gap: 8px; font-size: 1rem; } .as-msg > span { flex: 1; min-width: 0; } .as-msg button { min-height: 44px; padding: 0 14px; border-radius: 11px; font-weight: 700; background: #fff; color: #221B19; }
+        .as-form { margin-top: 2px; flex: 1 1 100%; border-radius: 18px; background: #fff; padding: 16px; display: flex; flex-direction: column; gap: 14px; } .as-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .as-fields label { display: flex; flex-direction: column; gap: 6px; font-size: .9375rem; font-weight: 700; color: #221B19; min-width: 0; } .as-fields .full { grid-column: 1 / -1; } .as-fields .ac-in { width: 100%; min-height: 50px; }
+        .as-pill { min-height: 30px; padding: 3px 11px; border-radius: 999px; font-size: .875rem; font-weight: 700; display: inline-flex; align-items: center; white-space: nowrap; background: rgba(42,29,23,.08); color: #221B19; } .as-pill.late { background: #F8D9D4; color: #7E1414; } .as-pill.soon { background: #FBE9C6; color: #6B4300; } .as-pill.ok { background: #E3EFE7; color: #1F5E38; }
+        .as-work { flex: 1 1 100%; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; align-items: center; } .as-green { color: #1F5E38; font-weight: 700; font-size: .9375rem; } .as-red { color: #8E1F1F; font-weight: 700; font-size: .9375rem; }
+        .as-chip { flex: 1 1 0; min-width: 0; max-width: 130px; min-height: 36px; border-radius: 10px; font-size: .875rem; font-weight: 700; display: flex; align-items: center; justify-content: center; text-align: center; background: #fff; color: #7E1414; border: 1.5px dashed rgba(142,31,31,.5); } .as-chip.ok { background: #E3EFE7; color: #1F5E38; border: 1.5px solid #E3EFE7; }
+        .up-btn[disabled] { opacity: .5; } .ac-seg button .n { opacity: .85; }
+        @media (min-width: 768px) {
+            .si { grid-template-columns: 320px minmax(0, 1fr); } .si-brand { flex-direction: column; justify-content: space-between; align-items: flex-start; padding: 40px 36px; gap: 60px; } .si-plate { padding: 14px 18px; border-radius: 18px; } .si-plate .logo-mask { width: 124px; height: 66px; } .si-name { font-size: 2.125rem; } .si-office { font-size: 1.0625rem; margin-top: 12px; } .si-office span { display: block; } .si-body { padding: 40px 44px 30px; } .si-h { font-size: 1.9375rem; }
+            .as-fields { grid-template-columns: 1.7fr 1fr 1fr 1.1fr; } .as-fields .full { grid-column: auto; } .as-work { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) auto; gap: 20px; }
+        }
+        @media (min-width: 1100px) { .td-grid { grid-template-columns: minmax(0, 1fr) 250px; } }
+        .tm { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 1rem; color: #221B19; } .tm th, .tm td { text-align: right; padding: 7px 0 7px 8px; white-space: nowrap; } .tm th:first-child { text-align: left; padding-left: 0; }
+        .tm thead th { font-size: .875rem; font-weight: 600; color: #5E4F47; padding-top: 0; } .tm tbody tr, .tm tfoot tr { border-top: 1px solid rgba(90,50,40,.14); } .tm tbody th { font-weight: 700; } .tm .big { font-weight: 800; } .tm tfoot { font-weight: 800; } .tm .as-pill { min-height: 24px; padding: 1px 9px; margin-left: 6px; font-size: .8125rem; }
+        .td-sum { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 16px; padding: 6px 0; border-top: 1px solid rgba(90,50,40,.14); font-size: 1rem; color: #463A34; } .td-sum b { color: #221B19; } .td-sum .si-link { margin-left: auto; }
+        #adminTabOverview .td-row { padding: 11px 0; } #adminTabOverview .td-n { min-width: 36px; height: 36px; font-size: 1.0625rem; } #todayBox .up-btn { min-height: 44px; }
+        .td-btns { display: flex; flex-wrap: wrap; gap: 8px; } .pp { padding: 12px 0; display: flex; flex-direction: column; gap: 12px; } .pp ul { display: flex; flex-direction: column; gap: 6px; } .pp li { font-size: 1rem; line-height: 1.45; color: #463A34; overflow-wrap: anywhere; } .pp li b { color: #221B19; }
+        .rm-list { max-height: 300px; overflow-y: auto; border: 1px solid rgba(90,50,40,.2); border-radius: 16px; background: #fff; } .rm-list label { display: flex; gap: 12px; align-items: flex-start; padding: 11px 14px; cursor: pointer; } .rm-list label + label { border-top: 1px solid rgba(90,50,40,.12); } .rm-list input { width: 22px; height: 22px; margin-top: 1px; flex-shrink: 0; accent-color: #B72929; } .rm-list .off { cursor: default; color: #6B5B53; } .rm-list span { min-width: 0; overflow-wrap: anywhere; } .rm-list small { display: block; font-size: .9375rem; line-height: 1.4; color: #5E4F47; }
+        .rm-text { width: 100%; min-height: 96px; padding: 12px 14px; border-radius: 14px; border: 1px solid rgba(90,50,40,.45); background: #fff; font-size: 1rem; line-height: 1.5; color: #221B19; }
+        .gl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 20px; } .gl .l { display: flex; justify-content: space-between; gap: 8px; font-size: .9375rem; } .gl .l b { white-space: nowrap; } .gl .ac-track { margin-top: 5px; height: 8px; } .gl input { width: 100%; margin-top: 4px; }
+        .ln { position: relative; display: flex; align-items: center; min-height: 62px; } .ln canvas { display: block; width: 100%; height: 62px; image-rendering: pixelated; } .ln .b { position: absolute; top: 50%; transform: translateY(-50%); background: #fff; border-radius: 16px; padding: 8px 14px; font-size: 1rem; line-height: 1.4; color: #2A1F1D; box-shadow: 0 8px 22px -14px rgba(90,30,20,.5); width: max-content; } .ln .b i { position: absolute; top: calc(50% - 7px); border: 7px solid transparent; } .ln .b.r i { left: -7px; border-left: 0; border-right-color: #fff; } .ln .b.l i { right: -7px; border-right: 0; border-left-color: #fff; }
+        .u-look { outline: 3px solid #E9AE2E; outline-offset: -1px; } @media (max-width: 767px) { .ln .b { font-size: .9375rem; padding: 9px 12px; } }
+        .ch-face { image-rendering: pixelated; border-radius: 999px; background: #CBD8E8; width: 100%; height: 100%; display: block; } .ln .b.warn { background: #FBE9C6; } .ln .b.warn.r i { border-right-color: #FBE9C6; } .ln .b.warn.l i { border-left-color: #FBE9C6; } .ln .b .up-btn { min-height: 40px; margin-left: 8px; padding: 0 14px; } .ln .b { overflow-wrap: anywhere; }
+        .ch-pic { width: 66px; height: 93px; flex-shrink: 0; image-rendering: pixelated; } .ch-inv { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 8px 10px 8px 18px; border-radius: 18px; } .ch-inv span { flex: 1 1 200px; }
+        .rooms:fullscreen { display: flex; align-items: center; justify-content: center; background: #2A1F1D; border-radius: 0; } .rooms:fullscreen .in { width: min(100vw, 162vh); } .rooms .in { position: relative; } .rooms em { position: absolute; left: 87%; top: 9%; transform: translate(-50%, -50%); font-style: normal; text-align: center; font-weight: 800; line-height: 1.15; color: #8E1F1F; font-size: clamp(.5rem, 1.9cqw, 1.5rem); }
+        .fr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .fr button { text-align: left; border-radius: 16px; overflow: hidden; background: #fff; min-width: 0; } .fr .pic { display: flex; justify-content: center; overflow: hidden; height: 112px; background: #cbd8e8; } .fr canvas { flex-shrink: 0; width: 300px; height: 112px; image-rendering: pixelated; } .fr .cap { display: block; padding: 8px 12px 11px; font-size: .9375rem; color: #221B19; }
+        .rooms { container-type: inline-size; position: relative; border-radius: 18px; overflow: hidden; } .rooms canvas { display: block; width: 100%; image-rendering: pixelated; } .rooms span { position: absolute; transform: translate(-50%, -100%); background: #fff; color: #221B19; font-size: .8125rem; font-weight: 700; padding: 1px 7px; border-radius: 7px; white-space: nowrap; }
+        .mk { display: flex; flex-wrap: wrap; gap: 8px; } .mk button { width: 48px; height: 48px; border-radius: 13px; border: 3px solid #fff; box-shadow: 0 0 0 1px rgba(142,31,31,.3); overflow: hidden; background: #CBD8E8; } .mk button[aria-pressed=true] { box-shadow: 0 0 0 3px #B72929; } .mk canvas { width: 100%; height: 100%; image-rendering: pixelated; display: block; }
+        @media (max-width: 767px) { .rooms span { font-size: .6875rem; padding: 0 5px; } } @media (min-width: 768px) { .fr { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+        .rm-note { background: #FBE9C6; color: #3F2900; border-radius: 20px; padding: 14px 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; } .rm-note > div { flex: 1 1 240px; min-width: 0; font-size: 1rem; line-height: 1.5; overflow-wrap: anywhere; }
+        @media (min-width: 768px) { .gl { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+        @media (max-width: 767px) { .tm .kind { display: none; } .tm .as-pill { margin-left: 4px; padding: 1px 7px; } }
         /* Admin: Coverage */
         .ac-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; } .ac-bar .grow { flex: 1 1 auto; }
         .ac-seg { display: flex; gap: 3px; padding: 4px; border-radius: 15px; background: rgba(42,29,23,.08); } .ac-seg button { min-height: 44px; padding: 0 14px; border-radius: 11px; font-size: 1rem; font-weight: 700; color: #5E1212; white-space: nowrap; } .ac-seg button[aria-pressed="true"] { background: #B72929; color: #fff; }
@@ -549,10 +595,12 @@
             <div id="uploadSection" class="hidden flex-col gap-4">
                 <nav id="uploaderNav" aria-label="Uploader sections" class="glass self-stretch sm:self-start gap-1 p-1.5 rounded-[18px]">
                     <button type="button" onclick="switchUploaderTab('upload')" id="uTab-upload" class="u-tab h-12 px-4 sm:px-5 rounded-[14px] text-[15px] sm:text-base font-bold">Upload <span id="pendingBadge" class="hidden ml-1 min-w-6 h-6 px-1.5 rounded-full bg-gold-400 text-ink text-xs font-extrabold inline-flex items-center justify-center" title="Files waiting for your approval">0</span></button>
-                    <button type="button" onclick="switchUploaderTab('coverage')" id="uTab-coverage" class="u-tab h-12 px-4 sm:px-5 rounded-[14px] text-[15px] sm:text-base font-bold">My coverage</button>
+                    <button type="button" onclick="switchUploaderTab('assign')" id="uTab-assign" class="u-tab h-12 px-4 sm:px-5 rounded-[14px] text-[15px] sm:text-base font-bold">Assignments <span id="assignBadge" class="hidden ml-1 min-w-6 h-6 px-1.5 rounded-full text-[13px] font-extrabold items-center justify-center" style="background: #E9AE2E; color: #221B19"></span></button>
+                    <button type="button" onclick="switchUploaderTab('coverage')" id="uTab-coverage" class="u-tab h-12 px-4 sm:px-5 rounded-[14px] text-[15px] sm:text-base font-bold">My coverage <span id="gapBadge" class="hidden ml-1 min-w-6 h-6 px-1.5 rounded-full text-[13px] font-extrabold items-center justify-center" style="background: #E9AE2E; color: #221B19"></span></button>
                     <button type="button" onclick="switchUploaderTab('account')" id="uTab-account" class="u-tab h-12 px-4 sm:px-5 rounded-[14px] text-[15px] sm:text-base font-bold">My account</button>
                 </nav>
 
+                <div id="remindBox" class="hidden"></div>
                 <div id="uPanel-upload" class="flex flex-wrap gap-4 sm:gap-5 items-start">
                     <section class="glass flex-[999_1_560px] min-w-0 rounded-[26px] p-4 sm:p-7">
                         <form id="uploadForm" class="flex flex-col gap-6">
@@ -647,6 +695,9 @@
                     </section>
                 </div>
 
+                <!-- My assignments -->
+                <div id="uPanel-assign" class="hidden"><div id="myWorkBox" class="flex-1 flex flex-col gap-4 min-w-0"></div></div>
+
                 <!-- My coverage: which weeks have a lesson log, slides and material -->
                 <div id="uPanel-coverage" class="hidden"><section id="coverageBox" class="glass up-card flex-1" aria-label="My coverage"></section></div>
 
@@ -664,6 +715,7 @@
                         </dl>
                         <p class="text-sm text-slate-600">Your name and username are set by the LRMS admin, because they appear on your lessons and certificates. To change them, message the LRMS.</p>
                     </section>
+                    <section id="myLook" class="glass flex-[1_1_360px] min-w-0 rounded-[26px] p-5 sm:p-7 flex flex-col gap-4 hidden" aria-label="My character"></section>
                     <section class="glass flex-[999_1_480px] min-w-0 rounded-[26px] p-5 sm:p-7 flex flex-col gap-4">
                         <div>
                             <h2 class="font-display text-[24px] sm:text-[26px] font-extrabold text-slate-900">Change my password</h2>
@@ -911,15 +963,30 @@
         <div class="fixed inset-0 bg-[var(--bg)]" aria-hidden="true"><span class="absolute w-[560px] h-[560px] -left-52 -top-56 rounded-full" style="background:var(--g1);opacity:var(--a1);filter:blur(110px)"></span><span class="absolute w-[520px] h-[520px] -right-40 bottom-[-100px] rounded-full" style="background:var(--g2);opacity:var(--a2);filter:blur(120px)"></span></div>
 
         <!-- PIN -->
-        <div id="pinSection" class="relative min-h-full flex items-center justify-center p-4">
-            <div class="glass rounded-[28px] w-full max-w-sm px-6 py-8 flex flex-col items-center text-center gap-3">
-                <span class="logo-mask text-indigo-600 block w-[120px] h-[64px]" role="img" aria-label="GIYA logo"></span>
-                <h3 class="font-display text-2xl font-extrabold text-slate-900">Admin</h3>
-                <p class="text-base text-slate-600">Enter the admin PIN to open the admin panel.</p>
-                <label for="adminPin" class="sr-only">Admin PIN</label>
-                <input type="password" id="adminPin" autocomplete="off" onkeydown="if(event.key==='Enter') unlockSettings()" class="tap w-full h-14 rounded-[14px] border border-slate-900/20 bg-white/90 px-4 text-center text-xl tracking-[0.2em] focus:border-indigo-600 outline-none" placeholder="Admin PIN" maxlength="128">
-                <button onclick="unlockSettings()" id="btnUnlockSettings" class="tap w-full h-14 bg-indigo-600 hover:bg-indigo-700 text-white text-lg rounded-[16px] font-bold flex justify-center items-center gap-2">Open admin <div id="adminPinSpinner" class="spinner" style="border-width:2px; width:18px; height:18px;"></div></button>
-                <button onclick="closeAdminModal()" class="tap h-11 px-4 text-[15px] font-semibold text-slate-600 hover:text-indigo-700">Back to library</button>
+        <div id="pinSection" class="relative min-h-full flex items-center justify-center p-3">
+            <div class="si">
+                <div class="si-brand"><span class="si-plate"><span class="logo-mask" role="img" aria-label="GIYA logo"></span></span>
+                    <div><p class="si-name font-display">GIYA Drive Admin</p><p class="si-office">Learning Resource Management Section<span>SDO Agusan del Norte</span></p></div></div>
+                <div class="si-body">
+                    <form id="adminPinLogin" class="flex flex-col gap-3.5" novalidate>
+                        <div><h1 class="si-h font-display">Sign in to admin</h1><p class="up-p mt-1">For authorized LRMS staff.</p></div>
+                        <div class="flex flex-col gap-2">
+                            <label for="adminPin" class="text-base font-bold text-slate-900">Admin PIN</label>
+                            <div class="relative"><input type="password" id="adminPin" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="128" aria-describedby="adminPinBad" class="si-input"><button type="button" id="adminPinShow" class="si-show" aria-pressed="false" aria-label="Show the PIN">Show</button></div>
+                            <p id="adminPinCaps" class="hidden text-[15px] font-semibold" style="color: #6B4300">Caps Lock is on.</p>
+                            <p id="adminPinBad" class="si-bad hidden" role="alert"></p>
+                        </div>
+                        <button type="submit" id="btnUnlockSettings" class="up-btn up-red w-full" style="min-height: 56px"><i class="ph ph-lock-key text-xl" aria-hidden="true"></i><span id="adminPinBtnText" aria-live="polite">Open admin</span></button>
+                        <div class="flex flex-wrap justify-between gap-x-3"><button type="button" id="adminPinAsk" class="si-link" aria-expanded="false">Forgot the PIN?</button><button type="button" class="si-link" onclick="closeAdminModal()">Back to library</button></div>
+                        <p id="adminPinHelp" class="hidden up-p" style="background: #FBE9C6; border-radius: 14px; padding: 12px 15px">For safety, it can’t be reset here. Ask the person who manages the GIYA Apps Script.</p>
+                    </form>
+                    <div id="adminLocked" class="hidden" role="alert"><div class="flex flex-col gap-3.5 items-start">
+                        <span class="si-lockicon" aria-hidden="true"><i class="ph ph-lock-key"></i></span>
+                        <div><h1 class="si-h font-display">Admin is locked for now</h1><p class="up-p mt-1">There were too many wrong tries. This protects the library from guessing.</p></div>
+                        <p id="adminLockClock" class="si-clock font-display" aria-hidden="true">15:00</p><p class="up-p">until you can try again. Teachers can still use the library.</p>
+                        <button type="button" class="up-btn up-line" onclick="closeAdminModal()">Back to library</button></div></div>
+                    <p class="text-[15px] leading-relaxed" style="padding-top: 14px; border-top: 1px solid rgba(90,50,40,.16); color: #5E4F47">You’re signed out after 2 hours without activity. Uploading lessons? <button type="button" class="font-bold underline" style="color: #8E1F1F" onclick="closeAdminModal(); if (!isUploadPanelOpen) toggleUploadPanel()">Use the uploader login</button></p>
+                </div>
             </div>
         </div>
 
@@ -929,9 +996,10 @@
                 <span class="logo-mask text-indigo-600 block w-[96px] h-[51px] mx-2 mt-1" role="img" aria-label="GIYA logo"></span>
                 <p class="text-xs font-bold uppercase tracking-[.08em] text-indigo-700 mx-2.5 mb-2">Admin · LRMS</p>
                 <div class="grid grid-cols-2 lg:grid-cols-1 gap-1">
-                    <button type="button" onclick="switchAdminTab('overview')" id="tab-overview" class="adm-tab tap w-full h-12 px-3.5 rounded-[14px] flex items-center gap-2.5 text-[15px] font-bold text-left"><i class="ph ph-squares-four text-xl"></i><span class="flex-1">Overview</span></button>
+                    <button type="button" onclick="switchAdminTab('overview')" id="tab-overview" class="adm-tab tap w-full h-12 px-3.5 rounded-[14px] flex items-center gap-2.5 text-[15px] font-bold text-left"><i class="ph ph-squares-four text-xl"></i><span class="flex-1">Today</span></button>
                     <button type="button" onclick="switchAdminTab('approvals')" id="tab-approvals" class="adm-tab tap w-full h-12 px-3.5 rounded-[14px] flex items-center gap-2.5 text-[15px] font-bold text-left"><i class="ph ph-hourglass-medium text-xl"></i><span class="flex-1">Approvals</span><span id="admPendingBadge" class="hidden min-w-6 h-6 px-1.5 rounded-full bg-gold-500 text-ink text-xs font-extrabold items-center justify-center">0</span></button>
                     <button type="button" onclick="switchAdminTab('inbox')" id="tab-inbox" class="adm-tab tap w-full h-12 px-3.5 rounded-[14px] flex items-center gap-2.5 text-[15px] font-bold text-left"><i class="ph ph-tray text-xl"></i><span class="flex-1">Requests &amp; feedback</span><span id="admInboxBadge" class="hidden min-w-6 h-6 px-1.5 rounded-full bg-gold-500 text-ink text-xs font-extrabold items-center justify-center">0</span></button>
+                    <button type="button" onclick="switchAdminTab('assign')" id="tab-assign" class="adm-tab tap w-full h-12 px-3.5 rounded-[14px] flex items-center gap-2.5 text-[15px] font-bold text-left"><i class="ph ph-list-checks text-xl"></i><span class="flex-1">Assignments</span></button>
                     <button type="button" onclick="switchAdminTab('coverage')" id="tab-coverage" class="adm-tab tap w-full h-12 px-3.5 rounded-[14px] flex items-center gap-2.5 text-[15px] font-bold text-left"><i class="ph ph-table text-xl"></i><span class="flex-1">Coverage</span></button>
                     <button type="button" onclick="switchAdminTab('teachers')" id="tab-teachers" class="adm-tab tap w-full h-12 px-3.5 rounded-[14px] flex items-center gap-2.5 text-[15px] font-bold text-left"><i class="ph ph-users-three text-xl"></i><span class="flex-1">Teachers</span></button>
                     <button type="button" onclick="switchAdminTab('audience')" id="tab-audience" class="adm-tab tap w-full h-12 px-3.5 rounded-[14px] flex items-center gap-2.5 text-[15px] font-bold text-left"><i class="ph ph-chart-bar text-xl"></i><span class="flex-1">Audience</span></button>
@@ -952,17 +1020,10 @@
                         <div class="text-[15px] text-slate-800 leading-relaxed"><p class="font-extrabold text-slate-900 text-base">Apps Script needs updating</p>
                         <p>This page is newer than the Apps Script it talks to, so some admin buttons will not work. Open your Apps Script project, paste the new <strong>Code.gs</strong>, save, then go to <strong>Deploy › Manage deployments › Edit (pencil) › Version: New version › Deploy</strong>. Do not choose “New deployment”: that makes a new link.</p></div>
                     </div>
-                    <div><h1 class="font-display text-[30px] sm:text-[34px] font-extrabold text-slate-900">Overview</h1><p class="text-base text-slate-600">Everything that needs you today, in one place.</p></div>
-                    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-                        <div class="glass rounded-[18px] px-4 py-3.5"><p class="text-sm font-semibold text-slate-600">Total uploads</p><p id="admTotal" class="font-display text-[30px] font-extrabold tabular-nums">0</p></div>
-                        <div class="glass rounded-[18px] px-4 py-3.5"><p class="text-sm font-semibold text-slate-600">Downloads</p><p id="admDownloads" class="font-display text-[30px] font-extrabold tabular-nums">0</p></div>
-                        <div class="glass rounded-[18px] px-4 py-3.5"><p class="text-sm font-semibold text-slate-600">New this week</p><p id="admRecent" class="font-display text-[30px] font-extrabold tabular-nums">0</p></div>
-                        <div class="glass rounded-[18px] px-4 py-3.5"><p class="text-sm font-semibold text-slate-600">Uploader accounts</p><p id="admTeachers" class="font-display text-[30px] font-extrabold tabular-nums">0</p></div>
-                    </section>
-                    <button type="button" onclick="switchAdminTab('approvals')" id="admPendingCard" class="glass rounded-[22px] p-4 sm:p-5 flex items-center justify-between gap-3 text-left hover:border-indigo-300">
-                        <span><span class="block text-lg font-extrabold text-slate-900">Waiting for approval</span><span id="admPendingSummary" class="block text-[15px] text-slate-600">Big files put straight into Drive.</span></span>
-                        <span class="tap h-12 px-5 rounded-[14px] bg-indigo-600 text-white font-bold flex items-center">Review</span>
-                    </button>
+                    <div id="admCh" class="hidden"></div>
+                    <div id="todayBox" class="flex flex-col gap-3"></div>
+                    <section id="goalBox" class="glass rounded-[24px] px-4 sm:px-6 py-3" aria-label="Weekly goals"></section>
+                    <section id="termTotals" class="glass rounded-[24px] px-4 sm:px-6 py-3" aria-label="Resources and downloads per term"></section>
                     <section class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
                         <div class="glass rounded-[24px] p-4 sm:p-5 flex flex-col gap-3">
                             <h2 class="text-lg font-extrabold text-slate-900">Uploads</h2>
@@ -1001,6 +1062,8 @@
                 </div>
 
                 <!-- TEACHERS -->
+                <!-- ASSIGNMENTS -->
+                <div id="adminTabAssign" class="hidden flex-col gap-4"></div>
                 <!-- COVERAGE: what every uploader has uploaded, week by week -->
                 <div id="adminTabCoverage" class="hidden flex-col gap-4">
                     <h1 class="font-display text-[30px] font-extrabold text-slate-900">Coverage</h1>
@@ -1174,6 +1237,7 @@
                             </form>
                             <p class="text-sm text-slate-600">After saving, the old PIN stops working everywhere, including other open admin windows.</p>
                         </section>
+                        <section id="adminLook" class="glass rounded-[24px] p-4 sm:p-5 flex-[1_1_340px] min-w-0 flex flex-col gap-3.5 hidden" aria-label="My character"></section>
                         <div class="flex-[1_1_300px] min-w-0 flex flex-col gap-4">
                             <section class="glass rounded-[24px] p-4 sm:p-5 flex flex-col gap-2.5">
                                 <h2 class="text-lg font-extrabold text-slate-900">Safety</h2>
@@ -1341,7 +1405,7 @@
         try { const h = new URL(u).hostname; return h === 'drive.google.com' || h === 'docs.google.com'; } catch (e) { return false; }
     }
     // The Apps Script version this page needs. Must match API_VERSION in Code.gs.
-    const NEEDED_API = '2026-12-21';
+    const NEEDED_API = '2027-01-03';
     let backendApi = null;   // what the deployed Apps Script reports (null = not known yet)
     let savedApi = null;     // version inside the saved library copy
     const OUTDATED_MSG = 'Apps Script is out of date. In Apps Script: Deploy › Manage deployments › Edit (pencil) › Version: New version › Deploy.';
@@ -1764,7 +1828,7 @@
         updateLoginButton();
         if (isUploadPanelOpen) {
             document.getElementById('formColumn').scrollTop = 0;
-            if (!authToken) setTimeout(() => document.getElementById('loginUsername').focus(), 50);
+            if (!authToken) document.getElementById('loginUsername').focus();
             else { refreshMyUploads(); refreshMyPending(false); }
         }
     }
@@ -1779,7 +1843,7 @@
         done.classList.add('hidden'); done.classList.remove('flex');
         uploaderTab = tab;
         wantedType = '';
-        ['upload', 'coverage', 'account'].forEach(t => {
+        ['upload', 'assign', 'coverage', 'account'].forEach(t => {
             const btn = document.getElementById(`uTab-${t}`);
             const panel = document.getElementById(`uPanel-${t}`);
             const active = t === tab;
@@ -1791,6 +1855,8 @@
         if (tab === 'upload') { refreshMyUploads(); refreshMyPending(false); }
         if (tab === 'account') renderAccount();
         if (tab === 'coverage') { renderCoverage(); refreshMyUploads(); }
+        if (tab === 'assign') { renderMyWork(); loadMyWork(); }
+        if (authToken && myWork.data) renderMyReminder();
         document.getElementById('formColumn').scrollTo({ top: 0, behavior: 'smooth' });
     }
     function initialsOf(name) {
@@ -1802,7 +1868,7 @@
         document.getElementById('accName').textContent = nice;
         document.getElementById('accNameCaps').textContent = authDisplayName;
         document.getElementById('accUsername').textContent = authUsername;
-        document.getElementById('accInitials').textContent = initialsOf(authDisplayName);
+        showMyFace(); ppl.draft.my = null; renderPicker('my');
         document.getElementById('accFiles').textContent = analyticsData.filter(i => myUploadIds.has(i.id)).length.toLocaleString();
     }
     function togglePw(id, btn) {
@@ -2001,7 +2067,13 @@
             case 'preview': e.preventDefault(); if (item) openPreview(item); break;
             case 'fav-lesson': toggleLessonFavorite(el.dataset.key); break;
             case 'replace': startReplace(id); break;
-            case 'ac-view': ac.view = el.dataset.view; renderAdminCoverage(); break;
+            case 'ac-view': ac.view = el.dataset.view; renderAdminCoverage(); if (ac.view === 'stats' && !ac.history) loadDownloadHistory(); break;
+            case 'today-remind': case 'today-walk': case 'today-goals': case 'today-goalx': case 'today-goalsave': case 'today-close': case 'today-msgx': case 'today-step': case 'today-send1': case 'today-send': case 'today-copy': todayAction(el.dataset.action, el); break;
+            case 'mine-seen': seenReminder(); break;
+            case 'ch-make': case 'ch-no': case 'ch-hide': case 'ch-pick': case 'ch-save': charAction(el.dataset.action, el); break;
+            case 'room-open': case 'room-step': case 'room-full': case 'note-open': case 'note-done': case 'note-add': roomNoteAction(el.dataset.action, el); break;
+            case 'today-go': case 'work-retry': case 'work-tab': case 'work-more': case 'work-open': case 'work-close': case 'work-kind': case 'work-save': case 'work-msgx': case 'work-undo': case 'work-move': case 'work-remind': case 'work-date': case 'work-cancel':
+            case 'mine-yes': case 'mine-no': case 'mine-offer': case 'mine-unoffer': case 'mine-upload': case 'mine-retry': workAction(el.dataset.action, el); break;
             case 'ac-term': ac.term = Number(el.dataset.term); ac.week = 0; ac.open = ''; ac.set = ''; renderAdminCoverage(); break;
             case 'ac-week': ac.week = Number(el.dataset.week); renderAdminCoverage(); break;
             case 'ac-box': ac.week = Number(el.dataset.week); ac.grade = el.dataset.grade; renderAdminCoverage(); break;
@@ -2147,6 +2219,7 @@
                 restoreUploadDefaults();
                 refreshMyUploads();
                 refreshMyPending(true);
+                loadMyWork();
                 showToast(`Welcome back, ${prettyCaps(result.displayName, true)}!`, 'success');
             } else showToast(result.message || 'Login failed.', 'error');
         } catch (error) {
@@ -2159,7 +2232,7 @@
     function clearAuthState() {
         authToken = ''; authUsername = ''; authDisplayName = '';
         myUploadIds = new Set(); myUploadsLoaded = false;
-        coverage.key = ''; coverage.cell = null; lastUpload = null; wantedType = '';
+        coverage.key = ''; coverage.cell = null; lastUpload = null; wantedType = ''; myWork.data = null; myWork.grade = ''; ppl.draft.my = null; ppl.partyUntil = 0; renderMyReminder(); renderPicker('my'); updateAssignBadge();
         myPending = []; renderMyPending();
         document.getElementById('loginForm').reset();
         document.getElementById('uploadForm').reset();
@@ -2459,6 +2532,7 @@
                 myUploadIds = new Set(result.ids || []);
                 myUploadsLoaded = true;
                 renderMyUploads();
+                if (myWork.data) renderMyReminder();
             }
         } catch (e) {}
     }
@@ -2469,6 +2543,7 @@
         const mine = analyticsData.filter(i => myUploadIds.has(i.id)).sort((a, b) => b._time - a._time);
         document.getElementById('myUploadsCount').textContent = mine.length;
         if (uploaderTab === 'coverage') renderCoverage();
+        if (uploaderTab === 'assign') renderMyWork();
         if (!myUploadsLoaded) return;
         if (mine.length === 0) {
             list.innerHTML = '<li class="text-slate-500 text-base italic text-center py-6">You have not uploaded any files yet.</li>';
@@ -2876,6 +2951,7 @@
         done.classList.remove('hidden'); done.classList.add('flex');
         document.getElementById('formColumn').scrollTo({ top: 0 });
         document.getElementById('doneTitle').focus({ preventScroll: true });
+        startParty(u.count);
     }
     // Once the library has the new files: the saved subject name (it may be a standard spelling) and the count.
     function refreshUploadDone() {
@@ -2940,7 +3016,7 @@
         switchUploaderTab('coverage');
     }
     function pickCoverageLesson(key) { coverage.key = key; coverage.term = 0; coverage.cell = null; renderCoverage(); }
-    function coverageLabel(i) { return `${gradeLabel(i)}${groupOf(i.learners) ? ' ' + groupOf(i.learners) : ''} · ${prettyCaps(coverSubject(i.subject, i.gradeLevel))}`; }
+    function coverageLabel(i) { const sub = prettyCaps(coverSubject(i.subject, i.gradeLevel)), g = gradeLabel(i); return g + (groupOf(i.learners) ? ' ' + groupOf(i.learners) : '') + (sub === g ? '' : ' · ' + sub); }
     function renderCoverage() {
         const box = document.getElementById('coverageBox');
         const files = myFiles().filter(i => i._termNo && i._weekNo).sort((a, b) => b._time - a._time);
@@ -2991,11 +3067,13 @@
     function uploadCoverageGap() {
         const one = myFiles().filter(i => coverageKey(i) === coverage.key).sort((a, b) => b._time - a._time)[0];
         const { t, w } = coverage.cell;
-        if (!one) return;
+        if (one) openUploadFor({ subject: String(one.subject).trim().toUpperCase(), schoolLevel: one.schoolLevel, keyStage: String(one.keyStage), gradeLevel: one.gradeLevel, learners: one.learners, term: coverage.term, week: w, type: t });
+    }
+    function openUploadFor(x) {
         switchUploaderTab('upload');
-        fillUploadForm({ subject: String(one.subject).trim().toUpperCase(), schoolLevel: one.schoolLevel, keyStage: String(one.keyStage), gradeLevel: one.gradeLevel, learners: one.learners, term: 'Term ' + coverage.term, week: 'Week ' + w });
+        fillUploadForm({ subject: x.subject, schoolLevel: x.schoolLevel, keyStage: x.keyStage, gradeLevel: x.gradeLevel, learners: x.learners, term: 'Term ' + x.term, week: 'Week ' + x.week });
         const input = document.getElementById('fileInput');
-        input.value = ''; wantedType = t; updateFileName(input);
+        input.value = ''; wantedType = x.type; updateFileName(input);
         document.getElementById('dropZone').scrollIntoView({ block: 'center', behavior: 'smooth' });
         document.getElementById('dropZone').focus({ preventScroll: true });
     }
@@ -4336,7 +4414,8 @@
     function openAdminModal() {
         document.getElementById('adminModal').classList.remove('hidden');
         document.body.classList.add('overflow-hidden');
-        setTimeout(() => document.getElementById('adminPin').focus(), 50);
+        showAdminLock();
+        document.getElementById('adminPin').focus();
     }
     async function adminApi(payload) {
         const result = await api(Object.assign({ adminToken: adminToken }, payload));
@@ -4347,25 +4426,58 @@
         adminToken = '';
         document.getElementById('adminModal').classList.add('hidden');
         document.body.classList.remove('overflow-hidden');
-        document.getElementById('adminPin').value = '';
+        document.getElementById('adminPin').value = ''; showAdminPin(false); pinProblem(''); clearTimeout(adminLockTimer);
+        document.getElementById('adminPinHelp').classList.add('hidden'); document.getElementById('adminPinAsk').setAttribute('aria-expanded', 'false'); document.getElementById('adminPinCaps').classList.add('hidden');
+        work.list = null; work.open = ''; work.msg = null; today.mode = ''; today.list = []; today.text = ''; today.msg = ''; today.goals = null; today.reminders = new Map(); today.notes = null; ppl.draft.admin = null; ppl.rooms = null; ppl.admin = ''; if (ppl.boss) ppl.boss.hide();
         document.getElementById('pinSection').classList.remove('hidden');
         document.getElementById('toggleSection').classList.add('hidden');
         document.getElementById('toggleSection').classList.remove('flex');
         if (document.getElementById('adminPinForm')) document.getElementById('adminPinForm').reset();
         giyaApplyColours(currentAppearance);   // undo any colour preview that was not saved
     }
+    // A random name for this browser, so wrong PIN tries elsewhere don't lock this one.
+    function deviceName() {
+        let d = ''; try { d = localStorage.getItem('giyaDevice') || ''; } catch (e) {}
+        if (!/^[A-Za-z0-9-]{16,64}$/.test(d)) {
+            d = window.crypto && crypto.getRandomValues ? [...crypto.getRandomValues(new Uint8Array(20))].map(x => x.toString(16).padStart(2, '0')).join('') : '';
+            if (d) try { localStorage.setItem('giyaDevice', d); } catch (e) {}
+        }
+        return d;
+    }
+    let adminLockUntil = 0, adminLockTimer = 0;
+    function pinProblem(text) {
+        const box = document.getElementById('adminPinBad'), input = document.getElementById('adminPin');
+        box.innerHTML = text ? `<i class="ph ph-warning text-xl" aria-hidden="true"></i><span>${esc(text)}</span>` : '';
+        box.classList.toggle('hidden', !text); input.setAttribute('aria-invalid', String(!!text));
+        if (text) input.focus();
+    }
+    function showAdminLock() {
+        clearTimeout(adminLockTimer);
+        const left = Math.ceil((adminLockUntil - Date.now()) / 1000), locked = left > 0;
+        document.getElementById('adminPinLogin').classList.toggle('hidden', locked); document.getElementById('adminLocked').classList.toggle('hidden', !locked);
+        if (!locked) return;
+        document.getElementById('adminLockClock').textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`;
+        adminLockTimer = setTimeout(showAdminLock, 1000);
+    }
+    document.getElementById('adminPinLogin').addEventListener('submit', (e) => { e.preventDefault(); unlockSettings(); });
+    document.getElementById('adminPin').addEventListener('input', () => pinProblem(''));
+    document.getElementById('adminPin').addEventListener('keyup', (e) => { if (e.getModifierState) document.getElementById('adminPinCaps').classList.toggle('hidden', !e.getModifierState('CapsLock')); });
+    document.getElementById('adminPinShow').addEventListener('click', (e) => showAdminPin(document.getElementById('adminPin').type === 'password'));
+    document.getElementById('adminPinAsk').addEventListener('click', (e) => { const h = document.getElementById('adminPinHelp'), open = h.classList.contains('hidden'); h.classList.toggle('hidden', !open); e.currentTarget.setAttribute('aria-expanded', String(open)); });
+    function showAdminPin(on) { const b = document.getElementById('adminPinShow'); document.getElementById('adminPin').type = on ? 'text' : 'password'; b.textContent = on ? 'Hide' : 'Show'; b.setAttribute('aria-pressed', String(on)); }
     async function unlockSettings() {
         const pinInput = document.getElementById('adminPin');
         const pin = pinInput.value;
-        const btn = document.getElementById('btnUnlockSettings');
-        const spinner = document.getElementById('adminPinSpinner');
-        if (!pin) { showToast("Please enter the admin PIN", "error"); return; }
-        btn.disabled = true; spinner.style.display = 'block';
+        const btn = document.getElementById('btnUnlockSettings'), text = document.getElementById('adminPinBtnText');
+        if (btn.disabled) return;
+        if (!pin) { pinProblem('Enter your admin PIN.'); return; }
+        btn.disabled = true; text.textContent = 'Checking…';
         try {
-            const result = await api({ action: 'adminLogin', pin: pin });
+            const result = await api({ action: 'adminLogin', pin: pin, device: deviceName() });
+            if (document.getElementById('adminModal').classList.contains('hidden')) return;   // closed while checking
             if (result.status === 'success') {
                 adminToken = result.adminToken;
-                pinInput.value = '';
+                pinInput.value = ''; showAdminPin(false); pinProblem('');
                 document.getElementById('pinSection').classList.add('hidden');
                 document.getElementById('toggleSection').classList.remove('hidden');
                 document.getElementById('toggleSection').classList.add('flex');
@@ -4375,13 +4487,21 @@
                 activeTeachersList = result.data || [];
                 renderAdminTeachers();
                 switchAdminTab('overview');
-                loadAllPending();
-                fetchInbox(true);
-            } else showToast(result.message || 'Invalid PIN.', "error");
-        } catch (error) { showToast("Network error verifying PIN.", "error"); }
-        finally { btn.disabled = false; spinner.style.display = 'none'; }
+                todayReady = { files: false, inbox: false, work: false }; renderToday();
+                loadAllPending().then(() => { todayReady.files = true; renderToday(); });
+                fetchInbox(true).then(() => { todayReady.inbox = true; renderToday(); });
+                loadAssignments();
+            } else if (result.code === 'ADMIN_LOCKED') {
+                pinInput.value = ''; pinProblem('');
+                adminLockUntil = Date.now() + (Number(result.secondsLeft) || 900) * 1000; showAdminLock();
+            } else {
+                btn.disabled = false; pinInput.value = '';
+                pinProblem(result.code === 'ADMIN_WRONG' ? `That PIN isn’t right. ${result.left} ${result.left === 1 ? 'try' : 'tries'} left before a 15-minute lock.` : result.message || 'That PIN isn’t right.');
+            }
+        } catch (error) { btn.disabled = false; pinProblem('Couldn’t check the PIN. Please check the internet and try again.'); }
+        finally { btn.disabled = false; text.textContent = 'Open admin'; }
     }
-    const ADMIN_TABS = ['overview', 'approvals', 'inbox', 'coverage', 'teachers', 'audience', 'reports', 'logs', 'appearance', 'account'];
+    const ADMIN_TABS = ['overview', 'approvals', 'inbox', 'assign', 'coverage', 'teachers', 'audience', 'reports', 'logs', 'appearance', 'account'];
     let adminTab = 'overview';
     function switchAdminTab(tab) {
         if (tab === 'system') tab = 'overview';
@@ -4398,6 +4518,9 @@
         adminTab = tab;
         if (tab === 'overview') renderAdminOverview();
         if (tab === 'coverage') openAdminCoverage();
+        if (tab === 'account') { ppl.draft.admin = null; renderPicker('admin'); }
+        if (tab === 'overview') runRooms();
+        if (tab === 'assign') { renderWork(); if (!work.list) loadAssignments(); }
         if (tab === 'approvals') loadAllPending();
         if (tab === 'logs') fetchAdminLogs();
         if (tab === 'inbox') { renderInbox(); fetchInbox(false); }
@@ -4405,6 +4528,548 @@
         if (tab === 'appearance') fillAppearanceForm();
         document.getElementById('adminModal').scrollTo({ top: 0, behavior: 'smooth' });
     }
+    // ---------------------------------------------------------------
+    // ASSIGNMENTS (admin and uploaders) and the admin's Today list.
+    // Progress always comes from the files in the library, so nobody has to report it.
+    // ---------------------------------------------------------------
+    const work = { list: null, error: false, tab: 'needs', grade: '', more: false, open: '', form: null, moving: '', msg: null, busy: false };
+    const myWork = { data: null, error: false, grade: '', busy: false };
+    const today = { mode: '', i: 0, list: [], off: new Set(), text: '', msg: '', busy: false, goals: null, reminders: new Map() };   // what the Today page is showing
+    const REMIND_TEXT = 'Hi {name}! Friendly reminder that GIYA Drive still needs: {lessons}. Thank you for your hard work!';
+    let todayReady = { files: false, inbox: false, work: false };
+    const WORK_KINDS = { 'DLL': 'Lesson log', 'Slide deck': 'Slides', 'Other': 'Material' };
+    const plainGrade = (g) => gradeText(g).replace('Kindergarten', 'Kinder');
+    const lessonName = (x) => `${plainGrade(x.gradeLevel)}${groupOf(x.learners) ? ' ' + groupOf(x.learners) : ''} ${prettyCaps(x.subject)}`.replace('Kinder Kindergarten', 'Kindergarten');
+    const weekSpan = (a, b) => a === b ? `Week ${a}` : `Weeks ${a} to ${b}`;
+    const workKey = (x) => [x.gradeLevel, groupOf(x.learners), coverSubject(x.subject, x.gradeLevel), x.term].join('|');
+    const isActive = (t) => t.status === 'Assigned' || t.status === 'Accepted';
+    const dayISO = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    const daysTo = (iso) => Math.round((localDate(iso) - localDate(dayISO(new Date()))) / 86400000);
+    // The week to get ready for: the coming one. During a term that is next week, before a term it is Week 1.
+    function readySlot() { const c = getCalendarSlots(), x = c && (c.next || c.now); return x ? { term: x.idx + 1, week: Math.min(12, x.week), monday: addDays(mondayOf(localDate(SCHOOL_CALENDAR[x.idx].start)), (x.week - 1) * 7) } : null; }
+    // Which files the library has: "grade|group|subject|term" -> Set of "DLL3", "Slide deck3"...
+    let haveMap = null, haveFrom = null;
+    function filesHave() {
+        if (haveFrom === analyticsData && haveMap) return haveMap;
+        haveMap = new Map(); haveFrom = analyticsData;
+        analyticsData.forEach(i => { if (!i.gradeLevel || !i._termNo) return; const k = [i.gradeLevel, groupOf(i.learners), coverSubject(i.subject, i.gradeLevel), i._termNo].join('|'); if (!haveMap.has(k)) haveMap.set(k, new Set()); haveMap.get(k).add(roleKey(i) + i._weekNo); });
+        return haveMap;
+    }
+    function workProgress(t) {
+        const has = filesHave().get(workKey(t)) || new Set(), rows = []; let have = 0;
+        for (let w = t.from; w <= t.to; w++) rows.push({ w, cells: t.kinds.map(k => { const ok = has.has(k + w); if (ok) have++; return { k, ok }; }) });
+        const total = rows.length * t.kinds.length, next = rows.flatMap(r => r.cells.filter(c => !c.ok).map(c => ({ week: r.w, type: c.k })))[0] || null;
+        return { rows, have, total, done: have >= total, next };
+    }
+    function workState(t, p) {
+        if (p.done) return ['ok', 'Done'];
+        const d = daysTo(t.due);
+        return d < 0 ? ['late', count(-d, 'day') + ' late'] : d <= 3 ? ['soon', d === 0 ? 'Due today' : 'Due soon'] : ['', 'On track'];
+    }
+    // Lessons whose lesson log or slides are missing in the next four weeks, and that nobody has taken.
+    function missingLessons(taken, slot) {
+        const end = Math.min(12, slot.week + 3), have = filesHave(), subjects = new Map(), last = new Map(), anyFiles = new Set();
+        const add = (g, sub) => { const k = (SSHS_GRADES.includes(g) ? 'SSHS' : g) + '|' + sub; if (!subjects.has(k)) subjects.set(k, { gradeLevel: g, subject: sub, grades: new Set([g]) }); else subjects.get(k).grades.add(g); };
+        ALL_GRADES.forEach(g => (g === 'SSHS' ? SUBJ.G11 : SUBJECTS_BY_GRADE[g] || []).forEach(n => add(g === 'SSHS' ? 'Grade 11' : g, n)));
+        analyticsData.forEach(i => {
+            if (!i.gradeLevel || groupOf(i.learners)) return;
+            const sub = coverSubject(i.subject, i.gradeLevel), k = browseGradeOf(i.gradeLevel) + '|' + sub; add(i.gradeLevel, sub);
+            if (i._termNo === slot.term) anyFiles.add(k);
+            if (!last.has(k) || last.get(k)._time < i._time) last.set(k, i);
+        });
+        const out = [];
+        subjects.forEach((x, k) => {
+            const weeks = [], lacks = new Map();
+            for (let w = slot.week; w <= end; w++) {
+                const missing = ['DLL', 'Slide deck'].filter(t => ![...x.grades].some(g => (have.get([g, '', x.subject, slot.term].join('|')) || new Set()).has(t + w)));
+                if (!missing.length || taken.some(t => t.term === slot.term && !groupOf(t.learners) && x.grades.has(t.gradeLevel) && coverSubject(t.subject, t.gradeLevel) === x.subject && t.from <= w && w <= t.to)) continue;
+                weeks.push(w); missing.forEach(t => lacks.set(t, (lacks.get(t) || []).concat(w)));
+            }
+            if (!weeks.length) return;
+            const none = !anyFiles.has(k), one = last.get(k);
+            out.push({ key: k + '|' + slot.term, gradeLevel: x.gradeLevel, learners: '', subject: x.subject, term: slot.term, from: weeks[0], to: weeks[weeks.length - 1], none, before: one ? one.name : '',
+                why: none ? 'No files yet' : [...lacks].map(([t, w]) => `No ${WORK_KINDS[t].toLowerCase()} in ${w.length === 1 ? 'Week ' + w[0] : 'Weeks ' + w.join(', ')}`).join('. ') });
+        });
+        const at = (x) => ALL_GRADES.indexOf(browseGradeOf(x.gradeLevel));
+        return out.sort((a, b) => a.from - b.from || (b.none - a.none) || at(a) - at(b) || a.subject.localeCompare(b.subject));
+    }
+    function workLists() {
+        const list = work.list || [], slot = readySlot(), active = list.filter(isActive).map(t => ({ t, p: workProgress(t) }));
+        const open = active.filter(x => !x.p.done).sort((a, b) => a.t.due.localeCompare(b.t.due)), done = active.filter(x => x.p.done);
+        const needs = slot ? missingLessons(list.filter(isActive), slot) : [], byKey = new Map(needs.map(n => [n.key, n]));
+        const offers = list.filter(t => t.status === 'Offer');
+        offers.forEach(o => {   // an offer always shows, even for a lesson outside the next four weeks
+            const k = [browseGradeOf(o.gradeLevel), coverSubject(o.subject, o.gradeLevel), o.term].join('|');
+            if (!byKey.has(k)) { const n = { key: k, gradeLevel: o.gradeLevel, learners: o.learners, subject: coverSubject(o.subject, o.gradeLevel), term: o.term, from: o.from, to: o.to, why: 'Offered by an uploader', before: '' }; needs.push(n); byKey.set(k, n); }
+            (byKey.get(k).offers = byKey.get(k).offers || []).push(o);
+        });
+        // "I can't do this": shown until the lesson has someone or is finished
+        list.filter(t => t.status === 'Declined').forEach(t => { const n = byKey.get([browseGradeOf(t.gradeLevel), coverSubject(t.subject, t.gradeLevel), t.term].join('|')); if (n && !(n.declined || []).some(x => x.username === t.username)) (n.declined = n.declined || []).push(t); });
+        needs.sort((a, b) => !!b.offers - !!a.offers);
+        return { slot, open, done, needs, offers, late: open.filter(x => daysTo(x.t.due) < 0), soon: open.filter(x => { const d = daysTo(x.t.due); return d >= 0 && d <= 3; }), declined: needs.filter(n => n.declined) };
+    }
+    async function loadAssignments() {
+        if (!adminToken) return;
+        work.error = false;
+        try {
+            const result = await adminApi({ action: 'getAssignments' });
+            if (result.status === 'success') { work.list = result.data || []; today.goals = result.goals || null; setReminders(result.reminders); ppl.looks = result.looks || {}; ppl.admin = result.adminLook || ''; today.notes = result.notes || []; loadPeople(); } else work.error = true;
+        } catch (e) { work.error = true; }
+        todayReady.work = true;
+        renderToday(); renderWork();
+    }
+    // ---- Today
+    function renderToday() {
+        const box = document.getElementById('todayBox');
+        if (!box || !adminToken) return;
+        if (today.mode) { if (!box.querySelector('[data-today-panel]')) renderTodayPanel(); renderBoss(null, false); return; }   // don't disturb what the admin is doing
+        renderGoals();
+        const ready = todayReady.files && todayReady.inbox && todayReady.work, w = workLists(), items = [], names = (a, f) => a.slice(0, 3).map(f).join(', ') + (a.length > 3 ? ` and ${a.length - 3} more` : '');
+        const go = (tab, view) => `data-action="today-go" data-tab="${tab}" data-view="${view || ''}"`;
+        dueNotes().forEach(n => items.push([1, true, n.text, daysTo(n.date) === 0 ? 'Your reminder for today.' : `Your reminder from ${shortDate(localDate(n.date))}.`, 'Done', `data-action="note-done" data-key="${esc(n.id)}"`, `<b>Your reminder:</b> ${esc(n.text)}. <button type="button" class="up-btn up-dark" data-action="note-done" data-key="${esc(n.id)}">Done</button>`]));
+        if (work.list && w.slot) {
+            const now = w.needs.filter(n => n.from === w.slot.week && n.term === w.slot.term && !n.offers), d = Math.round((w.slot.monday - localDate(dayISO(new Date()))) / 86400000);
+            if (w.offers.length) items.push([w.offers.length, false, count(w.offers.length, 'offer to help', 'offers to help'), names(w.offers, o => `${prettyCaps(o.name, true)}, ${lessonName(o)}`) + '.', 'Review', go('assign', 'needs')]);
+            if (now.length) items.push([now.length, d <= 7, `${count(now.length, 'lesson')} for Week ${w.slot.week} ${now.length === 1 ? 'isn’t' : 'aren’t'} ready and ${now.length === 1 ? 'has' : 'have'} no one assigned`, `Term ${w.slot.term}, Week ${w.slot.week} ${d === 1 ? 'starts tomorrow' : 'starts ' + w.slot.monday.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}. ${names(now, lessonName)}.`, 'Assign', go('assign', 'needs'), `Start with Week ${w.slot.week}: ${count(now.length, 'lesson has', 'lessons have')} no one yet.`]);
+            if (w.late.length) items.push([w.late.length, true, `${count(w.late.length, 'assignment')} ${w.late.length === 1 ? 'is' : 'are'} late`, names(w.late, x => `${prettyCaps(x.t.name, true)}, ${lessonName(x.t)}`) + '.', 'See late work', go('assign', 'given')]);
+            if (w.declined.length) items.push([w.declined.length, false, `${count(w.declined.length, 'lesson')} an uploader can’t do`, names(w.declined, n => `${lessonName(n)} (${prettyCaps(n.declined[0].name, true)})`) + '.', 'Find someone', go('assign', 'needs')]);
+        }
+        if (adminPending.length) items.push([adminPending.length, false, `${count(adminPending.length, 'file')} to approve`, 'Teachers can’t see ' + (adminPending.length === 1 ? 'it' : 'them') + ' until you approve.', 'Check files', go('approvals')]);
+        const unread = inboxOpenCount('requests') + inboxOpenCount('feedback');
+        if (unread) items.push([unread, false, count(unread, 'open message'), 'Lesson requests and feedback from teachers.', 'Read messages', go('inbox')]);
+        const people = ready && work.list ? attention() : [], lack = people.filter(p => p.need.length && remindState(p.username).ok);
+        if (lack.length) items.push([lack.length, false, `${count(lack.length, 'uploader')} with missing files`, names(lack, p => p.name) + '.', 'Remind', 'data-action="today-remind"']);
+        items.sort((a, b) => b[1] - a[1]);
+        renderBoss(items[0], ready);
+        const title = !ready ? 'Checking what needs you…' : items.length ? `${count(items.length, 'thing')} ${items.length === 1 ? 'needs' : 'need'} you today` : 'Nothing needs you today';
+        const row = ([n, red, t, text, btn, act]) => `<div class="td-row"><span class="td-n${red ? ' red' : ''}" aria-hidden="true">${fmtN(n)}</span><div class="td-t"><b>${esc(t)}</b><span>${esc(text)}</span></div><button type="button" class="up-btn up-line" ${act}>${btn}</button></div>`;
+        const empty = !ready ? '<p class="up-p py-4">Looking at lessons, assignments, approvals and messages.</p>' : '<p class="up-p py-4">You’re all caught up. New items will show here.</p>';
+        const sum = [['Late', w.late.length], ['Due in 3 days', w.soon.length], ['On track', w.open.length - w.late.length - w.soon.length], ['Done', w.done.length]];
+        box.innerHTML = `<div><h1 class="font-display text-[30px] sm:text-[34px] font-extrabold text-slate-900 leading-tight" aria-live="polite">${title}</h1><p class="text-base text-slate-600 mt-1">${new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}. The most urgent is first.</p></div>${today.msg ? `<div class="as-msg" role="status"><span>${esc(today.msg)}</span><button type="button" data-action="today-msgx" aria-label="Close message" style="background: transparent; color: #fff"><i class="ph ph-x text-lg" aria-hidden="true"></i></button></div>` : ''}
+            <section class="glass rounded-[24px] px-4 sm:px-6 py-1" aria-label="To do"><div class="td-list">${items.length ? items.map(row).join('') : empty}${work.error ? '<div class="td-row"><div class="td-t"><span>Assignments couldn’t be loaded.</span></div><button type="button" class="up-btn up-line" data-action="work-retry">Try again</button></div>' : ''}</div>
+            <div class="td-sum"><b>Assignments</b>${sum.map(([l, n]) => `<span><b>${work.list ? fmtN(n) : '–'}</b> ${l.toLowerCase()}</span>`).join('')}<button type="button" class="si-link" ${go('assign')}>Open</button></div>${people.length ? `<div class="td-sum"><span>${count(people.length, 'uploader')} ${people.length === 1 ? 'needs' : 'need'} your attention.</span><button type="button" class="si-link" data-action="today-walk">Go one by one</button></div>` : ''}${today.notes ? `<div class="td-sum"><span><b>My reminders</b> ${today.notes.length ? `${fmtN(today.notes.length)} saved` : 'none yet'}</span><button type="button" class="si-link" data-action="note-open">${today.notes.length ? 'Open' : 'Add one'}</button></div>` : ''}</section>`;
+    }
+    // ---- Who needs attention: late or nearly due assignments, holes in this term's coverage, files to approve
+    function setReminders(list) { today.reminders = new Map((list || []).map(x => [String(x.username).toLowerCase(), x])); }
+    function remindState(u) { const x = today.reminders.get(String(u).toLowerCase()); if (!x) return { ok: true, text: '' }; const at = new Date(x.created), next = addDays(at, 7); return { ok: Date.now() >= next.getTime(), text: `Reminded ${shortDate(at)}${x.seen ? ', seen' : ', not seen yet'}`, next: shortDate(next) }; }
+    const kindsByWeek = (list) => { const m = new Map(); list.forEach(([w, k]) => m.set(w, (m.get(w) || []).concat(WORK_KINDS[k].toLowerCase()))); return [...m].sort((a, b) => a[0] - b[0]).map(([w, k]) => `Week ${w} (${k.join(', ')})`).join(', '); };
+    function attention() {
+        const w = workLists(), c = getCalendarSlots(), term = c && c.now ? c.now.idx + 1 : w.slot ? w.slot.term : 0, byName = new Map(), out = [];
+        analyticsData.forEach(i => { if (i._termNo !== term || !i.gradeLevel) return; const n = String(i.name).trim().toUpperCase(); if (!byName.has(n)) byName.set(n, new Map()); const k = coverageKey(i), m = byName.get(n); if (!m.has(k)) m.set(k, []); m.get(k).push(i); });
+        activeTeachersList.forEach(t => {
+            const full = String(t.displayName || t.username).trim().toUpperCase(), u = String(t.username).toLowerCase(), mine = w.open.filter(x => x.t.username.toLowerCase() === u), due = mine.filter(x => daysTo(x.t.due) <= 3), need = [], keys = new Set(mine.map(x => workKey(x.t)));
+            due.forEach(({ t: a, p }) => need.push({ late: daysTo(a.due) < 0, name: lessonName(a), weeks: kindsByWeek(p.rows.flatMap(r => r.cells.filter(x => !x.ok).map(x => [r.w, x.k]))), note: daysTo(a.due) < 0 ? `was due ${shortDate(localDate(a.due))}` : `due ${shortDate(localDate(a.due))}` }));
+            (byName.get(full) || new Map()).forEach((files, key) => { const g = coverageOf(key, term, files).gaps; if (g.length && !keys.has(workKey({ gradeLevel: files[0].gradeLevel, learners: files[0].learners, subject: files[0].subject, term }))) need.push({ name: lessonName({ ...files[0], subject: coverSubject(files[0].subject, files[0].gradeLevel) }), weeks: kindsByWeek(g.map(x => [x.w, x.t])), note: '' }); });
+            const files = adminPending.filter(p => String(p.developer || '').trim().toUpperCase() === full);
+            if (need.length || files.length) out.push({ username: t.username, name: prettyCaps(full, true), need, files, late: need.filter(x => x.late).length });
+        });
+        return out.sort((a, b) => b.late - a.late || b.files.length - a.files.length || b.need.length - a.need.length || a.name.localeCompare(b.name));
+    }
+    function reminderText(p) {
+        const l = p.need.slice(0, 5).map(x => `${x.name}, ${x.weeks}`).join('; ') + (p.need.length > 5 ? `; and ${p.need.length - 5} more` : '');
+        return (today.text || REMIND_TEXT).replace(/\{name\}/g, () => p.name).replace(/\{lessons\}/g, () => l);
+    }
+    function openToday(mode) {
+        today.msg = ''; today.mode = mode; today.i = 0; today.off = new Set();
+        today.list = mode !== 'walk' && mode !== 'remind' ? [] : attention().filter(p => mode === 'walk' || p.need.length);
+        if ((mode === 'walk' || mode === 'remind') && !today.list.length) today.mode = '';
+        if (!today.mode) { renderToday(); return; }
+        if (mode === 'goals') { renderGoals(); const f = document.getElementById('goal1'); if (f) f.focus(); return; }
+        renderGoals(); renderTodayPanel(true);
+    }
+    function closeToday(msg) { today.mode = ''; today.msg = msg || ''; renderToday(); renderGoals(); document.getElementById('admMain')?.scrollTo?.(0, 0); }
+    function renderTodayPanel(focus) {
+        const box = document.getElementById('todayBox');
+        if (today.mode === 'goals') return;
+        const head = (title, sub) => `<div data-today-panel><h1 tabindex="-1" id="tdHead" class="font-display text-[30px] sm:text-[34px] font-extrabold text-slate-900 leading-tight" style="outline: none">${title}</h1><p class="text-base text-slate-600 mt-1">${sub}</p></div>`;
+        if (today.mode === 'room') { box.innerHTML = roomPanelHtml(head); paintRooms(); }
+        else if (today.mode === 'notes') box.innerHTML = notesPanelHtml(head);
+        else if (today.mode === 'walk') {
+            const p = today.list[today.i], st = remindState(p.username), last = today.i === today.list.length - 1;
+            box.innerHTML = head(esc(p.name), `${today.i + 1} of ${today.list.length} uploaders who need your attention`) + `<section class="glass rounded-[24px] px-4 sm:px-6 py-2"><div class="pp">
+                ${p.need.length ? `<div><h2 class="text-lg font-extrabold text-slate-900 mb-1">Missing files</h2><ul>${p.need.map(x => `<li><b>${esc(x.name)}</b>${x.note ? ` <span class="as-pill ${x.late ? 'late' : 'soon'}">${esc(x.note)}</span>` : ''}<br>${esc(x.weeks)}</li>`).join('')}</ul></div><div class="ac-bar"><button type="button" class="up-btn up-red" data-action="today-send1"${st.ok && !today.busy ? '' : ' disabled'}>${today.busy ? 'Sending…' : 'Send a reminder'}</button><button type="button" class="up-btn up-line" data-action="today-copy"><i class="ph ph-copy text-xl" aria-hidden="true"></i><span aria-live="polite">Copy message</span></button><span class="text-[15px] text-slate-600" role="status">${st.text ? esc(st.text) + (st.ok ? '' : `. Next from ${esc(st.next)}.`) : ''}</span></div>` : ''}
+                ${p.files.length ? `<div><h2 class="text-lg font-extrabold text-slate-900 mb-1">${count(p.files.length, 'file')} to approve</h2><ul>${p.files.slice(0, 5).map(f => `<li>${esc(f.name)}</li>`).join('')}${p.files.length > 5 ? `<li>and ${p.files.length - 5} more</li>` : ''}</ul></div><div><button type="button" class="up-btn up-line" data-action="today-go" data-tab="approvals" data-view="">Check files</button></div>` : ''}
+                ${today.msg ? `<p class="up-p" role="alert">${esc(today.msg)}</p>` : ''}</div>
+                <div class="td-sum" style="padding: 10px 0"><button type="button" class="up-btn up-line" data-action="today-step" data-view="-1"${today.i ? '' : ' disabled'}>Back</button><button type="button" class="up-btn up-dark" data-action="${last ? 'today-close' : 'today-step'}" data-view="1">${last ? 'Finish' : 'Next'}</button>${last ? '' : '<button type="button" class="si-link" data-action="today-close">Close</button>'}</div></section>`;
+        } else {
+            box.innerHTML = head('Remind uploaders', 'They see it when they sign in to the uploader page. It isn’t sent by email or text.') + `<section class="glass rounded-[24px] px-4 sm:px-6 py-2"><div class="pp">
+                <div class="rm-list">${today.list.map(p => { const st = remindState(p.username); return `<label class="${st.ok ? '' : 'off'}"><input type="checkbox" data-remind="${esc(p.username)}"${st.ok && !today.off.has(p.username) ? ' checked' : ''}${st.ok ? '' : ' disabled'}><span><b>${esc(p.name)}</b><small>${st.ok ? esc(p.need.map(x => `${x.name}, ${x.weeks}`).join('; ')) : esc(`${st.text}. Next from ${st.next}.`)}</small></span></label>`; }).join('')}</div>
+                <div><label for="rmText" class="text-base font-bold text-slate-900">Message</label><textarea id="rmText" class="rm-text mt-1" maxlength="600">${esc(today.text || REMIND_TEXT)}</textarea><p class="text-[15px] text-slate-600">{name} and {lessons} are filled in for each person. Nobody is reminded more than once in 7 days.</p></div>
+                <div><b class="text-base">Preview</b><p class="up-p" id="rmView"></p></div>
+                <p class="up-p hidden" id="rmBad" role="alert" style="color: #8E1F1F; font-weight: 600"></p>
+                <div class="ac-bar"><button type="button" class="up-btn up-red" id="rmSend" data-action="today-send"></button><button type="button" class="up-btn up-line" data-action="today-close">Cancel</button></div></div></section>`;
+            remindPreview();
+        }
+        if (focus) document.getElementById('tdHead').focus({ preventScroll: true });
+    }
+    const remindChosen = () => today.list.filter(p => remindState(p.username).ok && !today.off.has(p.username));
+    function remindPreview() {
+        const list = remindChosen(), b = document.getElementById('rmSend'); if (!b) return;
+        document.getElementById('rmView').textContent = list.length ? reminderText(list[0]) : 'Choose at least one uploader.';
+        b.textContent = today.busy ? 'Sending…' : `Send to ${list.length}`; b.disabled = !list.length || today.busy;
+    }
+    document.getElementById('todayBox').addEventListener('change', (e) => { const u = e.target.dataset.remind; if (!u) return; if (e.target.checked) today.off.delete(u); else today.off.add(u); remindPreview(); });
+    document.getElementById('todayBox').addEventListener('input', (e) => { if (e.target.id === 'rmText') { today.text = e.target.value.trim(); remindPreview(); } });
+    async function sendReminders(list) {
+        if (today.busy || !list.length) return;
+        const mode = today.mode, done = () => { today.busy = false; };
+        today.busy = true; today.msg = ''; if (mode === 'walk') renderTodayPanel(); else remindPreview();
+        let result = null; try { result = await adminApi({ action: 'sendReminders', items: list.map(p => ({ username: p.username, message: reminderText(p) })) }); } catch (e) {}
+        done(); if (!adminToken) return;
+        const ok = result && result.status === 'success', bad = ok ? '' : result ? result.message || 'That didn’t work. Please try again.' : 'No internet. Nothing was sent. Please try again.';
+        if (ok) setReminders(result.reminders);
+        if (today.mode !== mode) return;
+        if (mode === 'walk') { today.msg = bad; renderTodayPanel(); return; }
+        if (bad) { const b = document.getElementById('rmBad'); b.textContent = bad; b.classList.remove('hidden'); remindPreview(); return; }
+        closeToday(`${count(result.sent, 'reminder')} sent.${result.skipped ? ` ${result.skipped} skipped because they were reminded in the last 7 days.` : ''} ${result.sent === 1 ? 'The uploader sees it' : 'Uploaders see it'} when they sign in.`);
+    }
+    // ---- Weekly goals
+    const ksOf = (g) => Object.keys(GRADES_BY_KS).find(k => GRADES_BY_KS[k].includes(g)) || '', KS_SHORT = { 1: 'Kinder to Grade 3', 2: 'Grades 4 to 6', 3: 'Grades 7 to 10', 4: 'SSHS' };
+    function weekCounts() { const from = mondayOf(new Date()).getTime(), n = { 1: 0, 2: 0, 3: 0, 4: 0 }; analyticsData.forEach(i => { if (i._time >= from) { const k = ksOf(i.gradeLevel); if (k) n[k]++; } }); return n; }
+    function goalHtml(k, have, goal) { const done = have >= goal; return `<div><div class="l"><span>${KS_SHORT[k]}</span><b>${fmtN(have)} of ${fmtN(goal)}${done ? ' <i class="ph ph-check" role="img" aria-label="goal reached"></i>' : ''}</b></div><span class="ac-track"><span style="width: ${Math.min(100, have / goal * 100)}%${done ? '; background: #2A6E45' : ''}"></span></span></div>`; }
+    function renderGoals() {
+        const box = document.getElementById('goalBox'), g = today.goals; if (!box) return;
+        box.classList.toggle('hidden', !g || today.mode === 'room'); if (!g) return;
+        ppl.rooms = ppl.ready ? roomPeople() : null;
+        const hasRooms = ppl.rooms && Object.values(ppl.rooms).some(l => l.length);
+        const top = (b) => `<div class="flex flex-wrap justify-between items-center gap-x-4"><h2 class="ac-h3">New files this week</h2>${b}</div>`;
+        if (today.mode === 'goals') {
+            box.innerHTML = top('') + `<p class="up-p mb-2">How many new files should each key stage add every week? Use 0 for no goal.</p><div class="gl">${[1, 2, 3, 4].map(k => `<label class="text-[15px] font-bold">${KS_SHORT[k]}<input type="number" inputmode="numeric" min="0" max="999" step="1" id="goal${k}" class="ac-in" value="${g[k] || 0}"></label>`).join('')}</div><p class="hidden up-p mt-2" id="goalBad" role="alert" style="color: #8E1F1F; font-weight: 600"></p><div class="ac-bar mt-3"><button type="button" class="up-btn up-red" id="goalSave" data-action="today-goalsave">Save goals</button><button type="button" class="up-btn up-line" data-action="today-goalx">Cancel</button></div>`;
+            return;
+        }
+        const n = weekCounts(), on = [1, 2, 3, 4].filter(k => g[k] > 0);
+        if (hasRooms) {
+            box.innerHTML = `<div class="flex flex-wrap justify-between items-center gap-x-4"><h2 class="ac-h3">Faculty rooms</h2><button type="button" class="si-link" data-action="today-goals">${on.length ? 'Change goals' : 'Set weekly goals'}</button></div><div class="fr pb-1">${[1, 2, 3, 4].map(k => `<button type="button" data-action="room-open" data-view="${k}" aria-label="Open the ${KS_SHORT[k]} room, ${goalLine(n[k], g[k])} this week"><span class="pic"><canvas aria-hidden="true"></canvas></span><span class="cap"><b>${KS_SHORT[k]}</b><br>${goalLine(n[k], g[k])}${g[k] > 0 ? `<span class="ac-track" style="margin-top: 5px; height: 8px"><span style="width: ${Math.min(100, n[k] / g[k] * 100)}%${n[k] >= g[k] ? '; background: #2A6E45' : ''}"></span></span>` : ''}</span></button>`).join('')}</div>`;
+            runRooms(); return;
+        }
+        box.innerHTML = top(`<button type="button" class="si-link" data-action="today-goals">${on.length ? 'Change goals' : 'Set weekly goals'}</button>`) + (on.length ? `<div class="gl pb-1">${on.map(k => goalHtml(k, n[k], g[k])).join('')}</div>` : `<p class="up-p">${[1, 2, 3, 4].map(k => `${KS_SHORT[k]}: <b>${fmtN(n[k])}</b>`).join(' &nbsp; ')}</p>`);
+    }
+    async function saveGoals() {
+        const goals = {}, bad = document.getElementById('goalBad'), say = (t) => { bad.textContent = t; bad.classList.remove('hidden'); };
+        for (const k of [1, 2, 3, 4]) { const v = document.getElementById('goal' + k).value.trim(); if (!/^\d{0,3}$/.test(v)) { say('Use whole numbers from 0 to 999.'); document.getElementById('goal' + k).focus(); return; } goals[k] = Number(v || 0); }
+        const b = document.getElementById('goalSave'); b.disabled = true; b.textContent = 'Saving…';
+        let result = null; try { result = await adminApi({ action: 'saveWeekGoals', goals }); } catch (e) {}
+        if (!adminToken || today.mode !== 'goals') return;
+        if (!result || result.status !== 'success') { b.disabled = false; b.textContent = 'Save goals'; say(result ? result.message || 'That didn’t work. Please try again.' : 'No internet. Nothing was saved.'); return; }
+        today.goals = result.goals; today.mode = ''; renderToday();
+    }
+    async function todayAction(a, el) {
+        if (a === 'today-remind') openToday('remind');
+        else if (a === 'today-walk') openToday('walk');
+        else if (a === 'today-goals') openToday('goals');
+        else if (a === 'today-goalx') { today.mode = ''; renderToday(); }
+        else if (a === 'today-goalsave') saveGoals();
+        else if (a === 'today-close') closeToday();
+        else if (a === 'today-msgx') { today.msg = ''; renderToday(); }
+        else if (a === 'today-step') { today.i = Math.max(0, Math.min(today.list.length - 1, today.i + Number(el.dataset.view))); today.msg = ''; renderTodayPanel(true); }
+        else if (a === 'today-send1') sendReminders([today.list[today.i]]);
+        else if (a === 'today-send') sendReminders(remindChosen());
+        else if (a === 'today-copy') { const ok = await copyPlain(reminderText(today.list[today.i])), s = el.querySelector('span'); if (s) s.textContent = ok ? 'Copied' : 'This browser did not allow copying'; }
+    }
+    // ---- Assignments (admin)
+    function accountName(username) { const t = activeTeachersList.find(x => String(x.username).toLowerCase() === String(username).toLowerCase()); return t ? prettyCaps(t.displayName || t.username, true) : username; }
+    function renderWork() {
+        const box = document.getElementById('adminTabAssign');
+        if (!box || adminTab !== 'assign' || !adminToken) return;
+        const h1 = '<h1 class="font-display text-[30px] font-extrabold text-slate-900">Assignments</h1>';
+        if (!work.list) { box.innerHTML = h1 + `<section class="glass rounded-[24px] p-5"><p class="up-p">${work.error ? 'Couldn’t load the assignments.' : 'Loading assignments…'}</p>${work.error ? '<button type="button" class="up-btn up-line mt-3" data-action="work-retry">Try again</button>' : ''}</section>`; return; }
+        const act = document.activeElement, keep = act && box.contains(act) ? act.id || [act.dataset.action, act.dataset.key, act.dataset.view].join('|') : '';
+        const w = workLists(), tabs = [['needs', 'Needs someone', w.needs.length], ['given', 'Assigned', w.open.length], ['done', 'Done', w.done.length]];
+        const msg = work.msg ? `<div class="as-msg" role="status"><span>${esc(work.msg.text)}</span>${work.msg.undo ? '<button type="button" data-action="work-undo">Undo</button>' : ''}<button type="button" data-action="work-msgx" aria-label="Close message" style="background: transparent; color: #fff"><i class="ph ph-x text-lg" aria-hidden="true"></i></button></div>` : '';
+        box.innerHTML = `${h1}<div class="ac-seg sm:self-start" role="group" aria-label="Show">${tabs.map(([v, t, n]) => `<button type="button" data-action="work-tab" data-view="${v}" aria-pressed="${work.tab === v}">${t} (${fmtN(n)})</button>`).join('')}</div>${msg}<section class="glass rounded-[24px] px-4 sm:px-6 py-4">${work.tab === 'needs' ? workNeeds(w) : work.tab === 'given' ? workGiven(w) : workDone(w)}</section>`;
+        if (keep) { const same = document.getElementById(keep) || [...box.querySelectorAll('[data-action]')].find(e => [e.dataset.action, e.dataset.key, e.dataset.view].join('|') === keep); if (same) same.focus({ preventScroll: true }); }
+    }
+    function gradeFilter(id, value, all, change) { return `<select id="${id}" class="ac-in" aria-label="Grade" onchange="${change}"><option value="">${all}</option>${ALL_GRADES.map(g => `<option value="${esc(g)}"${value === g ? ' selected' : ''}>${esc(plainGrade(g))}</option>`).join('')}</select>`; }
+    function workNeeds(w) {
+        const all = w.needs.filter(n => !work.grade || browseGradeOf(n.gradeLevel) === work.grade), cut = work.more ? all : all.slice(0, 12);
+        const intro = w.slot ? `Lessons with no lesson log or slides in Term ${w.slot.term}, ${weekSpan(w.slot.week, Math.min(12, w.slot.week + 3))}, that nobody has taken yet.` : 'The school year is over, so nothing is due.';
+        return `<div class="ac-bar pb-3"><p class="up-p" style="flex: 1 1 260px">${intro}</p>${gradeFilter('workGrade', work.grade, 'All grades', 'work.grade = this.value; work.more = false; renderWork()')}</div><div>${cut.map(n => {
+            const open = work.open === n.key, who = n.offers ? n.offers.map(o => prettyCaps(o.name, true)).join(' and ') : '';
+            return `<div class="td-row"><div class="td-t"><b>${esc(lessonName(n))}</b><span>${weekSpan(n.from, n.to)} · ${esc(n.why)}</span>${who ? `<div class="as-green">${esc(who)} offered to do this</div>` : ''}${n.declined ? `<div class="as-red">${esc(n.declined.map(t => prettyCaps(t.name, true)).join(' and '))} can’t do this</div>` : ''}</div>${open ? '' : `<button type="button" class="up-btn ${who ? 'up-red' : 'up-line'}" data-action="work-open" data-key="${esc(n.key)}">${who ? 'Review offer' : 'Assign'}</button>`}${open ? workForm(n) : ''}</div>`;
+        }).join('') || '<p class="up-p py-3">Every lesson here has files or someone working on it.</p>'}</div>${all.length > cut.length ? `<button type="button" class="up-btn up-line mt-2" data-action="work-more">Show all ${fmtN(all.length)}</button>` : ''}`;
+    }
+    function openWorkForm(key) {
+        const n = workLists().needs.find(x => x.key === key); if (!n) return;
+        const offer = n.offers && n.offers[0], slot = readySlot(), before = activeTeachersList.find(t => String(t.displayName || '').trim().toUpperCase() === String(n.before).trim().toUpperCase());
+        const week = slot ? addDays(slot.monday, 4) : addDays(new Date(), 7), gap = (week - new Date()) / 86400000;
+        work.open = key; work.msg = null;
+        work.form = { username: offer ? offer.username : before && !(n.declined || []).some(d => d.username === before.username) ? before.username : '', from: n.from, to: n.to, kinds: ['DLL', 'Slide deck', 'Other'], due: dayISO(gap < 3 ? addDays(new Date(), 7) : week), note: before && !offer ? `${prettyCaps(before.displayName, true)} uploaded this subject before.` : '', grade: n.gradeLevel };
+        renderWork();
+        const f = document.getElementById('wfWho'); if (f) { f.focus({ preventScroll: true }); f.closest('.td-row').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+    }
+    function workForm(n) {
+        const f = work.form, load = {}; workLists().open.forEach(x => { const u = x.t.username.toLowerCase(); load[u] = (load[u] || 0) + 1; });
+        const people = activeTeachersList.filter(t => !t.disabled).slice().sort((a, b) => String(a.displayName || a.username).localeCompare(String(b.displayName || b.username)));
+        const wk = (v) => AC_WEEKS.map(w => `<option value="${w}"${w === v ? ' selected' : ''}>Week ${w}</option>`).join(''), files = (f.to - f.from + 1) * f.kinds.length;
+        return `<div class="as-form"><div class="as-fields"><label class="full">Who will make it?<select id="wfWho" class="ac-in" onchange="work.form.username = this.value; renderWork()"><option value="">Choose an uploader</option>${people.map(t => { const c = load[String(t.username).toLowerCase()] || 0; return `<option value="${esc(t.username)}"${t.username === f.username ? ' selected' : ''}>${esc(prettyCaps(t.displayName || t.username, true))}${c ? ` (${count(c, 'open assignment')})` : ''}</option>`; }).join('')}</select></label>
+            <label>From<select id="wfFrom" class="ac-in" onchange="work.form.from = +this.value; work.form.to = Math.max(work.form.to, +this.value); renderWork()">${wk(f.from)}</select></label><label>To<select id="wfTo" class="ac-in" onchange="work.form.to = +this.value; work.form.from = Math.min(work.form.from, +this.value); renderWork()">${wk(f.to)}</select></label><label class="full">Due date<input type="date" id="wfDue" class="ac-in" value="${esc(f.due)}" min="${dayISO(new Date())}" onchange="work.form.due = this.value; renderWork()"></label></div>
+            <div class="ac-bar"><div class="ac-seg" role="group" aria-label="File types needed">${Object.keys(WORK_KINDS).map(k => `<button type="button" data-action="work-kind" data-key="${esc(k)}" aria-pressed="${f.kinds.includes(k)}">${WORK_KINDS[k]}</button>`).join('')}</div><span class="text-base font-semibold" aria-live="polite">${f.kinds.length ? count(files, 'file') + ' in all' : 'Choose at least one file type'}</span></div>
+            ${f.note ? `<p class="text-[15px] text-slate-600">${esc(f.note)}</p>` : ''}
+            <div class="ac-bar"><button type="button" class="up-btn up-red" data-action="work-save" data-key="${esc(n.key)}"${f.username && f.kinds.length && f.due && !work.busy ? '' : ' disabled'}>${work.busy ? 'Saving…' : 'Assign this lesson'}</button><button type="button" class="up-btn up-line" data-action="work-close">Cancel</button></div></div>`;
+    }
+    const workBar = (p) => `<span class="ac-track mt-1" style="height: 9px"><span style="width: ${Math.round(p.have / (p.total || 1) * 100)}%${p.done ? '; background: #2A6E45' : ''}"></span></span>`;
+    function workRow({ t, p }, buttons) {
+        const [cls, label] = workState(t, p);
+        return `<div class="td-row"><div class="as-work"><div class="td-t"><b>${esc(lessonName(t))}</b><span><strong>${esc(prettyCaps(t.name, true))}</strong><br>Term ${t.term}, ${weekSpan(t.from, t.to)} · ${t.kinds.map(k => WORK_KINDS[k]).join(', ')}</span>${t.status === 'Assigned' && !p.done ? '<div class="text-[15px] text-slate-600">Waiting for an answer</div>' : ''}</div><div><div class="flex justify-between gap-2 text-[15px]"><b>${p.have} of ${p.total} files</b><span>Due ${esc(shortDate(localDate(t.due)))}</span></div>${workBar(p)}</div><div><span class="as-pill ${cls}">${label}</span></div></div>${buttons || ''}</div>`;
+    }
+    function workGiven(w) {
+        return `<p class="up-p" style="padding-bottom: 8px">Progress updates by itself when files are added to the library.</p><div>${w.open.map(x => { const id = esc(x.t.id); return workRow(x, `<div class="ac-bar">${work.moving === x.t.id
+            ? `<label class="flex flex-wrap items-center gap-2 font-bold">New due date<input type="date" id="wmDate" class="ac-in" value="${esc(x.t.due)}" min="${dayISO(new Date())}"></label><button type="button" class="up-btn up-red" data-action="work-date" data-key="${id}">Save date</button><button type="button" class="up-btn up-line" data-action="work-move" data-key="">Cancel</button>`
+            : `<button type="button" class="up-btn up-line" data-action="work-remind" data-key="${id}"><i class="ph ph-copy text-xl" aria-hidden="true"></i><span aria-live="polite">Copy reminder</span></button><button type="button" class="up-btn up-line" data-action="work-move" data-key="${id}">Change date</button><button type="button" class="si-link px-2" data-action="work-cancel" data-key="${id}">Take back</button>`}</div>`); }).join('') || '<p class="up-p py-3">No open assignments yet.</p>'}</div>`;
+    }
+    function workDone(w) { return `<p class="up-p" style="padding-bottom: 8px">Every file is in the library.</p><div>${w.done.map(x => workRow(x)).join('') || '<p class="up-p py-3">Finished assignments will show here.</p>'}</div>`; }
+    function putWork(t) { const i = work.list.findIndex(x => x.id === t.id); if (i < 0) work.list.unshift(t); else work.list[i] = t; }
+    async function workCall(payload, text, undo) {
+        if (work.busy) return;
+        work.busy = true; renderWork();
+        let result = null; try { result = await adminApi(payload); } catch (e) {}
+        work.busy = false;
+        if (!adminToken) return;
+        if (!result || result.status !== 'success') { work.msg = { text: result ? result.message || 'That didn’t work. Please try again.' : 'No internet. Nothing was changed. Please try again.' }; renderWork(); return; }
+        if (result.data) putWork(result.data);
+        if (payload.offerId) { const o = work.list.find(x => x.id === payload.offerId); if (o) o.status = 'Offer closed'; }
+        work.open = ''; work.moving = ''; work.msg = text ? { text, undo: undo ? undo(result.data) : null } : null;
+        renderWork(); renderToday();
+    }
+    function saveWork(key) {
+        const n = workLists().needs.find(x => x.key === key), f = work.form; if (!n || !f.username) return;
+        const offer = (n.offers || []).find(o => o.username === f.username);
+        workCall({ action: 'saveAssignment', gradeLevel: n.gradeLevel, learners: n.learners, subject: n.subject, term: n.term, from: f.from, to: f.to, kinds: f.kinds, due: f.due, username: f.username, offerId: offer ? offer.id : '' },
+            `${lessonName(n)} is assigned to ${accountName(f.username)}, due ${shortDate(localDate(f.due))}.`, (t) => ({ action: 'updateAssignment', id: t.id, status: 'Cancelled' }));
+    }
+    async function copyWorkReminder(btn) {
+        const t = work.list.find(x => x.id === btn.dataset.key); if (!t) return;
+        const p = workProgress(t), left = p.rows.map(r => [r.w, r.cells.filter(c => !c.ok).map(c => WORK_KINDS[c.k].toLowerCase())]).filter(x => x[1].length);
+        const ok = await copyPlain(`Hello ${prettyCaps(t.name, true)}! Your ${lessonName(t)} files are due ${shortDate(localDate(t.due))}. ${p.have} of ${p.total} are in GIYA Drive. Still needed: ${left.map(([w, k]) => `Week ${w} (${k.join(', ')})`).join('; ')}. Thank you!`);
+        btn.querySelector('span').textContent = ok ? 'Copied. Paste it in your chat' : 'This browser did not allow copying';
+    }
+    async function copyPlain(text) {
+        try { await navigator.clipboard.writeText(text); return true; } catch (e) {
+            const t = document.createElement('textarea'); t.value = text; t.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(t); t.select();
+            let ok = false; try { ok = document.execCommand('copy'); } catch (e2) {} t.remove(); return ok;
+        }
+    }
+    function workAction(a, el) {
+        const key = el.dataset.key, t = work.list && work.list.find(x => x.id === key);
+        if (a === 'today-go') { today.mode = ''; today.msg = ''; renderToday(); if (el.dataset.view) { work.tab = el.dataset.view; work.open = ''; work.msg = null; } switchAdminTab(el.dataset.tab); }
+        else if (a === 'work-retry') { work.error = false; renderWork(); loadAssignments(); }
+        else if (a === 'work-tab') { work.tab = el.dataset.view; work.open = ''; work.moving = ''; work.msg = null; renderWork(); }
+        else if (a === 'work-more') { work.more = true; renderWork(); }
+        else if (a === 'work-open') openWorkForm(key);
+        else if (a === 'work-close') { work.open = ''; renderWork(); }
+        else if (a === 'work-kind') { const k = work.form.kinds; work.form.kinds = Object.keys(WORK_KINDS).filter(x => x === key ? !k.includes(x) : k.includes(x)); renderWork(); }
+        else if (a === 'work-save') saveWork(key);
+        else if (a === 'work-msgx') { work.msg = null; renderWork(); }
+        else if (a === 'work-undo') { const u = work.msg && work.msg.undo; if (u) workCall(u, 'Undone.'); }
+        else if (a === 'work-move') { work.moving = key; renderWork(); }
+        else if (a === 'work-remind') copyWorkReminder(el);
+        else if (a === 'work-date' && t) { const v = document.getElementById('wmDate').value, old = t.due; if (v) workCall({ action: 'updateAssignment', id: key, due: v }, `${lessonName(t)} is now due ${shortDate(localDate(v))}.`, () => ({ action: 'updateAssignment', id: key, due: old })); }
+        else if (a === 'work-cancel' && t) { const old = t.status; workCall({ action: 'updateAssignment', id: key, status: 'Cancelled' }, `${lessonName(t)} was taken back from ${prettyCaps(t.name, true)}.`, () => ({ action: 'updateAssignment', id: key, status: old })); }
+        else if (a === 'mine-yes' || a === 'mine-no' || a === 'mine-offer' || a === 'mine-unoffer' || a === 'mine-upload' || a === 'mine-retry') myWorkAction(a, el);
+    }
+    // ---- What an uploader sees
+    async function loadMyWork() {
+        if (!authToken) return;
+        const token = authToken; myWork.error = false;
+        try {
+            const result = await api({ action: 'getMyAssignments', token });
+            if (token !== authToken) return;
+            if (handleSessionExpired(result)) return;
+            if (result.status === 'success') myWork.data = { mine: result.mine || [], offers: result.offers || [], taken: result.taken || [], reminder: result.reminder || null, goals: result.goals || {}, look: result.look || '' }; else myWork.error = true;
+        } catch (e) { myWork.error = true; }
+        updateAssignBadge(); renderMyWork(); loadPeople(); renderMyReminder(); showMyFace();
+    }
+    // ---------------------------------------------------------------
+    // PIXEL CHARACTERS. The artwork is in giya-people.js, loaded only for uploaders and the admin.
+    // If that file is missing, everything still works with plain boxes.
+    // ---------------------------------------------------------------
+    const ppl = { ready: false, tried: false, looks: {}, admin: '', mine: null, boss: null, partyUntil: 0, partyText: '', draft: {}, room: 0 };
+    function loadPeople() {
+        if (ppl.tried) return; ppl.tried = true;
+        const el = document.createElement('script'); el.src = 'giya-people.js?v=1'; el.async = true;
+        el.onload = () => { if (!window.GiyaPeople) return; GiyaPeople.ready.then(() => { ppl.ready = true; showMyFace(); renderMyReminder(); renderToday(); renderGoals(); renderPicker('my'); renderPicker('admin'); }).catch(() => {}); };
+        el.onerror = () => { ppl.tried = false; el.remove(); };
+        document.head.appendChild(el);
+    }
+    const lookOf = (v) => v ? v.split('-').map(Number) : null;
+    const charHidden = (who) => { try { return localStorage.getItem('giyaHideChar_' + who) === '1'; } catch (e) { return false; } };
+    const myLook = () => ppl.ready && myWork.data && !charHidden('my') ? lookOf(myWork.data.look) : null;
+    const bossLook = () => ppl.ready && !charHidden('admin') ? lookOf(ppl.admin) : null;
+    function showMyFace() {
+        const v = ppl.ready && myWork.data ? lookOf(myWork.data.look) : null; if (!authToken) return;
+        ['signedInInitials', 'accInitials'].forEach(id => { const el = document.getElementById(id); el.style.overflow = 'hidden'; if (!v) { el.textContent = initialsOf(authDisplayName); return; } el.innerHTML = '<canvas class="ch-face" aria-hidden="true"></canvas>'; GiyaPeople.face(el.firstChild, v); });
+    }
+    function myGaps() {   // holes in this term's coverage, not counting lessons with an open assignment
+        const c = getCalendarSlots(), slot = readySlot(), term = c && c.now ? c.now.idx + 1 : slot ? slot.term : 0, groups = new Map(); if (!term) return 0;
+        const keys = new Set(((myWork.data && myWork.data.mine) || []).map(workKey));
+        myFiles().forEach(i => { if (i._termNo !== term || !i.gradeLevel || keys.has(workKey({ gradeLevel: i.gradeLevel, learners: i.learners, subject: i.subject, term }))) return; const k = coverageKey(i); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(i); });
+        return [...groups].reduce((a, [k, list]) => a + coverageOf(k, term, list).gaps.length, 0);
+    }
+    // What the uploader's character says: one thing at a time, the most important first.
+    function renderMyReminder() {
+        const box = document.getElementById('remindBox'), d = myWork.data, x = d && d.reminder, v = myLook(), gaps = d && authToken ? myGaps() : 0, badge = document.getElementById('gapBadge');
+        badge.textContent = gaps; badge.classList.toggle('hidden', !gaps); badge.classList.toggle('inline-flex', !!gaps);
+        const say = x ? `<b>Reminder from the admin, ${esc(shortDate(new Date(x.created)))}</b><br>${esc(x.text)}` : '';
+        if (!v) {
+            if (ppl.mine) ppl.mine.hide();
+            const ask = d && ppl.ready && !d.look && !x && !charHidden('my') && uploaderTab !== 'account';
+            box.classList.toggle('hidden', !x && !ask);
+            box.innerHTML = x ? `<div class="rm-note" role="status"><div>${say}</div><button type="button" class="up-btn up-dark" data-action="mine-seen">Got it</button></div>` : ask ? '<div class="glass ch-inv"><span><b>New:</b> make your own character for the portal.</span><button type="button" class="up-btn up-line" data-action="ch-make">Make one</button><button type="button" class="si-link px-2" data-action="ch-no">Not now</button></div>' : '';
+            return;
+        }
+        if (!ppl.mine) ppl.mine = GiyaPeople.lane(box);
+        box.classList.remove('hidden');
+        const tab = (t) => document.getElementById('uTab-' + t), now = d.mine.map(t => ({ t, p: workProgress(t) })).filter(o => !o.p.done), fresh = now.filter(o => o.t.status === 'Assigned'), due = now.filter(o => o.t.status === 'Accepted' && daysTo(o.t.due) <= 3).sort((a, b) => a.t.due.localeCompare(b.t.due))[0];
+        if (Date.now() < ppl.partyUntil) ppl.mine.show('party' + ppl.partyUntil, 'party', { v, text: ppl.partyText });
+        else if (x) ppl.mine.show('rem' + x.id, 'look', { v, warn: true, text: say + ' <button type="button" class="up-btn up-dark" data-action="mine-seen">Got it</button>' });
+        else if (fresh.length && uploaderTab !== 'assign') ppl.mine.show('new' + fresh.length, 'look', { v, tab: tab('assign'), text: `<b>You have ${fresh.length === 1 ? 'a new assignment' : fresh.length + ' new assignments'}.</b> Tap Assignments to answer.` });
+        else if (due && uploaderTab !== 'assign') ppl.mine.show('due' + due.t.id + due.p.have, 'look', { v, tab: tab('assign'), text: `<b>${esc(lessonName(due.t))} ${daysTo(due.t.due) < 0 ? 'was' : 'is'} due ${esc(shortDate(localDate(due.t.due)))}.</b> ${count(due.p.total - due.p.have, 'file')} to go.` });
+        else if (gaps && uploaderTab !== 'coverage') ppl.mine.show('gap' + gaps, 'look', { v, tab: tab('coverage'), text: `<b>${count(gaps, 'file is', 'files are')} missing.</b> Tap My coverage to see ${gaps === 1 ? 'it' : 'them'}.` });
+        else if (myPending.length && uploaderTab !== 'upload') ppl.mine.show('pend' + myPending.length, 'look', { v, tab: tab('upload'), text: `<b>${count(myPending.length, 'file')} in your Drive folder ${myPending.length === 1 ? 'needs' : 'need'} a check.</b> Tap Upload to see ${myPending.length === 1 ? 'it' : 'them'}.` });
+        else ppl.mine.show('idle', 'idle', { v });
+    }
+    function startParty(n) {
+        if (!myLook()) return;
+        ppl.partyUntil = Date.now() + 8000; ppl.partyText = `<b>Salamat, ${esc(firstName(prettyCaps(authDisplayName, true)))}!</b> Your ${n === 1 ? 'file is' : 'files are'} in the library.`;
+        renderMyReminder(); setTimeout(renderMyReminder, 8100);
+    }
+    const firstName = (n) => { const w = String(n).split(' '); return w[0].replace('.', '').length < 3 && w[1] ? w[0] + ' ' + w[1] : w[0]; };
+    // ---- Making a character (used by uploaders and the admin)
+    const LOOK_ROWS = [['Style', 0, 8], ['Skin', 1, 5, 'SKIN'], ['Hair', 2, 5, 'HAIR'], ['Top', 3, 8, 'TOP'], ['Trousers', 4, 4, 'PANT']], LOOK_STYLES = ['Glasses', 'Short hair', 'Polo', 'Shoulder length hair', 'Bun', 'Hijab', 'Long hair', 'Beard'];
+    function renderPicker(who, focus) {
+        const box = document.getElementById(who === 'my' ? 'myLook' : 'adminLook'), saved = who === 'my' ? (myWork.data && myWork.data.look) || '' : ppl.admin;
+        const on = ppl.ready && (who === 'my' ? authToken && myWork.data : adminToken); box.classList.toggle('hidden', !on); if (!on) return;
+        const v = ppl.draft[who] = ppl.draft[who] || lookOf(saved) || [1, 1, 0, 1, 0, 0], off = charHidden(who), same = v.join('-') === saved;
+        const row = ([t, i, n, k]) => { if (i === 2 && v[0] === 5) { t = 'Hijab'; n = 8; k = 'TOP'; } return `<div role="group" aria-label="${t}"><p class="text-[15px] font-bold text-slate-900 mb-1">${t}</p><div class="mk">${Array.from({ length: n }, (_, j) => `<button type="button" data-action="ch-pick" data-who="${who}" data-i="${i}" data-j="${j}" aria-label="${i ? t + ' color ' + (j + 1) : LOOK_STYLES[j]}" aria-pressed="${v[i] === j}"${k ? ` style="background: ${GiyaPeople.opt[k][j]}"` : ''}>${k ? '' : '<canvas aria-hidden="true"></canvas>'}</button>`).join('')}</div></div>`; };
+        box.innerHTML = `<div class="flex items-center gap-4"><canvas class="ch-pic" role="img" aria-label="Your character"></canvas><div><h2 class="text-xl font-extrabold text-slate-900">My character</h2><p class="up-p">${who === 'my' ? 'It gives you reminders and stands in your faculty room.' : 'It tells you what needs you on the Today page.'}</p></div></div>${LOOK_ROWS.map(row).join('')}<div class="ac-bar"><button type="button" class="up-btn up-red" data-action="ch-save" data-who="${who}"${same || ppl.saving ? ' disabled' : ''}>${ppl.saving ? 'Saving…' : same ? 'Saved' : 'Save my character'}</button><button type="button" class="up-btn up-line" data-action="ch-pick" data-who="${who}" data-i="5" data-j="${v[5] ? 0 : 1}">${v[5] ? 'No wheelchair' : 'Use a wheelchair'}</button></div>${saved ? `<button type="button" class="si-link self-start" data-action="ch-hide" data-who="${who}">${off ? 'Show my character again' : 'Hide my character on this device'}</button>` : ''}`;
+        GiyaPeople.solo(box.querySelector('.ch-pic'), v, 'stand', 0);
+        box.querySelectorAll('.mk [data-i="0"] canvas').forEach((c, j) => GiyaPeople.face(c, [j, v[1], j === 5 ? (v[0] === 5 ? v[2] : 0) : v[0] === 5 ? 0 : v[2], v[3], v[4]]));
+        if (focus) { const el = box.querySelector(focus); if (el) el.focus({ preventScroll: true }); }
+    }
+    async function charAction(a, el) {
+        const who = el.dataset.who;
+        if (a === 'ch-make') { switchUploaderTab('account'); renderPicker('my'); document.getElementById('myLook').scrollIntoView({ block: 'center' }); return; }
+        if (a === 'ch-no' || a === 'ch-hide') { const w = who || 'my', off = a === 'ch-no' || !charHidden(w); try { localStorage.setItem('giyaHideChar_' + w, off ? '1' : '0'); } catch (e) {} if (w === 'my') renderMyReminder(); else renderToday(); renderPicker(w, '[data-action="ch-hide"]'); return; }
+        const v = ppl.draft[who];
+        if (a === 'ch-pick') { const i = +el.dataset.i, j = +el.dataset.j; if (i === 0 && (v[0] === 5) !== (j === 5)) v[2] = 0; v[i] = j; renderPicker(who, i === 5 ? `[data-i="5"]` : `[data-i="${i}"][data-j="${j}"]`); return; }
+        if (a !== 'ch-save' || ppl.saving) return;
+        const look = v.join('-'); ppl.saving = true; renderPicker(who);
+        let result = null; try { result = who === 'my' ? await api({ action: 'saveMyLook', token: authToken, look }) : await adminApi({ action: 'saveAdminLook', look }); } catch (e) {}
+        ppl.saving = false;
+        if (who === 'my' ? handleSessionExpired(result || {}) || !myWork.data : !adminToken) return;
+        const ok = result && result.status === 'success';
+        if (ok) { if (who === 'my') myWork.data.look = result.look; else ppl.admin = result.adminLook; try { localStorage.removeItem('giyaHideChar_' + who); } catch (e) {} }
+        showToast(ok ? 'Your character is saved.' : result ? result.message || 'That didn’t work. Please try again.' : 'No internet. Nothing was saved.', ok ? 'success' : 'error');
+        renderPicker(who, '[data-action="ch-save"]'); if (who === 'my') { showMyFace(); renderMyReminder(); } else renderToday();
+    }
+    // ---- Faculty rooms: each uploader with a character, in the key stage where they have the most files
+    function roomPeople() {
+        const by = new Map(), rooms = { 1: [], 2: [], 3: [], 4: [] };
+        analyticsData.forEach(i => { const k = ksOf(i.gradeLevel); if (!k) return; const n = String(i.name).trim().toUpperCase(); if (!by.has(n)) by.set(n, { n: {}, last: 0 }); const x = by.get(n); x.n[k] = (x.n[k] || 0) + 1; x.last = Math.max(x.last, i._time); });
+        activeTeachersList.forEach(t => { const v = lookOf(ppl.looks['u:' + String(t.username).toLowerCase()]), x = by.get(String(t.displayName || t.username).trim().toUpperCase()); if (!v || !x) return; rooms[Object.keys(x.n).sort((a, b) => x.n[b] - x.n[a])[0]].push({ v, name: firstName(prettyCaps(t.displayName || t.username, true)), last: x.last }); });
+        Object.values(rooms).forEach(l => l.sort((a, b) => b.last - a.last));
+        return rooms;
+    }
+    function paintRooms() {
+        if (!ppl.ready || !adminToken || document.hidden || adminTab !== 'overview' || !ppl.rooms) return;
+        const t = GiyaPeople.still ? 2 : performance.now() / 1000, seen = (c) => { const r = c.getBoundingClientRect(); return r.width && r.bottom > 0 && r.top < innerHeight; };
+        document.querySelectorAll('#goalBox .fr canvas').forEach((c, i) => { if (seen(c)) GiyaPeople.mini(c, i, ppl.rooms[i + 1].map(p => p.v), t); });
+        const big = document.querySelector('#todayBox .rooms canvas'); if (big && seen(big)) GiyaPeople.room(big, ppl.room - 1, ppl.rooms[ppl.room].map(p => p.v), t);
+    }
+    // The rooms move only while the admin is on the Today page.
+    function runRooms() {
+        clearInterval(ppl.timer); paintRooms();
+        if (!ppl.ready || GiyaPeople.still || !ppl.rooms) return;
+        ppl.timer = setInterval(() => { if (!adminToken || adminTab !== 'overview') clearInterval(ppl.timer); else paintRooms(); }, 120);
+    }
+    const goalLine = (have, goal) => goal > 0 ? `${fmtN(have)} of ${fmtN(goal)} new files` : `${count(have, 'new file')}`;
+    function roomPanelHtml(head) {
+        const k = ppl.room, list = ppl.rooms[k], n = weekCounts()[k], goal = (today.goals || {})[k] || 0, full = !!document.documentElement.requestFullscreen;
+        return head(`${KS_SHORT[k]} room`, `${count(list.length, 'uploader')} here${list.length > 15 ? `, the 15 newest are shown` : ''}. ${goalLine(n, goal)} this week.`) + `<section class="glass rounded-[24px] p-3 sm:p-4 flex flex-col gap-3"><div class="rooms" id="roomBig"><div class="in"><canvas role="img" aria-label="Pixel faculty room with ${esc(list.map(p => p.name).join(', ') || 'nobody yet')}"></canvas>${list.slice(0, 15).map((p, i) => { const q = GiyaPeople.SPOTS[i]; return `<span aria-hidden="true" style="left: ${q[0] / 4.8}%; top: ${(q[1] - 59) / 2.96}%">${esc(p.name)}</span>`; }).join('')}<em aria-hidden="true">${goal ? `${fmtN(n)} of ${fmtN(goal)}` : fmtN(n) + ' new'}<br>this week</em></div></div>
+            <div class="ac-bar"><button type="button" class="up-btn up-line" data-action="room-step" data-view="-1">Previous room</button><button type="button" class="up-btn up-line" data-action="room-step" data-view="1">Next room</button>${full ? '<button type="button" class="up-btn up-dark" data-action="room-full">Full screen</button>' : ''}<button type="button" class="si-link" style="margin-left: auto" data-action="today-close">Close</button></div></section>`;
+    }
+    // ---- The admin's character, and the admin's own reminders
+    function renderBoss(first, ready) {
+        const box = document.getElementById('admCh'), v = bossLook();
+        if (!v) { if (ppl.boss) ppl.boss.hide(); box.innerHTML = ''; box.classList.add('hidden'); return; }
+        if (!ppl.boss) ppl.boss = GiyaPeople.lane(box);
+        box.classList.remove('hidden');
+        const h = new Date().getHours(), hi = h < 12 ? 'Good morning!' : h < 18 ? 'Good afternoon!' : 'Good evening!';
+        if (first) ppl.boss.show('b' + first[2], 'look', { v, text: `<b>${hi}</b> ${first[6] || 'Start with this: ' + esc(first[2]) + '.'}` });
+        else if (ready) ppl.boss.show('idle', 'idle', { v });
+    }
+    const dueNotes = () => (today.notes || []).filter(n => daysTo(n.date) <= 0);
+    async function noteCall(payload, keepOpen) {
+        if (today.busy) return; today.busy = true;
+        let result = null; try { result = await adminApi(payload); } catch (e) {}
+        today.busy = false; if (!adminToken) return;
+        const ok = result && result.status === 'success', bad = result ? result.message || 'That didn’t work. Please try again.' : 'No internet. Nothing was saved.';
+        if (ok) today.notes = result.notes;
+        if (today.mode === 'notes') { if (ok) renderTodayPanel(); else { const b = document.getElementById('ntBad'); b.textContent = bad; b.classList.remove('hidden'); } }
+        else { if (!ok) today.msg = bad; renderToday(); }
+    }
+    function notesPanelHtml(head) {
+        const l = today.notes || [];
+        return head('My reminders', 'Only the admin sees these. They show here on the Today page, from the day you choose.') + `<section class="glass rounded-[24px] px-4 sm:px-6 py-2"><div class="pp"><div class="as-fields" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr))"><label>What should I remind you about?<input type="text" id="ntText" class="ac-in" maxlength="120" autocomplete="off"></label><label>When?<input type="date" id="ntDate" class="ac-in" min="${dayISO(new Date())}" value="${dayISO(new Date())}"></label></div><p id="ntBad" class="hidden up-p" role="alert" style="color: #8E1F1F; font-weight: 600"></p><div class="ac-bar"><button type="button" class="up-btn up-red" data-action="note-add">Add reminder</button><button type="button" class="up-btn up-line" data-action="today-close">Close</button></div></div>${l.map(n => `<div class="td-row"><div class="td-t"><b>${esc(n.text)}</b><span>${daysTo(n.date) === 0 ? 'Today' : esc(localDate(n.date).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }))}</span></div><button type="button" class="up-btn up-line" data-action="note-done" data-key="${esc(n.id)}">Done</button></div>`).join('')}</section>`;
+    }
+    function roomNoteAction(a, el) {
+        if (a === 'room-open') { ppl.room = +el.dataset.view; openToday('room'); }
+        else if (a === 'room-step') { ppl.room = (ppl.room - 1 + Number(el.dataset.view) + 4) % 4 + 1; renderTodayPanel(true); paintRooms(); }
+        else if (a === 'room-full') { const r = document.getElementById('roomBig'); if (r.requestFullscreen) r.requestFullscreen().catch(() => {}); }
+        else if (a === 'note-open') openToday('notes');
+        else if (a === 'note-done') noteCall({ action: 'doneAdminNote', id: el.dataset.key });
+        else if (a === 'note-add') noteCall({ action: 'saveAdminNote', text: document.getElementById('ntText').value, date: document.getElementById('ntDate').value });
+    }
+    async function seenReminder() {
+        const x = myWork.data && myWork.data.reminder; if (!x) return;
+        myWork.data.reminder = null; renderMyReminder();
+        try { const result = await api({ action: 'seenReminder', token: authToken, id: x.id }); handleSessionExpired(result); } catch (e) {}   // if this fails, the reminder simply shows again next time
+    }
+    function updateAssignBadge() {
+        const b = document.getElementById('assignBadge'), n = myWork.data ? myWork.data.mine.filter(t => t.status === 'Assigned' && !workProgress(t).done).length : 0;
+        b.textContent = n; b.classList.toggle('hidden', !n); b.classList.toggle('inline-flex', !!n);
+    }
+    function myGoals(d) {
+        const n = weekCounts(), ks = [...new Set(myFiles().map(i => ksOf(i.gradeLevel)).concat(d.mine.map(t => ksOf(t.gradeLevel))))].filter(k => k && d.goals[k] > 0).sort();
+        return ks.length ? `<section class="glass up-card"><h2 class="ac-h3">Our goal this week</h2><div class="gl" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr))">${ks.map(k => goalHtml(k, n[k], d.goals[k])).join('')}</div><p class="text-[15px] text-slate-600">New files from everyone in the key stage, Monday to Sunday.</p></section>` : '';
+    }
+    function renderMyWork() {
+        const box = document.getElementById('myWorkBox');
+        if (!box || uploaderTab !== 'assign') return;
+        const card = (html) => `<section class="glass up-card">${html}</section>`;
+        if (!myWork.data) { box.innerHTML = card(`<h1 class="up-h font-display">Assignments</h1><p class="up-p">${myWork.error ? 'Couldn’t load your assignments.' : 'Loading…'}</p>${myWork.error ? '<div><button type="button" class="up-btn up-line" data-action="mine-retry">Try again</button></div>' : ''}`); return; }
+        const d = myWork.data, mine = d.mine.map(t => ({ t, p: workProgress(t) })).sort((a, b) => a.t.due.localeCompare(b.t.due)), todo = mine.filter(x => !x.p.done), fresh = todo.filter(x => x.t.status === 'Assigned'), doing = todo.filter(x => x.t.status === 'Accepted'), done = mine.length - todo.length, slot = readySlot();
+        const what = (t) => `${t.kinds.map(k => WORK_KINDS[k]).join(', ')} for Term ${t.term}, ${weekSpan(t.from, t.to)}, due ${localDate(t.due).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}.`;
+        const grades = new Set(myFiles().map(i => browseGradeOf(i.gradeLevel || ''))), offered = (n) => d.offers.find(o => coverSubject(o.subject, o.gradeLevel) === n.subject && browseGradeOf(o.gradeLevel) === browseGradeOf(n.gradeLevel) && o.term === n.term);
+        let help = slot ? missingLessons(d.taken, slot).filter(n => !myWork.grade || browseGradeOf(n.gradeLevel) === myWork.grade) : [];
+        help.sort((a, b) => !!offered(b) - !!offered(a) || grades.has(browseGradeOf(b.gradeLevel)) - grades.has(browseGradeOf(a.gradeLevel)));
+        const more = help.length - 8; help = help.slice(0, 8);
+        box.innerHTML = card(`<div><h1 class="up-h font-display">${todo.length ? `You have ${count(todo.length, 'lesson')} to finish` : 'No lessons to finish'}</h1><p class="up-p mt-2">${todo.length ? 'Progress updates by itself when you upload.' : done ? `${count(done, 'assignment')} done. Thank you!` : 'When the admin assigns you a lesson, it shows here.'}</p></div>`)
+            + myGoals(d)
+            + fresh.map(({ t }) => card(`<div><h2 class="ac-h3">New: ${esc(lessonName(t))}</h2><p class="up-p mt-1">${esc(what(t))} Can you do this?</p></div><div class="ac-bar"><button type="button" class="up-btn up-red" data-action="mine-yes" data-key="${esc(t.id)}"${myWork.busy ? ' disabled' : ''}>Yes, I can</button><button type="button" class="up-btn up-line" data-action="mine-no" data-key="${esc(t.id)}"${myWork.busy ? ' disabled' : ''}>I can’t</button></div>`)).join('')
+            + doing.map(({ t, p }) => { const [cls, label] = workState(t, p); return card(`<div class="flex justify-between items-start gap-3"><div><h2 class="ac-h3">${esc(lessonName(t))}</h2><p class="up-p">Term ${t.term}, due ${esc(shortDate(localDate(t.due)))}</p></div><span class="as-pill ${cls}">${label}</span></div><div><b class="text-[15px]">${p.have} of ${p.total} files uploaded</b>${workBar(p)}</div><div class="flex flex-col gap-2">${p.rows.map(r => `<div class="flex items-center gap-1.5"><b class="text-[15px] flex-shrink-0" style="width: 4.2em">Week ${r.w}</b>${r.cells.map(c => `<span class="as-chip${c.ok ? ' ok' : ''}" role="img" aria-label="${WORK_KINDS[c.k]}, ${c.ok ? 'uploaded' : 'missing'}">${WORK_KINDS[c.k]}</span>`).join('')}</div>`).join('')}</div><div class="ac-bar">${p.next ? `<button type="button" class="up-btn up-red" data-action="mine-upload" data-key="${esc(t.id)}"><i class="ph ph-upload-simple text-xl" aria-hidden="true"></i><span>Upload Week ${p.next.week} ${WORK_KINDS[p.next.type].toLowerCase()}</span></button>` : ''}<button type="button" class="si-link px-2" data-action="mine-no" data-key="${esc(t.id)}">I can’t do this anymore</button></div>`); }).join('')
+            + (slot ? card(`<div class="ac-bar"><div style="flex: 1 1 240px"><h2 class="ac-h3">Lessons that need someone</h2><p class="up-p mt-1">Free to help? Offer, and the admin will confirm.</p></div>${gradeFilter('helpGrade', myWork.grade, 'All grades', 'myWork.grade = this.value; renderMyWork()')}</div><div>${help.map(n => { const o = offered(n); return `<div class="td-row"><div class="td-t" style="flex-basis: 150px"><b>${esc(lessonName(n))}</b><span>${weekSpan(n.from, n.to)} · ${esc(n.why)}</span></div>${o ? `<button type="button" class="up-btn up-line" style="background: #E3EFE7; color: #1F5E38" data-action="mine-unoffer" data-key="${esc(o.id)}" aria-label="Offered. Take back the offer"><i class="ph ph-check text-xl" aria-hidden="true"></i>Offered</button>` : `<button type="button" class="up-btn up-line" data-action="mine-offer" data-key="${esc(n.key)}"${myWork.busy ? ' disabled' : ''}>I can help</button>`}</div>`; }).join('') || '<p class="up-p py-2">Nothing here needs someone right now.</p>'}</div>${more > 0 ? `<p class="text-[15px] text-slate-600">And ${fmtN(more)} more. Choose a grade to see them.</p>` : ''}`) : '');
+    }
+    async function myWorkAction(a, el) {
+        const key = el.dataset.key, d = myWork.data;
+        if (a === 'mine-retry') { myWork.error = false; renderMyWork(); loadMyWork(); return; }
+        const t = d && d.mine.find(x => x.id === key);
+        if (a === 'mine-upload') { const n = t && workProgress(t).next; if (!n) return; const ks = Object.keys(GRADES_BY_KS).find(k => GRADES_BY_KS[k].includes(t.gradeLevel)); openUploadFor({ subject: t.subject, schoolLevel: Number(ks) <= 2 ? 'Elementary' : 'Secondary', keyStage: ks, gradeLevel: t.gradeLevel, learners: t.learners, term: t.term, week: n.week, type: n.type }); return; }
+        if (myWork.busy || !d) return;
+        let payload = { action: 'answerAssignment', id: key, answer: a === 'mine-yes' ? 'yes' : 'no' }, said = a === 'mine-yes' ? 'Thank you! It’s in your list now.' : 'Okay. The admin will find someone else.';
+        if (a === 'mine-no' && !await confirmDialog({ title: 'You can’t do this lesson?', message: `${lessonName(t)} goes back to the admin, who will find someone else.`, confirmText: 'I can’t do it', cancelText: 'Keep it' })) return;
+        if (a === 'mine-offer') { const n = missingLessons(d.taken, readySlot()).find(x => x.key === key); if (!n) return; payload = { action: 'offerLesson', gradeLevel: n.gradeLevel, learners: n.learners, subject: n.subject, term: n.term, from: n.from, to: n.to }; said = 'Thank you! The admin will see your offer.'; }
+        if (a === 'mine-unoffer') { payload = { action: 'withdrawOffer', id: key }; said = 'Offer taken back.'; }
+        myWork.busy = true; renderMyWork();
+        try {
+            const result = await api(Object.assign({ token: authToken }, payload));
+            myWork.busy = false;
+            if (handleSessionExpired(result)) return;
+            showToast(result.status === 'success' ? said : result.message || 'That didn’t work. Please try again.', result.status === 'success' ? 'success' : 'error');
+        } catch (e) { myWork.busy = false; showToast('No internet. Nothing was changed.', 'error'); }
+        await loadMyWork();
+    }
+
     // ---------------------------------------------------------------
     // ADMIN → COVERAGE: every upload by grade and week, every uploader's chart, and analytics.
     // Works from the library the page already has, as it was at the last check.
@@ -4453,7 +5118,8 @@
             const added = analyticsData.filter(i => !before.has(i.id)).length, gone = old.filter(i => !now.has(i.id)).length;
             ac.news = [added ? count(added, 'new file') : '', gone ? count(gone, 'file') + ' removed' : ''].filter(Boolean).join(', ') || 'no changes';
         }
-        ac.files = analyticsData; ac.at = Date.now(); ac.retry = 0; ac.model = null;
+        ac.files = analyticsData; ac.at = Date.now(); ac.retry = 0; ac.model = null; ac.history = null;
+        if (ac.view === 'stats') loadDownloadHistory();
         showCheckStatus(); renderAdminCoverage();
     }
     function openAdminCoverage() {
@@ -4581,12 +5247,28 @@
             done.textContent = ok ? 'Copied. Paste it in your chat' : 'This browser did not allow copying';
         }
     }
+    async function loadDownloadHistory() {
+        ac.history = { loading: true };
+        try { const result = await adminApi({ action: 'getDownloadHistory' }); ac.history = result.status === 'success' ? result.data : { error: true }; } catch (e) { ac.history = { error: true }; }
+        if (ac.view === 'stats') renderAdminCoverage();
+    }
+    function weekBars(list, unit) {
+        const top = Math.max(1, ...list.map(x => x.n));
+        return `<div class="ac-cols" role="list">${list.map(x => `<div role="listitem" title="Week of ${esc(shortDate(x.d))}: ${count(x.n, unit)}"><div class="plot">${fmtN(x.n)}<span style="height: calc((100% - 26px) * ${(x.n / top).toFixed(4)})"></span></div><div class="d">${esc(shortDate(x.d))}</div></div>`).join('')}</div>`;
+    }
+    function acHistory() {
+        const h = ac.history;
+        if (!h || h.loading) return acCard('<h2 class="ac-h3">Downloads each week</h2><p class="up-p">Loading…</p>');
+        if (h.error) return acCard('<h2 class="ac-h3">Downloads each week</h2><p class="up-p">The download history couldn’t be loaded. Press Check now to try again.</p>');
+        const mon = mondayOf(new Date()), weeks = Array.from({ length: 8 }, (_, i) => { const d = addDays(mon, (i - 7) * 7); let n = 0; for (let k = 0; k < 7; k++) n += h.days[dayISO(addDays(d, k))] || 0; return { d, n }; }), top = Math.max(1, ...h.schools.map(x => x.count));
+        return `<div class="ac-two a">${acCard(`<div><h2 class="ac-h3">Downloads each week</h2><p class="text-[15px] text-slate-600">All terms. ${h.first ? `${count(h.total, 'download')} saved since ${esc(localDate(h.first).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }))}.` : ''}</p></div>${weeks.some(x => x.n) ? weekBars(weeks, 'download') : '<p class="up-p">No downloads in the last 8 weeks.</p>'}`)}${acCard(`<div><h2 class="ac-h3">Schools that download most</h2><p class="text-[15px] text-slate-600">${count(h.schoolCount, 'school')}, as typed by teachers.</p></div>${h.schools.length ? `<div class="flex flex-col gap-3">${h.schools.slice(0, 5).map(x => `<div><div class="flex justify-between gap-3 text-base"><span class="font-semibold min-w-0 break-words">${esc(x.name)}</span><b>${fmtN(x.count)}</b></div><span class="ac-track mt-1" style="height: 8px"><span style="width: ${Math.round(x.count / top * 100)}%"></span></span></div>`).join('')}</div>` : '<p class="up-p">No school names yet.</p>'}`)}</div>`;
+    }
     function acStats(m) {
         const active = m.people.filter(p => p.files.length), gaps = active.reduce((a, p) => a + p.gaps, 0), dl = m.list.reduce((a, i) => a + (Number(i.downloads) || 0), 0), total = m.list.length;
         const stat = (l, n) => `<div class="glass rounded-[20px] px-4 py-3"><p class="text-[15px] font-semibold text-slate-600">${l}</p><p class="font-display font-extrabold" style="font-size: ${narrowScreen.matches ? 26 : 34}px; line-height: 1.2">${n}</p></div>`;
-        const mon = mondayOf(new Date()), weeks = Array.from({ length: 8 }, (_, i) => addDays(mon, (i - 7) * 7)).map((d, i) => { const a = d.getTime(), b = addDays(d, 7).getTime(); return { d, n: m.list.filter(f => f._time >= a && f._time < b).length }; }), top = Math.max(1, ...weeks.map(x => x.n));
+        const mon = mondayOf(new Date()), weeks = Array.from({ length: 8 }, (_, i) => addDays(mon, (i - 7) * 7)).map((d, i) => { const a = d.getTime(), b = addDays(d, 7).getTime(); return { d, n: m.list.filter(f => f._time >= a && f._time < b).length }; });
         const bars = weeks.some(x => x.n)
-            ? `<div class="ac-cols" role="list" aria-label="Files uploaded each week">${weeks.map(x => `<div role="listitem" title="Week of ${esc(shortDate(x.d))}: ${count(x.n, 'file')}"><div class="plot">${fmtN(x.n)}<span style="height: calc((100% - 26px) * ${(x.n / top).toFixed(4)})"></span></div><div class="d">${esc(shortDate(x.d))}</div></div>`).join('')}</div>`
+            ? weekBars(weeks, 'file')
             : `<p class="up-p">No Term ${m.term} files were uploaded in the last 8 weeks.</p>`;
         const types = COVER_TYPES.concat([['BOW', 'Budget of work']]).map(([t, n]) => ({ t, n, c: m.list.filter(i => roleKey(i) === t).length })).filter(x => x.c || x.t !== 'BOW'), pct = (c) => total ? c / total * 100 : 0;
         const type = `<div aria-hidden="true" style="display: flex; gap: 2px; height: 20px; border-radius: 7px; overflow: hidden">${types.map(x => `<div style="width: ${pct(x.c).toFixed(1)}%; background: ${AC_COLORS[x.t]}"></div>`).join('')}</div><div class="flex flex-col gap-2">${types.map(x => `<div class="flex items-center gap-2.5 text-base"><span aria-hidden="true" style="width: 14px; height: 14px; border-radius: 4px; background: ${AC_COLORS[x.t]}"></span><span class="flex-1 font-semibold">${x.n}</span><b>${fmtN(x.c)}</b><span class="text-slate-600 text-right" style="width: 44px">${x.c && pct(x.c) < 1 ? '&lt;1' : Math.round(pct(x.c))}%</span></div>`).join('')}</div>`;
@@ -4595,6 +5277,7 @@
         const none = m.grades.map(x => ({ g: x.g, list: x.list.filter(y => !y.n).map(y => prettyCaps(y.name)) })).filter(x => x.list.length);
         return `<div class="ac-stats">${stat('Files', fmtN(total))}${stat('Downloads', fmtN(dl))}${stat('Uploaders active', `${active.length} of ${m.people.length}`)}${stat('Gaps to fill', fmtN(gaps))}</div>
             <div class="ac-two a">${acCard(`<h2 class="ac-h3">Files uploaded each week</h2>${bars}`)}${acCard(`<h2 class="ac-h3">Files by type</h2>${type}`)}</div>
+            ${acHistory()}
             <div class="ac-two">${acCard(`<h2 class="ac-h3">Most downloaded lessons so far</h2>${rank([...lessonsBy.values()], 'No downloads yet this term.')}`)}${acCard(`<h2 class="ac-h3">Subjects with the most gaps</h2>${rank(active.flatMap(p => p.sets.map(x => ({ name: `${x.label.replace(' · ', ' ')} (${p.name})`, n: x.gaps.length }))), 'No gaps this term.')}`)}</div>
             ${none.length ? acCard(`<h2 class="ac-h3">No uploads yet in Term ${m.term}</h2><div class="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-2 text-base">${none.map(x => `<div><b>${esc(gradeText(x.g).replace('Kindergarten', 'Kinder'))}</b>: ${esc(x.list.join(', '))}</div>`).join('')}</div>`) : ''}`;
     }
@@ -4607,19 +5290,33 @@
         downloadCsv(`GIYA coverage Term ${m.term}.csv`, rows);
     }
     narrowScreen.addEventListener && narrowScreen.addEventListener('change', renderAdminCoverage);
+    function renderTermTotals() {
+        const terms = [1, 2, 3].map(t => ({ t, files: 0, dl: 0, kinds: {} }));
+        let all = 0, allDl = 0, noTerm = 0;
+        analyticsData.forEach(i => {
+            const d = Number(i.downloads) || 0, x = terms[i._termNo - 1], k = roleKey(i); all++; allDl += d;
+            if (!x) { noTerm++; return; }
+            x.files++; x.dl += d; x.kinds[k] = (x.kinds[k] || 0) + 1;
+        });
+        const c = getCalendarSlots(), now = c && c.now ? c.now.idx + 1 : 0, next = c && !c.now && c.next ? c.next.idx + 1 : 0;
+        const weekAgo = Date.now() - 7 * 86400000, fresh = analyticsData.filter(i => i._time >= weekAgo).length;
+        const cells = (x) => { const k = x.kinds, a = k.DLL || 0, b = k['Slide deck'] || 0; return [a, b, x.files - a - b].map(n => `<td class="kind">${fmtN(n)}</td>`).join('') + `<td class="big">${fmtN(x.files)}</td><td class="big">${fmtN(x.dl)}</td>`; };
+        const sum = { files: all, dl: allDl, kinds: { DLL: 0, 'Slide deck': 0 } }; analyticsData.forEach(i => { const k = roleKey(i); if (k in sum.kinds) sum.kinds[k]++; });
+        document.getElementById('termTotals').innerHTML = `<div class="flex flex-wrap justify-between items-baseline gap-x-4 pb-2"><h2 class="ac-h3">Resources per term</h2><p class="text-[15px] text-slate-600">${fmtN(fresh)} new this week, ${count(activeTeachersList.length, 'uploader')}</p></div>
+            <table class="tm"><thead><tr><th scope="col">Term</th><th scope="col" class="kind">Lesson logs</th><th scope="col" class="kind">Slides</th><th scope="col" class="kind">Materials</th><th scope="col">Resources</th><th scope="col">Downloads</th></tr></thead>
+            <tbody>${terms.map(x => `<tr><th scope="row">Term ${x.t}${x.t === now ? '<span class="as-pill ok">Now</span>' : x.t === next ? `<span class="as-pill soon">Starts ${esc(shortDate(localDate(SCHOOL_CALENDAR[next - 1].start)))}</span>` : ''}</th>${cells(x)}</tr>`).join('')}</tbody><tfoot><tr><th scope="row">All</th>${cells(sum)}</tr></tfoot></table>`
+            + (noTerm ? `<p class="text-[15px] text-slate-600">${count(noTerm, 'resource')} with no term ${noTerm === 1 ? 'is' : 'are'} counted only in All.</p>` : '');
+    }
     function renderAdminOverview() {
         const weekAgo = Date.now() - 7 * 86400000;
-        document.getElementById('admTotal').textContent = analyticsData.length.toLocaleString();
-        document.getElementById('admDownloads').textContent = analyticsData.reduce((a, i) => a + (Number(i.downloads) || 0), 0).toLocaleString();
-        document.getElementById('admRecent').textContent = analyticsData.filter(i => i._time >= weekAgo).length.toLocaleString();
-        document.getElementById('admTeachers').textContent = activeTeachersList.length.toLocaleString();
+        renderTermTotals();
         updateAdminPendingCount();
     }
     function updateAdminPendingCount() {
         const n = adminPending.length;
         const badge = document.getElementById('admPendingBadge');
         badge.textContent = n; badge.classList.toggle('hidden', !n); badge.classList.toggle('inline-flex', !!n);
-        document.getElementById('admPendingSummary').textContent = n ? `${n} file${n === 1 ? '' : 's'} put straight into Drive ${n === 1 ? 'needs' : 'need'} a check.` : 'Nothing is waiting right now.';
+        renderToday();
     }
 
     // ---------- Requests & feedback inbox (admin only) ----------
@@ -4640,6 +5337,7 @@
         const n = inboxOpenCount('requests') + inboxOpenCount('feedback');
         const badge = document.getElementById('admInboxBadge');
         badge.textContent = n; badge.classList.toggle('hidden', !n); badge.classList.toggle('inline-flex', !!n);
+        renderToday();
     }
     function renderInbox() {
         document.querySelectorAll('.ib-box').forEach(b => {
