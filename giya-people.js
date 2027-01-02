@@ -15,48 +15,142 @@ function sheet(v){const key=v.slice(0,5).join('-');if(cache.has(key))return cach
 const wcc={};function wheel(p){if(wcc[p])return wcc[p];const c=mk(120,60),g=c.getContext('2d');g.drawImage(im.wc,0,0);const d=g.getImageData(0,0,120,60),a=d.data,M=new Map(PAL.src.nilo.PANT.map((h,j)=>[parseInt(h,16),parseInt(PAL.ramp.PANT[p][j],16)]));
   for(let i=0;i<a.length;i+=4){const t=M.get(a[i]<<16|a[i+1]<<8|a[i+2]);if(a[i+3]&&t!==undefined){a[i]=t>>16;a[i+1]=t>>8&255;a[i+2]=t&255}}g.putImageData(d,0,0);return wcc[p]=c}
 
-const face=(cv,v)=>{cv.width=cv.height=26;const g=cv.getContext('2d');g.drawImage(sheet(v),7,0,26,26,0,0,26,26)};
+const dot=(g,c,l)=>{g.fillStyle=c;for(const[x,y,w,h]of l)g.fillRect(x,y,w||1,h||1)};
+// ---- Accessories. A look can have two more numbers: hat and glasses. Drawn over the head, so they follow every pose.
+// Rows are [from,to] in the character's own 40-wide grid; y counts from the top of the head.
+const HATS=['None','Cap','Salakot','Graduation cap','Beanie','Party hat','Headphones','Flower'],SPECS=['None','Round glasses','Sunglasses','Red glasses'],TALL=[0,5,10,7,10,15,3,0];
+const TOPS=[[3,3,3,4,4,4,4,3],[3,3,3,4,4,4,4,3],[3,3,3,4,4,4,4,3],[4,3,2,3,4,3,2,3],[4,4,3,3,4,4,3,3],[4,3,2,3,4,3,2,3],[3,3,3,3,3,3,3,3],[3,3,4,4,3,3,4,4]],VIEW=[0,1,2,0,1,2,0,0],OX=6,OY=18;
+const shade=(h,k)=>{const n=parseInt(h.slice(1),16),f=c=>Math.max(0,Math.min(255,Math.round(k>0?c+(255-c)*k:c*(1+k))));return`rgb(${f(n>>16)},${f(n>>8&255)},${f(n&255)})`};
+function rowsOf(g,y,list,c){list.forEach(([a,b],i)=>{const w=b-a+1;g.fillStyle=c;g.fillRect(a+OX,y+i+OY,w,1);if(w>6){g.fillStyle=shade(c,.3);g.fillRect(a+OX+1,y+i+OY,Math.round(w*.22),1);g.fillStyle=shade(c,-.25);g.fillRect(b+OX-Math.round(w*.24)+1,y+i+OY,Math.round(w*.24),1)}})}
+function edge(g,w,h,c){const d=g.getImageData(0,0,w,h),a=d.data,on=(x,y)=>x>=0&&y>=0&&x<w&&y<h&&a[(y*w+x)*4+3]>0,L=[];for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(!on(x,y)&&(on(x-1,y)||on(x+1,y)||on(x,y-1)||on(x,y+1)))L.push([x,y]);g.fillStyle=c;L.forEach(([x,y])=>g.fillRect(x,y,1,1))}
+const accs={};
+function accessory(kind,n,view,girl){const key=[kind,n,view,girl].join();if(accs[key])return accs[key];const c=mk(54,46),g=c.getContext('2d',{willReadFrequently:true}),R=(y,l,col)=>rowsOf(g,y,l,col),D=(col,l)=>dot(g,col,l.map(([x,y,w,h])=>[x+OX,y+OY,w,h])),DOME=[[15,24],[13,26],[12,27],[11,28],[10,29],[10,29],[10,29],[10,29],[10,29]];
+  if(kind==='h'){
+    if(n===1){R(-3,DOME,'#c8362f');if(view===1)R(4,[[21,36],[20,37],[20,35]],'#8e1f1f');else if(view===0)R(5,[[10,29],[9,30],[11,28]],'#8e1f1f');edge(g,54,46,'#3a0f12');D('#f6cf63',[[18,-4,3,1]]);if(view===0)D('#f6cf63',[[17,0,6,1],[18,1,4,1],[19,2,2,1]]);if(view===2)D('#3a0f12',[[16,3,8,2]])}
+    if(n===2){R(-9,[[19,20],[17,22],[15,24],[13,26],[11,28],[9,30],[7,32],[5,34],[3,36],[2,37],[1,38],[1,38],[3,36]],'#dcae62');D('#a8741a',[[12,-5,16,1],[6,-2,28,1],[1,2,38,1]]);D('#b98a3c',[[16,-3,1,5],[23,-3,1,5],[10,-1,1,3],[29,-1,1,3]]);edge(g,54,46,'#4a2e12');D('#b72929',[[19,-10,2,2]])}
+    if(n===3){R(0,[[11,28],[10,29],[10,29],[10,29],[10,29],[10,29]],'#2b3350');R(-6,[[17,22],[11,28],[5,34],[2,37],[7,32],[13,26]],'#3d4870');edge(g,54,46,'#12162a');D('#f0b93a',[[19,-4,2,1],[21,-3,6,1],[27,-2,6,1],[33,-1,1,7],[32,5,3,4]])}
+    if(n===4){R(-3,DOME,'#2f6fb0');R(3,[[9,30],[9,30],[9,30],[9,30],[9,30]],'#e9eef5');for(let x=10;x<30;x+=3)D('#b9c7d8',[[x,3,1,5]]);R(-9,[[18,21],[17,22],[16,23],[16,23],[17,22],[18,21]],'#e9eef5');edge(g,54,46,'#14263c')}
+    if(n===5){const L=[];for(let i=0;i<16;i++){const q=Math.round(i*.56);L.push([19-q,20+q])}R(-13,L,'#e9ae2e');L.forEach(([a,b],i)=>{if(i%5>2)dot(g,i%10>5?'#2f7a4d':'#b72929',[[a+OX,i-13+OY,b-a+1,1]])});edge(g,54,46,'#4a2a10');R(-16,[[18,21],[17,22],[17,22],[18,21]],'#d6486a')}
+    if(n===6){const K='#2b2f3d',C='#c8362f';if(view===1){D(K,[[17,-2,6,2],[18,0,4,9]]);R(8,[[16,23],[15,24],[15,24],[15,24],[15,24],[15,24],[16,23]],C)}else{D(K,[[13,-2,14,2],[11,-1,3,2],[26,-1,3,2],[9,1,3,8],[28,1,3,8]]);R(8,[[7,10],[6,11],[6,11],[6,11],[6,11],[7,10]],C);R(8,[[29,32],[28,33],[28,33],[28,33],[28,33],[29,32]],C)}edge(g,54,46,'#14161f')}
+    if(n===7){const x=view===0?24:view===1?13:10,y=2;D('#fff6ea',[[x+2,y,3,3],[x,y+2,3,3],[x+4,y+2,3,3],[x+1,y+5,2,2],[x+4,y+5,2,2],[x+2,y+2,3,4]]);D('#e9ae2e',[[x+3,y+3,1,2]]);D('#2f7a4d',[[x-1,y+6,2,1],[x+6,y+6,2,1]]);edge(g,54,46,'#6a3b46')}}
+  else if(view!==2){const col=['','#8a5a12','#14161f','#c8362f'][n],fill=n===2;
+    if(view===1){D(col,[[19,11,5,1]]);if(fill)D(col,[[24,10,5,5]]);else D(col,n===1?[[25,10,3,1],[25,14,3,1],[24,11,1,3],[28,11,1,3]]:[[24,10,5,1],[24,14,5,1],[24,11,1,3],[28,11,1,3]]);if(fill)D('#5f6b8a',[[25,11,2,1]])}
+    else{const a=girl?15:14,b=girl?22:21;[a,b].forEach(x=>{if(fill){D(col,[[x-1,10,7,4],[x,14,5,1]]);D('#5f6b8a',[[x,11,2,1],[x,12,1,1]])}else D(col,n===1?[[x,9,5,1],[x,15,5,1],[x-1,10,1,5],[x+5,10,1,5]]:[[x-1,9,7,1],[x-1,15,7,1],[x-1,10,1,5],[x+5,10,1,5]])});D(col,[[a+5,11,b-a-5,1],[a-3,11,2,1],[b+6,11,2,1]])}}
+  return accs[key]=c}
+function wear(g,v,row,f,x,y){if(!v[6]&&!v[7])return;const t=TOPS[row][f],w=VIEW[row],girl=v[0]>2&&v[0]<7?1:0;
+  if(v[7])g.drawImage(accessory('s',v[7],w,girl),x-OX,y+t-OY);if(v[6])g.drawImage(accessory('h',v[6],w,0),x-OX,y+t-OY)}
+const face=(cv,v)=>{const n=v[6]?36:26,u=v[6]?11:0,l=(40-n)/2;cv.width=cv.height=n;const g=cv.getContext('2d');g.drawImage(sheet(v),l,0,n,n-u,0,u,n,n-u);wear(g,v,0,0,-l,u)};
 function prop(g,n,x,y){const[ax,ay,w,h]=ROOM.atlas[n];g.fillStyle='rgba(40,50,90,.24)';g.fillRect(x+2,y+h-2,w,3);g.drawImage(im.props,ax,ay,w,h,x,y,w,h)}
 // mode: stand, wave, desk (behind a desk), sit (back view, on a chair)
 function person(g,v,x,y,mode,t,left){let r=0,f=0,h=60;x=Math.round(x);if(left){g.save();g.translate(x*2,0);g.scale(-1,1);person(g,v,x,y,mode,t);g.restore();return}
   if(mode==='wave'){r=7;f=Math.floor(t*10)%8}else if(mode==='sit'){r=5;f=Math.floor(t*6)%2?1:3;h=38}else if(mode==='desk'){h=42;f=t%5<3.6?[0,3][Math.floor(t*5)%2]:0}
-  else if(mode==='walk'){r=4;f=Math.floor(t*9)%8}else if(mode==='coffee'){r=6;f=t%5<2.4?Math.min(7,Math.floor(t%5*3.4)):0}
+  else if(mode==='walk'||mode==='up'||mode==='down'){r=mode==='walk'?4:mode==='up'?5:3;f=Math.floor(t*9)%8}else if(mode==='back'){r=2}else if(mode==='coffee'){r=6;f=t%5<2.4?Math.min(7,Math.floor(t%5*3.4)):0}
   if(h===60){g.fillStyle='rgba(40,50,90,.28)';g.fillRect(x-10,y-2,20,4)}
-  if(v[5]&&h===60){g.drawImage(sheet(v),f*40,r*60,40,39,x-20,y-49,40,39);g.drawImage(wheel(v[4]),0,0,40,60,x-20,y-57,40,60)}else g.drawImage(sheet(v),f*40,r*60,40,h,x-20,y-57,40,h)}
-function solo(cv,v,mode,t){cv.width=44;cv.height=62;const g=cv.getContext('2d');person(g,v,22,58,mode,t)}
+  if(v[5]&&h===60){g.drawImage(sheet(v),f*40,r*60,40,39,x-20,y-49,40,39);g.drawImage(wheel(v[4]),0,0,40,60,x-20,y-57,40,60)}else g.drawImage(sheet(v),f*40,r*60,40,h,x-20,y-57,40,h);
+  wear(g,v,r,f,x-20,y-(v[5]&&h===60?49:57))}
+// ---- Tickle: startled hop, squirming laugh (a feather does it), catching breath, then a wave
+const pad=document.createElement('canvas');pad.width=52;pad.height=80;const pg=pad.getContext('2d',{willReadFrequently:true});
+const LETTER={h:['101','111','101'],a:['010','101','111']};
+function eyes(v){const girl=v[0]>2&&v[0]<7,low=v[5]?8:0;for(const k of[0,1,-1,2,-2,3]){const q=pg.getImageData((girl?17:16)+6,34+low+k,1,1).data;if(q[0]>240&&q[1]>240&&q[2]>240){const d=low+k,c=pg.getImageData(26,35+d,1,1).data;return{girl,d,skin:`rgb(${c[0]},${c[1]},${c[2]})`,L:girl?16:15,R:girl?23:22,top:girl?13:14}}}return null}
+function laughFace(v,wide){const e=eyes(v);if(!e)return;const{girl,d,skin,L,R,top}=e;pg.setTransform(1,0,0,1,6,20);
+  dot(pg,skin,girl?[[16,top+d,3,4],[22,top+d,4,4]]:[[16,top+d,2,3],[22,top+d,2,3]]);
+  dot(pg,'#1e1626',[[L,15+d],[L+1,14+d],[L+2,15+d],[R,15+d],[R+1,14+d],[R+2,15+d]]);
+  const m=girl?18:17,w=girl?5:6,h=wide?4:3;dot(pg,'#5c1526',[[m,19+d,w,h]]);dot(pg,'#fff',[[m+1,19+d,w-2,1]]);dot(pg,'#e8707a',[[m+1,18+h+d,w-2,1]]);
+  dot(pg,'#f0707a',girl?[[15,18+d,2,1],[24,18+d,2,1]]:[[13,18+d,2,1],[24,18+d,2,1]]);pg.setTransform(1,0,0,1,0,0)}
+function crossFace(v){const e=eyes(v);if(!e)return;const{girl,d,skin,L,R,top}=e,m=girl?18:17,w=girl?5:6,y=top+d;pg.setTransform(1,0,0,1,6,20);
+  dot(pg,skin,[[L,y,4,1],[R-1,y,4,1],[L+1,y-1,2,1],[R,y-1,2,1]]);dot(pg,'#1e1626',[[L-1,y-2,2,1],[L,y-1,2,1],[L+1,y,2,1],[R+2,y-2,2,1],[R+1,y-1,2,1],[R,y,2,1]]);
+  dot(pg,skin,[[m-1,19+d,w+2,2]]);dot(pg,'#5c1526',[[m,19+d,w,1],[m-1,20+d,1,1],[m+w,20+d,1,1]]);dot(pg,'#e2574f',[[L-1,18+d,2,1],[R+2,18+d,2,1]]);pg.setTransform(1,0,0,1,0,0)}
+function dizzyFace(v){const e=eyes(v);if(!e)return;const{girl,d,skin,top}=e,a=girl?16:15,b=girl?22:21,y=top+d;pg.setTransform(1,0,0,1,6,20);dot(pg,skin,[[a,y-1,4,5],[b,y-1,4,5]]);[a,b].forEach(x=>dot(pg,'#1e1626',[[x,y-1],[x+2,y-1],[x+1,y],[x,y+1],[x+2,y+1]]));dot(pg,'#5c1526',[[girl?19:18,19+d,4,3]]);pg.setTransform(1,0,0,1,0,0)}
+// draws one pose on the pad: 0 usual face, 1 laughing, 2 laughing wide; hats and glasses go on last
+function pose(v,mode,t,laugh){pg.clearRect(0,0,52,80);const bare=v.slice(0,6);person(pg,bare,26,77,mode,t);if(laugh===3)dizzyFace(v);else if(laugh===4)crossFace(v);else if(laugh)laughFace(v,laugh===2);const f=Math.floor(t*9)%8;wear(pg,v,mode==='down'?3:0,mode==='down'?(v[5]?f-f%2:f):0,6,20+(v[5]?8:0))}
+// an open hand with wiggling fingers; u = size of one dot
+function hand(g,x,y,t,u,flip){const H=[6,7,7,5],P=(c,l)=>dot(g,c,l.map(([a,b,w,h])=>[x+(flip?-(a+w):a)*u,y+b*u,w*u,h*u])),w=i=>Math.round(Math.sin(t*22+i*1.9)*1.6);
+  P('#3a2420',[[-1,6,13,8],[1,13,9,2],[-4,7,4,5],...H.map((h,i)=>[i*3-1,6-h-w(i),4,h+w(i)+1])]);P('#fff3ea',[[0,7,11,6],[2,13,7,1],[-3,8,4,3],...H.map((h,i)=>[i*3,7-h-w(i),2,h+w(i)])]);P('#e8c6b4',[[0,12,11,1],[3,9,1,2],[6,9,1,2]])}
+function heart(g,x,y){dot(g,'#b72929',[[x,y,2,1],[x+3,y,2,1],[x,y+1,5,1],[x+1,y+2,3,1],[x+2,y+3,1,1]])}
+// p = seconds since the start, laugh = when the laughing stops
+function tickle(g,v,x,y,p,laugh,mouse){x=Math.round(x);const chair=!!v[5];g.imageSmoothingEnabled=false;
+  if(still){pose(v,'stand',0,1);g.drawImage(pad,x-26,y-77);return}
+  const after=p-laugh;
+  if(after>.75){person(g,v,x,y,'wave',p);const q=after-.75;if(q<1.1)heart(g,x+11+Math.round(Math.sin(q*6)*2),y-50-Math.round(q*14));return}
+  const shock=p<.18,tired=after>0,sway=shock?0:tired?1:3.4,side=Math.floor(p/.55)%2?1:-1;
+  pose(v,shock||tired?'stand':'down',p*1.9,shock?0:Math.floor(p*9)%2===0&&!tired?2:1);
+  const hop=shock?Math.sin(p/.18*Math.PI/2)*8:tired?0:Math.abs(Math.sin(p*15))*(chair?2:5),
+    sy=shock?1.1:tired?.93+Math.sin(after*17)*.035:1+Math.sin(p*30)*.06,sx=2-sy,base=y-Math.round(hop);
+  for(let j=-20;j<60;j++){const k=1-j/58,dx=Math.round(sway*k*Math.sin(p*(tired?9:23)+j*.07)+(tired?0:side*-2*k));const dy=base-Math.round((57-j)*sy);g.drawImage(pad,0,j+20,52,1,Math.round(x-26*sx)+dx,dy,Math.round(52*sx),Math.ceil(sy)+(sy>1?1:0))}
+  if(shock){dot(g,'#b72929',[[x+14,y-54,2,6],[x+14,y-46,2,2]]);return}
+  if(!tired){if(!mouse)hand(g,x+side*17,y-26-Math.round(hop),p,1,side>0);
+    for(let i=0;i<4;i++){const q=(p*1.5+i*.5)%2;if(q>1.1||p<.25)continue;const s=i%2?1:-1,hx=Math.round(x+s*(17+q*6)-3),hy=Math.round(y-44-q*15);'ha'.split('').forEach((c,n)=>LETTER[c].forEach((row,ry)=>[...row].forEach((b,rx)=>{if(b==='1')dot(g,i%3?'#8e1f1f':'#c98a10',[[hx+n*4+rx,hy+ry]])})))}}
+  else dot(g,'#8fc3ea',[[x+12,y-46+Math.round(after*9),2,3],[x+12,y-47+Math.round(after*9),1,1]])}
+const FELL=2.5,SULK=8.5;
+function cross(g,v,x,y,p,dir){x=Math.round(x);g.imageSmoothingEnabled=false;
+  if(p<FELL){let a=p<.32?(p/.32)**2:p<.5?1-Math.sin((p-.32)/.18*Math.PI)*.14:p<2?1:Math.max(0,1-(p-2)/.5);if(still)a=1;pose(v,'stand',0,p<.32?2:3);
+    g.save();g.translate(x+dir*(a>.5?4:0),y-Math.round(Math.sin(a*Math.PI/2)*15));g.rotate(dir*a*Math.PI/2);g.drawImage(pad,-26,-77);g.restore();
+    if(p>.4&&p<2)for(let i=0;i<3;i++){const q=p*5+i*2.1,sx=Math.round(x+dir*46+Math.cos(q)*11),sy=Math.round(y-37+Math.sin(q)*3);dot(g,'#c98a10',[[sx-1,sy,3,1],[sx,sy-1,1,3]]);dot(g,'#f6cf63',[[sx,sy]])}return}
+  const q=p-FELL;if(q>2.4){person(g,v,x,y,'back',p)}else{pose(v,'stand',0,4);g.drawImage(pad,x-26+(still?0:Math.round(Math.sin(q*16)*(q<.8?1:0))),y-77)}
+  const top=y-58-TALL[v[6]||0]+(v[5]?8:0);dot(g,'#b72929',[[x+12,top+4,2,2],[x+15,top+1,2,2],[x+12,top+1,2,2],[x+15,top+4,2,2]]);
+  if(!still)for(let i=0;i<2;i++){const z=(q*1.1+i*.5)%1;dot(g,'#fff',[[x-14-Math.round(z*7)-i*2,top+12-Math.round(z*9),3,2],[x-13-Math.round(z*7)-i*2,top+11-Math.round(z*9),2,1]])}}
+function solo(cv,v,mode,t){cv.width=52;cv.height=78;const g=cv.getContext('2d');person(g,v,26,74,mode,t)}
 const LAP=['lap0','lap1','lap2','lap3'];
+// People in a room: each has a seat, and now and then gets up, does something else and comes back.
+// A place is [mode, route from the aisle to it]; a room's aisle links all its places.
+const way=(m,...r)=>({m,r});
+const BIG=[58,156,254].flatMap((x,c)=>c===1?[way('sit',[308,198],[x,198],[x,176]),way('sit',[308,290],[x,290],[x,268])]:[way('desk',[308,108],[x,108],[x,153]),way('desk',[308,198],[x,198],[x,245])]).concat([way('coffee',[308,136],[322,136],[322,126]),way('back',[308,136],[452,136],[452,122]),way('wave',[308,226],[378,226]),way('back',[308,116],[280,116]),way('coffee',[308,136],[388,136],[388,124]),way('wave',[308,290],[336,288]),way('back',[308,108],[26,108],[26,106]),way('wave',[308,290],[378,290]),way('wave',[308,290],[428,286]),way('coffee',[308,198],[206,198]),way('wave',[308,290],[206,290]),way('coffee',[308,192],[348,192]),way('wave',[308,290],[106,290])]);
+const SMALL=[way('desk',[150,92],[104,92]),way('desk',[150,92],[196,92]),way('coffee',[150,108],[66,108]),way('wave',[150,108],[234,108]),way('coffee',[150,108],[150,109]),way('wave',[150,108],[108,109]),way('coffee',[150,108],[192,109])];
+const crowds={},endOf=p=>p.r[p.r.length-1],some=(a,b)=>a+Math.random()*(b-a);
+function crowd(key,places,n,homes){let C=crowds[key];const now=performance.now()/1000;
+  if(!C||C.list.length!==n){C=crowds[key]={last:now,list:Array.from({length:n},(_,i)=>{const p=places[i],[x,y]=endOf(p);return{x,y,at:p,home:i<homes?p:null,path:[],mode:p.m,wait:some(1.5,4)+i*2.5,left:false}})}}
+  const dt=Math.min(.5,now-C.last);C.last=now;if(still)return C.list;
+  for(const a of C.list){
+    if(a.act){if(now<a.act.until){a.mode=a.act.mode;continue}a.act=null;a.mode=a.at.m}
+    if(a.path.length){let go=42*dt;while(go>0&&a.path.length){const[x,y]=a.path[0],dx=x-a.x,dy=y-a.y,d=Math.hypot(dx,dy);if(d<=go){a.x=x;a.y=y;go-=d;a.path.shift()}else{a.x+=dx/d*go;a.y+=dy/d*go;go=0;a.mode=Math.abs(dx)>=Math.abs(dy)?'walk':dy<0?'up':'down';a.left=a.mode==='walk'&&dx<0}}
+      if(!a.path.length){a.mode=a.at.m;a.left=false;a.wait=a.at===a.home?some(7,15):a.at.m==='wave'?some(2.5,4):some(5,8)}continue}
+    if((a.wait-=dt)>0)continue;
+    const free=places.filter(p=>p!==a.at&&!C.list.some(b=>b.at===p||b.home===p)),to=a.home&&a.at!==a.home?a.home:free[Math.floor(Math.random()*free.length)];
+    if(!to){a.wait=some(4,8);continue}
+    a.path=a.at.r.slice(0,-1).reverse().concat(to.r).map(p=>p.slice());a.at=to}
+  return C.list}
+const react=(key,i,mode,s)=>{const C=crowds[key],a=C&&C.list[i];if(a)a.act={mode,until:performance.now()/1000+s}};
 // small room, drawn 1:1 from the middle of the picture so the pixels stay sharp
 function mini(cv,k,list,t){cv.width=300;cv.height=112;const g=cv.getContext('2d');g.drawImage(im['room'+k],90,32,300,112,0,0,300,112);
-  const P=[[104,'desk'],[196,'desk'],[66,'stand'],[150,'stand'],[234,'stand']];
-  P.forEach(([x,m],i)=>{if(m!=='desk')return;if(list[i])person(g,list[i],x,92,'desk',t+i);prop(g,LAP[k],x-38,52)});
-  P.forEach(([x,m],i)=>{if(m==='desk'||!list[i])return;person(g,list[i],x,108,(t+i*2.3)%9<1.6?'wave':'stand',t)})}
+  const A=crowd('s'+k,SMALL,Math.min(list.length,5),2),put=(a,i)=>person(g,list[i],a.x,Math.round(a.y),a.mode,t+i,a.left);
+  A.forEach((a,i)=>{if(a.y<100)put(a,i)});prop(g,LAP[k],66,52);prop(g,LAP[k],158,52);A.map((a,i)=>[a,i]).filter(q=>q[0].y>=100).sort((p,q)=>p[0].y-q[0].y).forEach(q=>put(...q))}
 const SPOTS=[[58,153,'desk'],[254,153,'desk'],[58,245,'desk'],[254,245,'desk'],[156,176,'sit'],[156,268,'sit'],[318,160,'stand'],[378,160,'stand'],[318,226,'stand'],[378,226,'stand'],[318,288,'stand'],[378,288,'stand'],[428,288,'stand'],[306,112,'stand'],[402,112,'stand']];
 function room(cv,k,list,t){cv.width=960;cv.height=592;const g=cv.getContext('2d');g.imageSmoothingEnabled=false;g.setTransform(2,0,0,2,0,0);g.drawImage(im['room'+k],0,0);
-  const L=RO[k].place.map(([n,x,y])=>({b:y+RO[k].atlas[n][3],n,x,y}));list.slice(0,15).forEach((v,i)=>{const[x,y,m]=SPOTS[i];L.push({b:y,v,x,y,m,i})});
-  L.sort((a,b)=>a.b-b.b).forEach(o=>o.n?prop(g,o.n,o.x,o.y):person(g,o.v,o.x,o.y,o.m==='stand'&&(t+o.i*1.7)%11<1.6?'wave':o.m,t+o.i))}
+  const A=crowd('b'+k,BIG,Math.min(list.length,15),6),L=RO[k].place.map(([n,x,y])=>({b:y+RO[k].atlas[n][3],n,x,y})).concat(A.map((a,i)=>({b:a.y,a,i})));
+  L.sort((a,b)=>a.b-b.b).forEach(o=>o.n?prop(g,o.n,o.x,o.y):person(g,list[o.i],o.a.x,Math.round(o.a.y),o.a.mode,t+o.i,o.a.left));
+  const tags=cv.parentNode?cv.parentNode.querySelectorAll('span'):[];A.forEach((a,i)=>{if(tags[i]){tags[i].style.left=a.x/4.8+'%';tags[i].style.top=(a.y-59-TALL[(list[i]||[])[6]||0])/2.96+'%'}})}
 // ---- The strip where one character lives. scenes: idle (walks, drinks coffee), look (goes to a spot and speaks), party
 const FLAG=['#b72929','#e9ae2e','#5b7ba6','#2f7a4d'],secs=()=>performance.now()/1000;
 function lane(box){
-  let on=false,key='',sc='',o={},x=40,W=0,cw=0,plan=[],until=0,mode='stand',left=false,t0=0,last=0,bits=[],c,b,wrap;
-  const build=()=>{box.innerHTML='<div class="ln"><canvas height="62" aria-hidden="true"></canvas><div class="b" role="status" hidden></div></div>';wrap=box.firstChild;c=wrap.firstChild;b=wrap.lastChild;cw=0};
+  let on=false,key='',sc='',o={},x=40,W=0,cw=0,plan=[],until=0,mode='stand',left=false,act=null,tap=null,t0=0,last=0,bits=[],c,b,wrap;
+  const build=()=>{box.innerHTML='<div class="ln"><canvas height="84" aria-hidden="true"></canvas><div class="b" role="status" hidden></div></div>';wrap=box.firstChild;c=wrap.firstChild;b=wrap.lastChild;cw=0;tap=null};
   const untab=()=>{if(o.tab)o.tab.classList.remove('u-look')};
   const walk=(to,dt)=>{const d=to-x;if(still||Math.abs(d)<1.5){x=to;return true}x+=Math.sign(d)*Math.min(Math.abs(d),46*dt);left=d<0;mode='walk';return false};
   const speak=(html,gap)=>{b.hidden=!html;if(!html)return;const r=x>W*.55;b.className='b '+(r?'l':'r')+(o.warn?' warn':'');if(b.dataset.k!==key){b.dataset.k=key;b.innerHTML=html+'<i></i>'}
     const w=(r?x:W-x)-gap-4;b.style[r?'left':'right']='auto';b.style[r?'right':'left']=((r?W-x:x)+gap)+'px';b.style.maxWidth=w+'px';const h=Math.max(62,b.offsetHeight)+'px';if(wrap.style.minHeight!==h)wrap.style.minHeight=h};
+  const seat=()=>{if(!o.onTap)return;if(!tap){tap=document.createElement('button');tap.type='button';tap.className='tap';tap.setAttribute('aria-label','Your character. Tap to play');tap.onclick=()=>o.onTap();wrap.append(tap)}tap.style.left=(x-24)+'px'};
   function draw(){const t=secs(),dt=Math.min(.2,t-last),e=t-t0;last=t;
     if(c.clientWidth!==cw){cw=c.clientWidth;if(!cw)return;W=c.width=cw}
-    if(!cw)return;const g=c.getContext('2d'),T=still?0:t,y=58;g.clearRect(0,0,W,62);
+    if(!cw)return;const g=c.getContext('2d'),T=still?0:t,y=58;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,84);g.translate(0,22);
     if(sc==='idle'){const E=Math.min(W,350),desk=E-82,cool=Math.round(E*.52);if(x>E)x=E*.3;
       if(!plan.length)plan=[[cool-20,'coffee',5],[E*.18,'wave',1.8],[desk+38,'desk',5],[E*.33,'stand',1.5]];
-      const[to,m,d]=plan[0];if(until){if(t>until&&!still){until=0;plan.shift()}else mode=m}else if(walk(to,dt)){until=t+d;mode=m;left=false}
-      prop(g,'cooler',cool,0);prop(g,'plant',desk-44,-1);if(mode==='desk')person(g,o.v,x,47,'desk',T);prop(g,'lap1',desk,2);if(mode!=='desk')person(g,o.v,x,y,mode,T,left);speak('');wrap.style.minHeight=''}
+      const[to,m,d]=plan[0];if(act&&t<act.until){}else if(until){if(t>until&&!still){until=0;plan.shift()}else mode=m}else if(walk(to,dt)){until=t+d;mode=m;left=false}
+      if(act&&t>=act.until)act=null;
+      if(act){prop(g,'cooler',cool,0);prop(g,'plant',desk-44,-1);prop(g,'lap1',desk,2);if(until)until+=dt;
+const ap=t-act.t0;if(act.mode==='tickle')tickle(g,o.v,x,y,ap,act.laugh,o.mouse&&o.mouse());else if(act.mode==='cross')cross(g,o.v,x,y,ap,act.dir);else person(g,o.v,x,y,act.mode,act.mode==='coffee'?ap:T);
+        const k0=key;const mad=act.mode==='cross',down=mad&&ap<FELL,N=o.lines||{},say=!mad?act.text:down?N.fell:act.hmp>t?N.hmp:N.mad;key=k0+act.id+(mad?(down?'a':act.hmp>t?'h':'b'):'');speak(say,down&&act.dir>0?76:act.mode==='tickle'?38:26);key=k0;seat();return}
+      prop(g,'cooler',cool,0);prop(g,'plant',desk-44,-1);if(mode==='desk')person(g,o.v,x,47,'desk',T);prop(g,'lap1',desk,2);if(mode!=='desk')person(g,o.v,x,y,mode,T,left);speak('');wrap.style.minHeight='';seat()}
     else if(sc==='look'){let to=22;if(o.tab){const a=o.tab.getBoundingClientRect(),q=c.getBoundingClientRect();to=Math.max(22,Math.min(W-22,a.left+a.width/2-q.left))}
-      const there=walk(to,dt);if(there){mode=o.tab&&!still&&e%6<1.5?'wave':'stand';left=false}person(g,o.v,x,y,mode,T,left);speak(there?o.text:'',24);if(o.tab)o.tab.classList.toggle('u-look',there)}
+      const there=walk(to,dt);if(there){mode=o.pose?o.pose:o.tab&&!still&&e%6<1.5?'wave':'stand';left=false}person(g,o.v,x,y,mode,T,left);speak(there?o.text:'',24);if(o.tab)o.tab.classList.toggle('u-look',there)}
     else{x=60;const E=Math.min(W,420);for(let i=0;i*18<E;i++){g.fillStyle='#8a5a36';g.fillRect(i*18,2,18,1);g.fillStyle=FLAG[i%4];for(let q=0;q<5;q++)g.fillRect(i*18+4+q,3+q,10-q*2,1)}
       person(g,[5,2,0,0,1,0],x-34,y,'wave',T);person(g,[7,1,0,3,0,0],x+34,y,'wave',T+.4);person(g,o.v,x,y-(still?0:Math.round(Math.abs(Math.sin(e*7))*3)),'wave',T);
       if(!still)bits.forEach(([bx,by,v,k],i)=>{const Y=(by+v*e+140)%90-10;if(Y<0||Y>60)return;g.fillStyle=FLAG[k];g.fillRect(Math.round(bx*E+3*Math.sin(e*4+i)),Math.round(Y),3,2)});speak(o.text,56)}}
-  let timer=0;const run=()=>{clearInterval(timer);timer=setInterval(()=>{if(!document.hidden&&box.offsetParent)draw()},still?500:80)};
-  return{show(k,scene,opt){if(on&&k===key&&box.contains(c)){o.v=opt.v;return}const fresh=!on||!box.contains(c);untab();if(fresh){build();x=scene==='idle'?40:-10}if(scene==='look'&&!opt.tab&&x>70)x=-10;on=true;key=k;sc=scene;o=opt;plan=[];until=0;t0=last=secs();if(scene==='party')bits=Array.from({length:45},()=>[Math.random(),-Math.random()*70,26+Math.random()*26,Math.random()*4|0]);b.hidden=true;wrap.style.minHeight='';run();draw()},
+  let timer=0;const run=()=>{clearInterval(timer);timer=setInterval(()=>{if(!document.hidden&&box.offsetParent)draw()},still?500:50)};
+  return{show(k,scene,opt){if(on&&k===key&&box.contains(c)){o.v=opt.v;return}const fresh=!on||!box.contains(c);untab();act=null;if(tap)tap.hidden=scene!=='idle';if(fresh){build();x=scene==='idle'?40:-10}if(scene==='look'&&!opt.tab&&x>70)x=-10;on=true;key=k;sc=scene;o=opt;plan=[];until=0;t0=last=secs();if(scene==='party')bits=Array.from({length:45},()=>[Math.random(),-Math.random()*70,26+Math.random()*26,Math.random()*4|0]);b.hidden=true;wrap.style.minHeight='';run();draw()},
+    play(mode,text,s){if(sc!=='idle')return;const t=secs(),N=o.lines||{};
+      if(act&&act.mode==='cross'){if(t-act.t0<FELL)return;if(mode!=='coffee'){act.hmp=t+1.4;return}text=N.peace}
+      if(mode==='tickle'&&act&&act.mode==='tickle'&&t<act.until&&++act.n>=7){const chair=o.v[5];act={mode:'cross',id:'#'+t,t0:chair?t-FELL:t,until:t+SULK-(chair?FELL:0),dir:x>66?-1:1,hmp:0};draw();return}
+      if(mode==='tickle'&&act&&act.mode==='tickle'&&t-act.t0<act.laugh){act.laugh=Math.min(t-act.t0+1.6,7);act.until=act.t0+act.laugh+2.2;return}act={mode,text,id:'#'+t,t0:t,n:(act&&act.mode==='tickle'?act.n:1),laugh:1.9,until:t+(mode==='tickle'?4.1:s||3.5)};draw()},
     hide(){clearInterval(timer);untab();on=false;key='';o={}},get on(){return on}}}
-window.GiyaPeople={lane,person,prop,ready:Promise.all(Object.values(im).map(i=>i.decode())),face,solo,mini,room,SPOTS,still,opt:PAL.opt};
+window.GiyaPeople={hand,HATS,SPECS,tickle,react,lane,person,prop,ready:Promise.all(Object.values(im).map(i=>i.decode())),face,solo,mini,room,SPOTS,still,opt:PAL.opt};
 })();

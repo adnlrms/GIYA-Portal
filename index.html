@@ -193,11 +193,14 @@
         .rm-list { max-height: 300px; overflow-y: auto; border: 1px solid rgba(90,50,40,.2); border-radius: 16px; background: #fff; } .rm-list label { display: flex; gap: 12px; align-items: flex-start; padding: 11px 14px; cursor: pointer; } .rm-list label + label { border-top: 1px solid rgba(90,50,40,.12); } .rm-list input { width: 22px; height: 22px; margin-top: 1px; flex-shrink: 0; accent-color: #B72929; } .rm-list .off { cursor: default; color: #6B5B53; } .rm-list span { min-width: 0; overflow-wrap: anywhere; } .rm-list small { display: block; font-size: .9375rem; line-height: 1.4; color: #5E4F47; }
         .rm-text { width: 100%; min-height: 96px; padding: 12px 14px; border-radius: 14px; border: 1px solid rgba(90,50,40,.45); background: #fff; font-size: 1rem; line-height: 1.5; color: #221B19; }
         .gl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 20px; } .gl .l { display: flex; justify-content: space-between; gap: 8px; font-size: .9375rem; } .gl .l b { white-space: nowrap; } .gl .ac-track { margin-top: 5px; height: 8px; } .gl input { width: 100%; margin-top: 4px; }
-        .ln { position: relative; display: flex; align-items: center; min-height: 62px; } .ln canvas { display: block; width: 100%; height: 62px; image-rendering: pixelated; } .ln .b { position: absolute; top: 50%; transform: translateY(-50%); background: #fff; border-radius: 16px; padding: 8px 14px; font-size: 1rem; line-height: 1.4; color: #2A1F1D; box-shadow: 0 8px 22px -14px rgba(90,30,20,.5); width: max-content; } .ln .b i { position: absolute; top: calc(50% - 7px); border: 7px solid transparent; } .ln .b.r i { left: -7px; border-left: 0; border-right-color: #fff; } .ln .b.l i { right: -7px; border-right: 0; border-left-color: #fff; }
+        .ln { position: relative; display: flex; align-items: center; min-height: 62px; } .ln canvas { display: block; width: 100%; height: 84px; margin-top: -22px; pointer-events: none; image-rendering: pixelated; } .ln .tap { position: absolute; bottom: 0; width: 48px; height: 62px; border-radius: 12px; -webkit-tap-highlight-color: transparent; } .hasmouse .ln .tap { cursor: none; } #tickleHand { position: fixed; left: 0; top: 0; z-index: 90; pointer-events: none; image-rendering: pixelated; } .ln .b { position: absolute; top: 50%; transform: translateY(-50%); background: #fff; border-radius: 16px; padding: 8px 14px; font-size: 1rem; line-height: 1.4; color: #2A1F1D; box-shadow: 0 8px 22px -14px rgba(90,30,20,.5); width: max-content; } .ln .b i { position: absolute; top: calc(50% - 7px); border: 7px solid transparent; } .ln .b.r i { left: -7px; border-left: 0; border-right-color: #fff; } .ln .b.l i { right: -7px; border-right: 0; border-left-color: #fff; }
         .u-look { outline: 3px solid #E9AE2E; outline-offset: -1px; } @media (max-width: 767px) { .ln .b { font-size: .9375rem; padding: 9px 12px; } }
         .ch-face { image-rendering: pixelated; border-radius: 999px; background: #CBD8E8; width: 100%; height: 100%; display: block; } .ln .b.warn { background: #FBE9C6; } .ln .b.warn.r i { border-right-color: #FBE9C6; } .ln .b.warn.l i { border-left-color: #FBE9C6; } .ln .b .up-btn { min-height: 40px; margin-left: 8px; padding: 0 14px; } .ln .b { overflow-wrap: anywhere; }
-        .ch-pic { width: 66px; height: 93px; flex-shrink: 0; image-rendering: pixelated; } .ch-inv { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 8px 10px 8px 18px; border-radius: 18px; } .ch-inv span { flex: 1 1 200px; }
-        .rooms:fullscreen { display: flex; align-items: center; justify-content: center; background: #2A1F1D; border-radius: 0; } .rooms:fullscreen .in { width: min(100vw, 162vh); } .rooms .in { position: relative; } .rooms em { position: absolute; left: 87%; top: 9%; transform: translate(-50%, -50%); font-style: normal; text-align: center; font-weight: 800; line-height: 1.15; color: #8E1F1F; font-size: clamp(.5rem, 1.9cqw, 1.5rem); }
+        .ch-pic { width: 78px; height: 117px; flex-shrink: 0; image-rendering: pixelated; } .ch-inv { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 8px 10px 8px 18px; border-radius: 18px; } .ch-inv span { flex: 1 1 200px; }
+        .rooms .in > button { position: absolute; width: 9%; height: 20.5%; border-radius: 10px; transform: translate(-50%, -100%); } .rooms span { pointer-events: none; z-index: 1; } .rooms span.on { background: #E9AE2E; z-index: 2; } .rooms span.say { background: #2A1F1D; color: #fff; padding: 4px 10px; z-index: 3; }
+        #playBox.hidden { display: none; }
+        .room-two { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-items: start; } .room-card { background: #fff; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 12px; overflow-wrap: anywhere; } @media (min-width: 1180px) { .room-two { grid-template-columns: minmax(0, 1fr) 262px; } }
+        .rooms:fullscreen { display: flex; align-items: center; justify-content: center; background: #2A1F1D; border-radius: 0; } .rooms:fullscreen .in { width: min(100vw, 162vh); } .rooms .in { position: relative; } .rooms em { position: absolute; left: 87%; top: 9%; transform: translate(-50%, -50%); font-style: normal; text-align: center; font-weight: 800; line-height: 1.15; color: #8E1F1F; font-size: clamp(6px, 1.9cqw, 24px); }
         .fr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .fr button { text-align: left; border-radius: 16px; overflow: hidden; background: #fff; min-width: 0; } .fr .pic { display: flex; justify-content: center; overflow: hidden; height: 112px; background: #cbd8e8; } .fr canvas { flex-shrink: 0; width: 300px; height: 112px; image-rendering: pixelated; } .fr .cap { display: block; padding: 8px 12px 11px; font-size: .9375rem; color: #221B19; }
         .rooms { container-type: inline-size; position: relative; border-radius: 18px; overflow: hidden; } .rooms canvas { display: block; width: 100%; image-rendering: pixelated; } .rooms span { position: absolute; transform: translate(-50%, -100%); background: #fff; color: #221B19; font-size: .8125rem; font-weight: 700; padding: 1px 7px; border-radius: 7px; white-space: nowrap; }
         .mk { display: flex; flex-wrap: wrap; gap: 8px; } .mk button { width: 48px; height: 48px; border-radius: 13px; border: 3px solid #fff; box-shadow: 0 0 0 1px rgba(142,31,31,.3); overflow: hidden; background: #CBD8E8; } .mk button[aria-pressed=true] { box-shadow: 0 0 0 3px #B72929; } .mk canvas { width: 100%; height: 100%; image-rendering: pixelated; display: block; }
@@ -601,6 +604,7 @@
                 </nav>
 
                 <div id="remindBox" class="hidden"></div>
+                <div id="playBox" class="hidden ac-bar"><button type="button" class="up-btn up-line" data-action="play-coffee">Give coffee</button><button type="button" class="up-btn up-line" data-action="play-hi">Say hi</button></div>
                 <div id="uPanel-upload" class="flex flex-wrap gap-4 sm:gap-5 items-start">
                     <section class="glass flex-[999_1_560px] min-w-0 rounded-[26px] p-4 sm:p-7">
                         <form id="uploadForm" class="flex flex-col gap-6">
@@ -1405,7 +1409,7 @@
         try { const h = new URL(u).hostname; return h === 'drive.google.com' || h === 'docs.google.com'; } catch (e) { return false; }
     }
     // The Apps Script version this page needs. Must match API_VERSION in Code.gs.
-    const NEEDED_API = '2027-01-03';
+    const NEEDED_API = '2027-01-04';
     let backendApi = null;   // what the deployed Apps Script reports (null = not known yet)
     let savedApi = null;     // version inside the saved library copy
     const OUTDATED_MSG = 'Apps Script is out of date. In Apps Script: Deploy › Manage deployments › Edit (pencil) › Version: New version › Deploy.';
@@ -2070,6 +2074,10 @@
             case 'ac-view': ac.view = el.dataset.view; renderAdminCoverage(); if (ac.view === 'stats' && !ac.history) loadDownloadHistory(); break;
             case 'today-remind': case 'today-walk': case 'today-goals': case 'today-goalx': case 'today-goalsave': case 'today-close': case 'today-msgx': case 'today-step': case 'today-send1': case 'today-send': case 'today-copy': todayAction(el.dataset.action, el); break;
             case 'mine-seen': seenReminder(); break;
+            case 'mine-cheers': seenCoffee(); break;
+            case 'play-coffee': playWith('coffee'); break;
+            case 'play-hi': playWith('wave'); break;
+            case 'room-who': case 'mate-wave': case 'mate-cup': case 'mate-send': case 'mate-nudge': mateAction(el.dataset.action, el); break;
             case 'ch-make': case 'ch-no': case 'ch-hide': case 'ch-pick': case 'ch-save': charAction(el.dataset.action, el); break;
             case 'room-open': case 'room-step': case 'room-full': case 'note-open': case 'note-done': case 'note-add': roomNoteAction(el.dataset.action, el); break;
             case 'today-go': case 'work-retry': case 'work-tab': case 'work-more': case 'work-open': case 'work-close': case 'work-kind': case 'work-save': case 'work-msgx': case 'work-undo': case 'work-move': case 'work-remind': case 'work-date': case 'work-cancel':
@@ -4519,7 +4527,7 @@
         if (tab === 'overview') renderAdminOverview();
         if (tab === 'coverage') openAdminCoverage();
         if (tab === 'account') { ppl.draft.admin = null; renderPicker('admin'); }
-        if (tab === 'overview') runRooms();
+        if (tab === 'overview') { runRooms(); if (work.list && Date.now() - (work.at || 0) > 20000) loadAssignments(); }   // also picks up new characters
         if (tab === 'assign') { renderWork(); if (!work.list) loadAssignments(); }
         if (tab === 'approvals') loadAllPending();
         if (tab === 'logs') fetchAdminLogs();
@@ -4613,7 +4621,7 @@
         work.error = false;
         try {
             const result = await adminApi({ action: 'getAssignments' });
-            if (result.status === 'success') { work.list = result.data || []; today.goals = result.goals || null; setReminders(result.reminders); ppl.looks = result.looks || {}; ppl.admin = result.adminLook || ''; today.notes = result.notes || []; loadPeople(); } else work.error = true;
+            if (result.status === 'success') { work.at = Date.now(); work.list = result.data || []; today.goals = result.goals || null; setReminders(result.reminders); ppl.looks = result.looks || {}; ppl.admin = result.adminLook || ''; today.notes = result.notes || []; today.coffee = result.coffee || []; loadPeople(); } else work.error = true;
         } catch (e) { work.error = true; }
         todayReady.work = true;
         renderToday(); renderWork();
@@ -4682,7 +4690,7 @@
         const box = document.getElementById('todayBox');
         if (today.mode === 'goals') return;
         const head = (title, sub) => `<div data-today-panel><h1 tabindex="-1" id="tdHead" class="font-display text-[30px] sm:text-[34px] font-extrabold text-slate-900 leading-tight" style="outline: none">${title}</h1><p class="text-base text-slate-600 mt-1">${sub}</p></div>`;
-        if (today.mode === 'room') { box.innerHTML = roomPanelHtml(head); paintRooms(); }
+        if (today.mode === 'room') { ppl.who = ''; ppl.cup = false; ppl.says = null; box.innerHTML = roomPanelHtml(head); renderRoomCard(); paintRooms(); }
         else if (today.mode === 'notes') box.innerHTML = notesPanelHtml(head);
         else if (today.mode === 'walk') {
             const p = today.list[today.i], st = remindState(p.username), last = today.i === today.list.length - 1;
@@ -4731,7 +4739,7 @@
         const box = document.getElementById('goalBox'), g = today.goals; if (!box) return;
         box.classList.toggle('hidden', !g || today.mode === 'room'); if (!g) return;
         ppl.rooms = ppl.ready ? roomPeople() : null;
-        const hasRooms = ppl.rooms && Object.values(ppl.rooms).some(l => l.length);
+        const hasRooms = ppl.rooms && (Object.values(ppl.rooms).some(l => l.length) || ppl.waiting.length);
         const top = (b) => `<div class="flex flex-wrap justify-between items-center gap-x-4"><h2 class="ac-h3">New files this week</h2>${b}</div>`;
         if (today.mode === 'goals') {
             box.innerHTML = top('') + `<p class="up-p mb-2">How many new files should each key stage add every week? Use 0 for no goal.</p><div class="gl">${[1, 2, 3, 4].map(k => `<label class="text-[15px] font-bold">${KS_SHORT[k]}<input type="number" inputmode="numeric" min="0" max="999" step="1" id="goal${k}" class="ac-in" value="${g[k] || 0}"></label>`).join('')}</div><p class="hidden up-p mt-2" id="goalBad" role="alert" style="color: #8E1F1F; font-weight: 600"></p><div class="ac-bar mt-3"><button type="button" class="up-btn up-red" id="goalSave" data-action="today-goalsave">Save goals</button><button type="button" class="up-btn up-line" data-action="today-goalx">Cancel</button></div>`;
@@ -4740,6 +4748,7 @@
         const n = weekCounts(), on = [1, 2, 3, 4].filter(k => g[k] > 0);
         if (hasRooms) {
             box.innerHTML = `<div class="flex flex-wrap justify-between items-center gap-x-4"><h2 class="ac-h3">Faculty rooms</h2><button type="button" class="si-link" data-action="today-goals">${on.length ? 'Change goals' : 'Set weekly goals'}</button></div><div class="fr pb-1">${[1, 2, 3, 4].map(k => `<button type="button" data-action="room-open" data-view="${k}" aria-label="Open the ${KS_SHORT[k]} room, ${goalLine(n[k], g[k])} this week"><span class="pic"><canvas aria-hidden="true"></canvas></span><span class="cap"><b>${KS_SHORT[k]}</b><br>${goalLine(n[k], g[k])}${g[k] > 0 ? `<span class="ac-track" style="margin-top: 5px; height: 8px"><span style="width: ${Math.min(100, n[k] / g[k] * 100)}%${n[k] >= g[k] ? '; background: #2A6E45' : ''}"></span></span>` : ''}</span></button>`).join('')}</div>`;
+            if (ppl.waiting.length) box.insertAdjacentHTML('beforeend', `<p class="text-[15px] text-slate-600" style="padding: 4px 0 2px">${esc(ppl.waiting.slice(0, 3).join(', '))}${ppl.waiting.length > 3 ? ` and ${ppl.waiting.length - 3} more` : ''} ${ppl.waiting.length === 1 ? 'has' : 'have'} a character but no files under that name yet, so no room yet.</p>`);
             runRooms(); return;
         }
         box.innerHTML = top(`<button type="button" class="si-link" data-action="today-goals">${on.length ? 'Change goals' : 'Set weekly goals'}</button>`) + (on.length ? `<div class="gl pb-1">${on.map(k => goalHtml(k, n[k], g[k])).join('')}</div>` : `<p class="up-p">${[1, 2, 3, 4].map(k => `${KS_SHORT[k]}: <b>${fmtN(n[k])}</b>`).join(' &nbsp; ')}</p>`);
@@ -4875,7 +4884,7 @@
             const result = await api({ action: 'getMyAssignments', token });
             if (token !== authToken) return;
             if (handleSessionExpired(result)) return;
-            if (result.status === 'success') myWork.data = { mine: result.mine || [], offers: result.offers || [], taken: result.taken || [], reminder: result.reminder || null, goals: result.goals || {}, look: result.look || '' }; else myWork.error = true;
+            if (result.status === 'success') myWork.data = { mine: result.mine || [], offers: result.offers || [], taken: result.taken || [], reminder: result.reminder || null, goals: result.goals || {}, look: result.look || '', coffee: result.coffee || null }; else myWork.error = true;
         } catch (e) { myWork.error = true; }
         updateAssignBadge(); renderMyWork(); loadPeople(); renderMyReminder(); showMyFace();
     }
@@ -4886,12 +4895,12 @@
     const ppl = { ready: false, tried: false, looks: {}, admin: '', mine: null, boss: null, partyUntil: 0, partyText: '', draft: {}, room: 0 };
     function loadPeople() {
         if (ppl.tried) return; ppl.tried = true;
-        const el = document.createElement('script'); el.src = 'giya-people.js?v=1'; el.async = true;
+        const el = document.createElement('script'); el.src = 'giya-people.js?v=2'; el.async = true;
         el.onload = () => { if (!window.GiyaPeople) return; GiyaPeople.ready.then(() => { ppl.ready = true; showMyFace(); renderMyReminder(); renderToday(); renderGoals(); renderPicker('my'); renderPicker('admin'); }).catch(() => {}); };
         el.onerror = () => { ppl.tried = false; el.remove(); };
         document.head.appendChild(el);
     }
-    const lookOf = (v) => v ? v.split('-').map(Number) : null;
+    const lookOf = (v) => { if (!v) return null; const l = v.split('-').map(Number); while (l.length < 8) l.push(0); return l; };   // characters made before hats and glasses have six numbers
     const charHidden = (who) => { try { return localStorage.getItem('giyaHideChar_' + who) === '1'; } catch (e) { return false; } };
     const myLook = () => ppl.ready && myWork.data && !charHidden('my') ? lookOf(myWork.data.look) : null;
     const bossLook = () => ppl.ready && !charHidden('admin') ? lookOf(ppl.admin) : null;
@@ -4909,12 +4918,14 @@
     function renderMyReminder() {
         const box = document.getElementById('remindBox'), d = myWork.data, x = d && d.reminder, v = myLook(), gaps = d && authToken ? myGaps() : 0, badge = document.getElementById('gapBadge');
         badge.textContent = gaps; badge.classList.toggle('hidden', !gaps); badge.classList.toggle('inline-flex', !!gaps);
+        const cof = d && d.coffee, thanks = cof ? `<b>The LRMS admin sent you coffee!</b> ${esc(cof.note || 'Salamat sa tulong mo, ' + firstName(prettyCaps(authDisplayName, true)) + '.')} <button type="button" class="up-btn up-dark" data-action="mine-cheers">Salamat!</button>` : '';
         const say = x ? `<b>Reminder from the admin, ${esc(shortDate(new Date(x.created)))}</b><br>${esc(x.text)}` : '';
         if (!v) {
             if (ppl.mine) ppl.mine.hide();
-            const ask = d && ppl.ready && !d.look && !x && !charHidden('my') && uploaderTab !== 'account';
-            box.classList.toggle('hidden', !x && !ask);
-            box.innerHTML = x ? `<div class="rm-note" role="status"><div>${say}</div><button type="button" class="up-btn up-dark" data-action="mine-seen">Got it</button></div>` : ask ? '<div class="glass ch-inv"><span><b>New:</b> make your own character for the portal.</span><button type="button" class="up-btn up-line" data-action="ch-make">Make one</button><button type="button" class="si-link px-2" data-action="ch-no">Not now</button></div>' : '';
+            if (ppl.playing) openPlay(false);
+            const ask = d && ppl.ready && !d.look && !x && !cof && !charHidden('my') && uploaderTab !== 'account';
+            box.classList.toggle('hidden', !x && !ask && !cof);
+            box.innerHTML = x ? `<div class="rm-note" role="status"><div>${say}</div><button type="button" class="up-btn up-dark" data-action="mine-seen">Got it</button></div>` : cof ? `<div class="rm-note" role="status"><div>${thanks}</div></div>` : ask ? '<div class="glass ch-inv"><span><b>New:</b> make your own character for the portal.</span><button type="button" class="up-btn up-line" data-action="ch-make">Make one</button><button type="button" class="si-link px-2" data-action="ch-no">Not now</button></div>' : '';
             return;
         }
         if (!ppl.mine) ppl.mine = GiyaPeople.lane(box);
@@ -4922,11 +4933,40 @@
         const tab = (t) => document.getElementById('uTab-' + t), now = d.mine.map(t => ({ t, p: workProgress(t) })).filter(o => !o.p.done), fresh = now.filter(o => o.t.status === 'Assigned'), due = now.filter(o => o.t.status === 'Accepted' && daysTo(o.t.due) <= 3).sort((a, b) => a.t.due.localeCompare(b.t.due))[0];
         if (Date.now() < ppl.partyUntil) ppl.mine.show('party' + ppl.partyUntil, 'party', { v, text: ppl.partyText });
         else if (x) ppl.mine.show('rem' + x.id, 'look', { v, warn: true, text: say + ' <button type="button" class="up-btn up-dark" data-action="mine-seen">Got it</button>' });
+        else if (cof) ppl.mine.show('cof' + cof.id, 'look', { v, pose: 'coffee', text: thanks });
         else if (fresh.length && uploaderTab !== 'assign') ppl.mine.show('new' + fresh.length, 'look', { v, tab: tab('assign'), text: `<b>You have ${fresh.length === 1 ? 'a new assignment' : fresh.length + ' new assignments'}.</b> Tap Assignments to answer.` });
         else if (due && uploaderTab !== 'assign') ppl.mine.show('due' + due.t.id + due.p.have, 'look', { v, tab: tab('assign'), text: `<b>${esc(lessonName(due.t))} ${daysTo(due.t.due) < 0 ? 'was' : 'is'} due ${esc(shortDate(localDate(due.t.due)))}.</b> ${count(due.p.total - due.p.have, 'file')} to go.` });
         else if (gaps && uploaderTab !== 'coverage') ppl.mine.show('gap' + gaps, 'look', { v, tab: tab('coverage'), text: `<b>${count(gaps, 'file is', 'files are')} missing.</b> Tap My coverage to see ${gaps === 1 ? 'it' : 'them'}.` });
         else if (myPending.length && uploaderTab !== 'upload') ppl.mine.show('pend' + myPending.length, 'look', { v, tab: tab('upload'), text: `<b>${count(myPending.length, 'file')} in your Drive folder ${myPending.length === 1 ? 'needs' : 'need'} a check.</b> Tap Upload to see ${myPending.length === 1 ? 'it' : 'them'}.` });
-        else ppl.mine.show('idle', 'idle', { v });
+        else { ppl.mine.show('idle', 'idle', { v, lines: PLAY.sulk, mouse: () => ppl.over, onTap: () => { ppl.fast = performance.now() / 1000 + 1.6; playWith('tickle'); } }); return; }
+        openPlay(false);   // there is something to say, so playtime is over
+    }
+    // ---- Playing with your own character. Nothing here is saved or sent.
+    const PLAY = {
+        tickle: ['Hala, nakikiliti ako!', 'Hahaha! Tama na!', 'Uy! Ang kulit mo!'], coffee: ['Salamat sa kape!', 'Ahh, sarap! Salamat!', 'Gising na ako. Tara!'], wave: ['Magandang araw!', 'Kaya natin ’to!', 'Ang galing mo today!'],
+        sulk: { fell: '<b>Aray! Nahulog ako!</b>', mad: '<b>Hmp! Ayoko na muna.</b>', hmp: '<b>Hmp! Huwag muna!</b>', peace: '<b>Sige na nga, bati na tayo.</b>' }
+    };
+    function playWith(mode) {
+        if (!ppl.mine) return;
+        const l = PLAY[mode]; let i; do i = Math.floor(Math.random() * l.length); while (i === l.last); l.last = i;
+        ppl.mine.play(mode, `<b>${l[i]}</b>`, mode === 'coffee' ? 5 : 3.5); openPlay(true);
+    }
+    function openPlay(on) { clearTimeout(ppl.hide); ppl.playing = on; document.getElementById('playBox').classList.toggle('hidden', !on); if (on) ppl.hide = setTimeout(() => openPlay(false), 12000); }
+    {   // over the character, the mouse pointer becomes a tickling hand
+        const box = document.getElementById('remindBox'), h = document.createElement('canvas'); h.id = 'tickleHand'; h.width = 40; h.height = 48; h.style.display = 'none'; h.setAttribute('aria-hidden', 'true'); document.body.append(h);
+        let timer = 0; const stop = () => { clearInterval(timer); timer = 0; ppl.over = false; h.style.display = 'none'; };
+        const paint = () => { if (!box.querySelector('.tap:hover')) { stop(); return; } const g = h.getContext('2d'), n = performance.now() / 1000; g.clearRect(0, 0, 40, 48); GiyaPeople.hand(g, 10, 18, GiyaPeople.still ? 0 : n * (n < (ppl.fast || 0) ? 1 : .35), 2); };
+        box.addEventListener('pointermove', (e) => {
+            const mouse = e.pointerType === 'mouse', on = mouse && e.target.className === 'tap'; document.body.classList.toggle('hasmouse', mouse);
+            if (!on) { if (timer) stop(); return; }
+            ppl.over = true; h.style.transform = `translate(${e.clientX - 16}px, ${e.clientY - 5}px)`; h.style.display = ''; if (!timer) { timer = setInterval(paint, 45); paint(); }
+        });
+        box.addEventListener('pointerleave', stop);
+    }
+    async function seenCoffee() {
+        const x = myWork.data && myWork.data.coffee; if (!x) return;
+        myWork.data.coffee = null; renderMyReminder();
+        try { handleSessionExpired(await api({ action: 'seenCoffee', token: authToken, id: x.id })); } catch (e) {}   // if this fails, it simply shows again next time
     }
     function startParty(n) {
         if (!myLook()) return;
@@ -4935,15 +4975,16 @@
     }
     const firstName = (n) => { const w = String(n).split(' '); return w[0].replace('.', '').length < 3 && w[1] ? w[0] + ' ' + w[1] : w[0]; };
     // ---- Making a character (used by uploaders and the admin)
-    const LOOK_ROWS = [['Style', 0, 8], ['Skin', 1, 5, 'SKIN'], ['Hair', 2, 5, 'HAIR'], ['Top', 3, 8, 'TOP'], ['Trousers', 4, 4, 'PANT']], LOOK_STYLES = ['Glasses', 'Short hair', 'Polo', 'Shoulder length hair', 'Bun', 'Hijab', 'Long hair', 'Beard'];
+    const LOOK_ROWS = [['Style', 0, 8], ['Skin', 1, 5, 'SKIN'], ['Hair', 2, 5, 'HAIR'], ['Top', 3, 8, 'TOP'], ['Trousers', 4, 4, 'PANT'], ['Hat', 6, 8], ['Glasses', 7, 4]], LOOK_STYLES = ['Glasses', 'Short hair', 'Polo', 'Shoulder length hair', 'Bun', 'Hijab', 'Long hair', 'Beard'];
     function renderPicker(who, focus) {
         const box = document.getElementById(who === 'my' ? 'myLook' : 'adminLook'), saved = who === 'my' ? (myWork.data && myWork.data.look) || '' : ppl.admin;
         const on = ppl.ready && (who === 'my' ? authToken && myWork.data : adminToken); box.classList.toggle('hidden', !on); if (!on) return;
-        const v = ppl.draft[who] = ppl.draft[who] || lookOf(saved) || [1, 1, 0, 1, 0, 0], off = charHidden(who), same = v.join('-') === saved;
-        const row = ([t, i, n, k]) => { if (i === 2 && v[0] === 5) { t = 'Hijab'; n = 8; k = 'TOP'; } return `<div role="group" aria-label="${t}"><p class="text-[15px] font-bold text-slate-900 mb-1">${t}</p><div class="mk">${Array.from({ length: n }, (_, j) => `<button type="button" data-action="ch-pick" data-who="${who}" data-i="${i}" data-j="${j}" aria-label="${i ? t + ' color ' + (j + 1) : LOOK_STYLES[j]}" aria-pressed="${v[i] === j}"${k ? ` style="background: ${GiyaPeople.opt[k][j]}"` : ''}>${k ? '' : '<canvas aria-hidden="true"></canvas>'}</button>`).join('')}</div></div>`; };
-        box.innerHTML = `<div class="flex items-center gap-4"><canvas class="ch-pic" role="img" aria-label="Your character"></canvas><div><h2 class="text-xl font-extrabold text-slate-900">My character</h2><p class="up-p">${who === 'my' ? 'It gives you reminders and stands in your faculty room.' : 'It tells you what needs you on the Today page.'}</p></div></div>${LOOK_ROWS.map(row).join('')}<div class="ac-bar"><button type="button" class="up-btn up-red" data-action="ch-save" data-who="${who}"${same || ppl.saving ? ' disabled' : ''}>${ppl.saving ? 'Saving…' : same ? 'Saved' : 'Save my character'}</button><button type="button" class="up-btn up-line" data-action="ch-pick" data-who="${who}" data-i="5" data-j="${v[5] ? 0 : 1}">${v[5] ? 'No wheelchair' : 'Use a wheelchair'}</button></div>${saved ? `<button type="button" class="si-link self-start" data-action="ch-hide" data-who="${who}">${off ? 'Show my character again' : 'Hide my character on this device'}</button>` : ''}`;
+        const v = ppl.draft[who] = ppl.draft[who] || lookOf(saved) || [1, 1, 0, 1, 0, 0, 0, 0], off = charHidden(who), same = !!saved && v.join('-') === lookOf(saved).join('-');
+        const label = (i, t, j) => i === 0 ? LOOK_STYLES[j] : i === 6 ? GiyaPeople.HATS[j] : i === 7 ? GiyaPeople.SPECS[j] : `${t} color ${j + 1}`;
+        const row = ([t, i, n, k]) => { if (i === 2 && v[0] === 5) { t = 'Hijab'; n = 8; k = 'TOP'; } return `<div role="group" aria-label="${t}"><p class="text-[15px] font-bold text-slate-900 mb-1">${t}</p><div class="mk">${Array.from({ length: n }, (_, j) => `<button type="button" data-action="ch-pick" data-who="${who}" data-i="${i}" data-j="${j}" aria-label="${label(i, t, j)}" aria-pressed="${v[i] === j}"${k ? ` style="background: ${GiyaPeople.opt[k][j]}"` : ''}>${k ? '' : '<canvas aria-hidden="true"></canvas>'}</button>`).join('')}</div></div>`; };
+        box.innerHTML = `<div class="flex items-center gap-4"><canvas class="ch-pic" role="img" aria-label="Your character"></canvas><div class="min-w-0"><h2 class="text-xl font-extrabold text-slate-900">My character</h2><p class="up-p">${who === 'my' ? 'It gives you reminders and stands in your faculty room.' : 'It tells you what needs you on the Today page.'}</p></div></div>${LOOK_ROWS.map(row).join('')}<div class="ac-bar"><button type="button" class="up-btn up-red" data-action="ch-save" data-who="${who}"${same || ppl.saving ? ' disabled' : ''}>${ppl.saving ? 'Saving…' : same ? 'Saved' : 'Save my character'}</button><button type="button" class="up-btn up-line" data-action="ch-pick" data-who="${who}" data-i="5" data-j="${v[5] ? 0 : 1}">${v[5] ? 'No wheelchair' : 'Use a wheelchair'}</button></div>${saved ? `<button type="button" class="si-link self-start" data-action="ch-hide" data-who="${who}">${off ? 'Show my character again' : 'Hide my character on this device'}</button>` : ''}`;
         GiyaPeople.solo(box.querySelector('.ch-pic'), v, 'stand', 0);
-        box.querySelectorAll('.mk [data-i="0"] canvas').forEach((c, j) => GiyaPeople.face(c, [j, v[1], j === 5 ? (v[0] === 5 ? v[2] : 0) : v[0] === 5 ? 0 : v[2], v[3], v[4]]));
+        box.querySelectorAll('.mk canvas').forEach(c => { const i = +c.parentNode.dataset.i, j = +c.parentNode.dataset.j, x = v.slice(); x[i] = j; if (i !== 6) x[6] = 0; if (i === 0) { x[7] = 0; if ((j === 5) !== (v[0] === 5)) x[2] = 0; } GiyaPeople.face(c, x); });
         if (focus) { const el = box.querySelector(focus); if (el) el.focus({ preventScroll: true }); }
     }
     async function charAction(a, el) {
@@ -4964,9 +5005,15 @@
     }
     // ---- Faculty rooms: each uploader with a character, in the key stage where they have the most files
     function roomPeople() {
-        const by = new Map(), rooms = { 1: [], 2: [], 3: [], 4: [] };
-        analyticsData.forEach(i => { const k = ksOf(i.gradeLevel); if (!k) return; const n = String(i.name).trim().toUpperCase(); if (!by.has(n)) by.set(n, { n: {}, last: 0 }); const x = by.get(n); x.n[k] = (x.n[k] || 0) + 1; x.last = Math.max(x.last, i._time); });
-        activeTeachersList.forEach(t => { const v = lookOf(ppl.looks['u:' + String(t.username).toLowerCase()]), x = by.get(String(t.displayName || t.username).trim().toUpperCase()); if (!v || !x) return; rooms[Object.keys(x.n).sort((a, b) => x.n[b] - x.n[a])[0]].push({ v, name: firstName(prettyCaps(t.displayName || t.username, true)), last: x.last }); });
+        const monday = mondayOf(new Date()).getTime(), by = new Map(), rooms = { 1: [], 2: [], 3: [], 4: [] };
+        analyticsData.forEach(i => { const k = ksOf(i.gradeLevel); if (!k) return; const n = String(i.name).trim().toUpperCase(); if (!by.has(n)) by.set(n, { n: {}, last: 0, week: 0 }); const x = by.get(n); x.n[k] = (x.n[k] || 0) + 1; x.last = Math.max(x.last, i._time); if (i._time >= monday) x.week++; });
+        ppl.waiting = [];
+        activeTeachersList.forEach(t => {
+            const u = String(t.username).toLowerCase(), v = lookOf(ppl.looks['u:' + u]); if (!v) return;
+            const x = by.get(String(t.displayName || t.username).trim().toUpperCase()), job = (work.list || []).find(a => isActive(a) && a.username.toLowerCase() === u), nice = prettyCaps(t.displayName || t.username, true);
+            const k = x ? Object.keys(x.n).sort((a, b) => x.n[b] - x.n[a])[0] : job ? ksOf(job.gradeLevel) : '';   // most files, or the lesson they were assigned
+            if (k) rooms[k].push({ v, name: firstName(nice), full: nice, username: t.username, last: x ? x.last : 0, week: x ? x.week : 0 }); else ppl.waiting.push(nice);
+        });
         Object.values(rooms).forEach(l => l.sort((a, b) => b.last - a.last));
         return rooms;
     }
@@ -4974,7 +5021,47 @@
         if (!ppl.ready || !adminToken || document.hidden || adminTab !== 'overview' || !ppl.rooms) return;
         const t = GiyaPeople.still ? 2 : performance.now() / 1000, seen = (c) => { const r = c.getBoundingClientRect(); return r.width && r.bottom > 0 && r.top < innerHeight; };
         document.querySelectorAll('#goalBox .fr canvas').forEach((c, i) => { if (seen(c)) GiyaPeople.mini(c, i, ppl.rooms[i + 1].map(p => p.v), t); });
-        const big = document.querySelector('#todayBox .rooms canvas'); if (big && seen(big)) GiyaPeople.room(big, ppl.room - 1, ppl.rooms[ppl.room].map(p => p.v), t);
+        const big = document.querySelector('#todayBox .rooms canvas'); if (big && seen(big)) { GiyaPeople.room(big, ppl.room - 1, ppl.rooms[ppl.room].map(p => p.v), t); placeTags(big.parentNode); }
+    }
+    // Keeps each name and its tap area on the person, and shows what someone "says" for a moment.
+    function placeTags(box) {
+        const now = performance.now(), W = box.clientWidth, tags = box.querySelectorAll('span'), hits = box.querySelectorAll('button');
+        tags.forEach((t, i) => {
+            const p = ppl.rooms[ppl.room][i]; if (!p) return;
+            if (hits[i]) { hits[i].style.left = t.style.left; hits[i].style.top = parseFloat(t.style.top) + 20.5 + '%'; }
+            const talk = ppl.says && ppl.says.u === p.username && ppl.says.until > now ? ppl.says.text : '', text = talk || p.name;
+            if (t.textContent !== text) t.textContent = text; t.classList.toggle('say', !!talk); t.classList.toggle('on', p.username === ppl.who);
+            if (talk) { const h = t.offsetWidth / 2 + 4; t.style.left = Math.max(h, Math.min(W - h, parseFloat(t.style.left) / 100 * W)) + 'px'; }
+        });
+    }
+    const roomMate = () => ppl.rooms && ppl.room ? ppl.rooms[ppl.room].find(p => p.username === ppl.who) : null;
+    function mateDoes(mode, secs, text) { const p = roomMate(); if (!p) return; GiyaPeople.react('b' + (ppl.room - 1), ppl.rooms[ppl.room].indexOf(p), mode, secs); ppl.says = text ? { u: p.username, text, until: performance.now() + secs * 1000 } : null; }
+    function renderRoomCard(msg, focus) {
+        const box = document.getElementById('roomCard'), p = roomMate(); if (!box) return;
+        if (!p) { box.innerHTML = `<h2 class="text-lg font-extrabold text-slate-900">Tap someone</h2><p class="up-p">${ppl.rooms && ppl.rooms[ppl.room].length ? 'Tap a person in the room to wave, send coffee or nudge.' : 'No one is in this room yet.'}</p>`; return; }
+        const need = (attention().find(x => x.username === p.username) || { need: [] }).need, st = remindState(p.username), had = (today.coffee || []).includes(p.username.toLowerCase()), busy = today.busy ? ' disabled' : '';
+        box.innerHTML = `<div><h2 class="text-lg font-extrabold text-slate-900">${esc(p.full)}</h2><p class="up-p">${count(p.week, 'new file')} this week.</p></div>${need.length ? `<p class="text-[15px] text-slate-600"><b class="text-slate-900">Missing:</b> ${esc(need.slice(0, 3).map(x => `${x.name}, ${x.weeks}`).join('; '))}${need.length > 3 ? ` and ${need.length - 3} more` : ''}</p>` : ''}
+            ${ppl.cup && !had ? `<label class="text-[15px] font-bold text-slate-900">Short note (optional)<input type="text" id="cupNote" class="ac-in w-full mt-1" style="width: 100%" maxlength="120" autocomplete="off" placeholder="Salamat sa Week 3 slides!"></label><div class="td-btns"><button type="button" class="up-btn up-red" data-action="mate-send"${busy}>${today.busy ? 'Sending…' : 'Send'}</button><button type="button" class="up-btn up-line" data-action="mate-cup">Cancel</button></div>`
+                : `<div class="td-btns"><button type="button" class="up-btn up-red" data-action="mate-cup"${had ? ' disabled' : busy}>${had ? 'Coffee sent today' : 'Send coffee'}</button><button type="button" class="up-btn up-line" data-action="mate-wave">Wave</button>${need.length ? `<button type="button" class="up-btn up-line" data-action="mate-nudge"${st.ok ? busy : ' disabled'}>Nudge</button>` : ''}</div>${need.length && st.text ? `<p class="text-[15px] text-slate-600">${esc(st.text)}${st.ok ? '' : `. Next from ${esc(st.next)}`}.</p>` : ''}`}
+            ${msg ? `<p class="text-[15px] font-bold text-slate-900" role="status">${esc(msg)}</p>` : ''}`;
+        const f = focus && box.querySelector(focus); if (f) f.focus({ preventScroll: true });
+    }
+    async function mateAction(a, el) {
+        if (a === 'room-who') { ppl.who = el.dataset.key; ppl.cup = false; mateDoes('wave', 1.6); renderRoomCard(); if (innerWidth < 1180) document.getElementById('roomCard').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return; }
+        const p = roomMate(); if (!p || today.busy) return;
+        if (a === 'mate-wave') { mateDoes('wave', 2.5, 'Hello po!'); renderRoomCard('Only you see this.', '[data-action="mate-wave"]'); return; }
+        if (a === 'mate-cup') { ppl.cup = !ppl.cup; renderRoomCard('', ppl.cup ? '#cupNote' : '[data-action="mate-cup"]'); return; }
+        const coffee = a === 'mate-send', note = coffee ? document.getElementById('cupNote').value.trim() : '', need = attention().find(x => x.username === p.username);
+        if (!coffee && !need) return;
+        today.busy = true; renderRoomCard(); if (coffee) { const n = document.getElementById('cupNote'); if (n) n.value = note; }
+        let result = null; try { result = await adminApi(coffee ? { action: 'sendCoffee', username: p.username, note } : { action: 'sendReminders', items: [{ username: p.username, message: reminderText(need) }] }); } catch (e) {}
+        today.busy = false; if (!adminToken) return;
+        const ok = result && result.status === 'success'; let msg = result ? result.message || 'That didn’t work. Please try again.' : 'No internet. Nothing was sent.';
+        if (ok && coffee) { today.coffee = result.coffee; ppl.cup = false; msg = `Coffee sent. ${p.name} sees it at the next sign in.`; }
+        if (ok && !coffee) { setReminders(result.reminders); msg = result.sent ? `Reminder sent. ${p.name} sees it at the next sign in.` : 'Already reminded in the last 7 days.'; }
+        if (ppl.who !== p.username) return;
+        if (ok && (coffee || result.sent)) mateDoes(coffee ? 'coffee' : 'wave', coffee ? 5 : 3, coffee ? 'Salamat po!' : 'Sige po!');
+        renderRoomCard(msg); if (!ok && coffee) { const n = document.getElementById('cupNote'); if (n) n.value = note; }
     }
     // The rooms move only while the admin is on the Today page.
     function runRooms() {
@@ -4985,7 +5072,7 @@
     const goalLine = (have, goal) => goal > 0 ? `${fmtN(have)} of ${fmtN(goal)} new files` : `${count(have, 'new file')}`;
     function roomPanelHtml(head) {
         const k = ppl.room, list = ppl.rooms[k], n = weekCounts()[k], goal = (today.goals || {})[k] || 0, full = !!document.documentElement.requestFullscreen;
-        return head(`${KS_SHORT[k]} room`, `${count(list.length, 'uploader')} here${list.length > 15 ? `, the 15 newest are shown` : ''}. ${goalLine(n, goal)} this week.`) + `<section class="glass rounded-[24px] p-3 sm:p-4 flex flex-col gap-3"><div class="rooms" id="roomBig"><div class="in"><canvas role="img" aria-label="Pixel faculty room with ${esc(list.map(p => p.name).join(', ') || 'nobody yet')}"></canvas>${list.slice(0, 15).map((p, i) => { const q = GiyaPeople.SPOTS[i]; return `<span aria-hidden="true" style="left: ${q[0] / 4.8}%; top: ${(q[1] - 59) / 2.96}%">${esc(p.name)}</span>`; }).join('')}<em aria-hidden="true">${goal ? `${fmtN(n)} of ${fmtN(goal)}` : fmtN(n) + ' new'}<br>this week</em></div></div>
+        return head(`${KS_SHORT[k]} room`, `${count(list.length, 'uploader')} here${list.length > 15 ? `, the 15 newest are shown` : ''}. ${goalLine(n, goal)} this week.`) + `<section class="glass rounded-[24px] p-3 sm:p-4 flex flex-col gap-3"><div class="room-two"><div class="rooms" id="roomBig"><div class="in"><canvas role="img" aria-label="Pixel faculty room with ${esc(list.map(p => p.name).join(', ') || 'nobody yet')}"></canvas>${list.slice(0, 15).map((p, i) => { const q = GiyaPeople.SPOTS[i]; return `<span aria-hidden="true" style="left: ${q[0] / 4.8}%; top: ${(q[1] - 59) / 2.96}%">${esc(p.name)}</span><button type="button" data-action="room-who" data-key="${esc(p.username)}" aria-label="${esc(p.full)}"></button>`; }).join('')}<em aria-hidden="true">${goal ? `${fmtN(n)} of ${fmtN(goal)}` : fmtN(n) + ' new'}<br>this week</em></div></div><div class="room-card" id="roomCard"></div></div>
             <div class="ac-bar"><button type="button" class="up-btn up-line" data-action="room-step" data-view="-1">Previous room</button><button type="button" class="up-btn up-line" data-action="room-step" data-view="1">Next room</button>${full ? '<button type="button" class="up-btn up-dark" data-action="room-full">Full screen</button>' : ''}<button type="button" class="si-link" style="margin-left: auto" data-action="today-close">Close</button></div></section>`;
     }
     // ---- The admin's character, and the admin's own reminders
